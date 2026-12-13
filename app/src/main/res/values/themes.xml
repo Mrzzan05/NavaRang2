@@ -1,5 +1,5 @@
 <resources>
-    <style name="Theme.NavaRang" parent="android:Theme.Material.Light.NoTitleBar">
+    <style name="Theme.NavaRang" parent="android:Theme.Material.Light.NoActionBar">
         <item name="android:windowBackground">@color/sky_background</item>
         <item name="android:statusBarColor">@android:color/transparent</item>
         <item name="android:navigationBarColor">@android:color/transparent</item>
