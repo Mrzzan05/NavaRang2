@@ -23,13 +23,13 @@ enum class ColorProfile(val id: String, val titleFa: String, val subtitleFa: Str
 
     fun styleFor(pitch: Pitch): BarColorStyle = when (this) {
         RAHA_2_OCTAVE -> when (pitch) {
-            Pitch.C -> BarColorStyle("آبی", Color(0xFF1D74D2), Color(0xFF145294), Color.White)
-            Pitch.D -> BarColorStyle("بنفش", Color(0xFF7C41A8), Color(0xFF592B7A), Color.White)
-            Pitch.E -> BarColorStyle("قرمز", Color(0xFFD63031), Color(0xFF9E1F20), Color.White)
-            Pitch.F -> BarColorStyle("نارنجی", Color(0xFFF57C00), Color(0xFFBA5B00), Color.White)
-            Pitch.G -> BarColorStyle("زرد", Color(0xFFF9C712), Color(0xFFC29706), Color(0xFF1E293B))
-            Pitch.A -> BarColorStyle("سبز روشن", Color(0xFF2EA043), Color(0xFF1F732E), Color.White)
-            Pitch.B -> BarColorStyle("سبز تیره", Color(0xFF0B7A53), Color(0xFF065438), Color.White)
+            Pitch.C -> BarColorStyle("آبی", Color(0xFF2272E0), Color(0xFF1752A8), Color.White)
+            Pitch.D -> BarColorStyle("بنفش", Color(0xFF7B3FD0), Color(0xFF5629A0), Color.White)
+            Pitch.E -> BarColorStyle("قرمز", Color(0xFFD92B2B), Color(0xFF9E1B1B), Color.White)
+            Pitch.F -> BarColorStyle("نارنجی", Color(0xFFF28522), Color(0xFFBA5F0C), Color.White)
+            Pitch.G -> BarColorStyle("زرد", Color(0xFFF6D51E), Color(0xFFC2A406), Color(0xFF1E293B))
+            Pitch.A -> BarColorStyle("سبز روشن", Color(0xFF2FA23A), Color(0xFF1E7428), Color.White)
+            Pitch.B -> BarColorStyle("سبز تیره", Color(0xFF16854B), Color(0xFF0B5A32), Color.White)
         }
         BOOMWHACKER -> when (pitch) {
             Pitch.C -> BarColorStyle("قرمز", Color(0xFFE53935), Color(0xFFB71C1C), Color.White)

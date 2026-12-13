@@ -209,7 +209,7 @@ class NavaRangViewModel(application: Application) : AndroidViewModel(application
                 activeNoteIndex = 0,
                 highlightedBarId = targetBar?.id,
                 noteTick = it.noteTick + 1,
-                practiceFeedback = "روی تیغه‌ی درخشان بزن! 👇"
+                practiceFeedback = "روی تیغه‌ی درخشان بزن!"
             )
         }
     }
@@ -266,7 +266,7 @@ class NavaRangViewModel(application: Application) : AndroidViewModel(application
                         activeNoteIndex = nextIdx,
                         highlightedBarId = nextBar?.id,
                         noteTick = it.noteTick + 1,
-                        practiceFeedback = "عالی! حالا رنگ بعدی... 🌟"
+                        practiceFeedback = "عالی! حالا رنگ بعدی..."
                     )
                 }
             }
@@ -274,7 +274,7 @@ class NavaRangViewModel(application: Application) : AndroidViewModel(application
             val expectedPitch = Pitch.fromSymbol(expectedNote.pitch)
             val colorName = expectedPitch?.let { state.prefs.colorProfile.styleFor(it).nameFa } ?: ""
             _uiState.update {
-                it.copy(practiceFeedback = "نزدیک بود! تیغه «$colorName» چشمک‌زن رو بزن 🌟")
+                it.copy(practiceFeedback = "نزدیک بود! تیغه «$colorName» چشمک‌زن رو بزن")
             }
         }
     }

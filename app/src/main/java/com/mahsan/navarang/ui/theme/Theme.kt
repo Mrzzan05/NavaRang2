@@ -10,28 +10,43 @@ import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import com.mahsan.navarang.R
 
-// Sky / background
-val SkyTop = Color(0xFF9BE3FF)
-val SkyMid = Color(0xFFDDF3FF)
-val SkyBottom = Color(0xFFFFE8F3)
+// Luminous dreamy sky palette for Liquid Glass backdrop
+val SkyTop = Color(0xFF79C7FF)
+val SkyMid = Color(0xFFBCE7FF)
+val SkyBottom = Color(0xFFEAF6FF)
+
+// Liquid Glass surface tokens
+val GlassFillTop = Color(0xCCFFFFFF)
+val GlassFillMid = Color(0x78FFFFFF)
+val GlassFillBottom = Color(0xA6E6F6FF)
+val GlassBorderBright = Color(0xE6FFFFFF)
+val GlassBorderSoft = Color(0x73B8DCFF)
 
 // Text
-val Ink = Color(0xFF2B2D5B)
-val InkSoft = Color(0xFF6B6F9E)
+val Ink = Color(0xFF212B59)
+val InkSoft = Color(0xFF566494)
+val WarmBrown = Color(0xFF7B4800)
 
-// Chunky button faces (face + darker "edge" for the 3D look)
-val Sun = Color(0xFFFFC93C)
-val SunEdge = Color(0xFFE09A00)
-val Mint = Color(0xFF2FD39A)
-val MintEdge = Color(0xFF14996C)
-val Coral = Color(0xFFFF6B6B)
-val CoralEdge = Color(0xFFD13F4A)
-val Grape = Color(0xFF8B5CF6)
-val GrapeEdge = Color(0xFF6A3BD3)
-val Ocean = Color(0xFF38A8FF)
-val OceanEdge = Color(0xFF1B78D0)
+// Liquid candy glass accents (face + deeper edge for translucent 3D depth)
+val Sun = Color(0xFFFFCA3A)
+val SunEdge = Color(0xFFE08E00)
+val Mint = Color(0xFF28D59C)
+val MintEdge = Color(0xFF0E966C)
+val Coral = Color(0xFFFF6464)
+val CoralEdge = Color(0xFFCC2E3C)
+val Grape = Color(0xFF8B63F8)
+val GrapeEdge = Color(0xFF6038D1)
+val Ocean = Color(0xFF33A6FF)
+val OceanEdge = Color(0xFF1270C9)
 
-val StarGold = Color(0xFFFFB800)
+val StarGold = Color(0xFFFFC107)
+val StarGoldDeep = Color(0xFFE58A00)
+
+// Authentic Raha 2-octave red frame tones
+val RahaRedTop = Color(0xFFF44E43)
+val RahaRedMid = Color(0xFFD92727)
+val RahaRedDark = Color(0xFFA21515)
+val RahaRedWall = Color(0xFF7D0E12)
 
 /** Vazirmatn (SIL OFL) is bundled in res/font, so the app looks identical offline on every phone. */
 val AppFont = FontFamily(
