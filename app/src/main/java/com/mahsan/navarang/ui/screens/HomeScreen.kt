@@ -1,6 +1,7 @@
 package com.mahsan.navarang.ui.screens
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -221,6 +222,7 @@ private fun SongCard(song: Song, earnedStars: Int, onClick: () -> Unit) {
             .shadow(8.dp, shape)
             .clip(shape)
             .background(Brush.linearGradient(gradient))
+            .border(1.5.dp, Color.White.copy(alpha = 0.78f), shape)
             .pointerInput(Unit) {
                 detectTapGestures(
                     onPress = {
@@ -281,12 +283,19 @@ private fun SongCard(song: Song, earnedStars: Int, onClick: () -> Unit) {
                         fontWeight = FontWeight.ExtraBold
                     )
                 }
-                Row(verticalAlignment = Alignment.CenterVertically) {
+                Row(
+                    modifier = Modifier
+                        .clip(RoundedCornerShape(50))
+                        .background(Color.White.copy(alpha = 0.65f))
+                        .padding(horizontal = 8.dp, vertical = 2.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(2.dp)
+                ) {
                     repeat(song.steps.size) { i ->
                         Text(
                             text = if (i < earnedStars) "⭐" else "☆",
-                            fontSize = 18.sp,
-                            color = if (i < earnedStars) StarGold else Color.White
+                            fontSize = 16.sp,
+                            color = if (i < earnedStars) StarGold else Color(0xFFB45309).copy(alpha = 0.42f)
                         )
                     }
                 }
