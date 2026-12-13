@@ -1,0 +1,163 @@
+{
+  "id": "mary_little_lamb",
+  "title": "بره کوچولوی من",
+  "subtitle": "فقط ۴ رنگ! بهترین آهنگ برای شروع",
+  "category": "کودکانه",
+  "difficulty": "easy",
+  "defaultBpm": 108,
+  "defaultOctave": 1,
+  "emoji": "🐑",
+  "steps": [
+    {
+      "id": 1,
+      "title": "بره کوچولو دنبال من میاد",
+      "hint": "قرمز، بنفش، آبی، بنفش، سه بار قرمز!",
+      "notes": [
+        {
+          "pitch": "E",
+          "octave": 1,
+          "beats": 1.0
+        },
+        {
+          "pitch": "D",
+          "octave": 1,
+          "beats": 1.0
+        },
+        {
+          "pitch": "C",
+          "octave": 1,
+          "beats": 1.0
+        },
+        {
+          "pitch": "D",
+          "octave": 1,
+          "beats": 1.0
+        },
+        {
+          "pitch": "E",
+          "octave": 1,
+          "beats": 1.0
+        },
+        {
+          "pitch": "E",
+          "octave": 1,
+          "beats": 1.0
+        },
+        {
+          "pitch": "E",
+          "octave": 1,
+          "beats": 2.0
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "title": "پشم سفید و نرم داره",
+      "hint": "سه بار بنفش، بعد قرمز و دو تا زرد!",
+      "notes": [
+        {
+          "pitch": "D",
+          "octave": 1,
+          "beats": 1.0
+        },
+        {
+          "pitch": "D",
+          "octave": 1,
+          "beats": 1.0
+        },
+        {
+          "pitch": "D",
+          "octave": 1,
+          "beats": 2.0
+        },
+        {
+          "pitch": "E",
+          "octave": 1,
+          "beats": 1.0
+        },
+        {
+          "pitch": "G",
+          "octave": 1,
+          "beats": 1.0
+        },
+        {
+          "pitch": "G",
+          "octave": 1,
+          "beats": 2.0
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "title": "پایان مهربون آهنگ",
+      "hint": "مثل مرحله ۱ ولی آخرش روی آبی تموم میشه",
+      "notes": [
+        {
+          "pitch": "E",
+          "octave": 1,
+          "beats": 1.0
+        },
+        {
+          "pitch": "D",
+          "octave": 1,
+          "beats": 1.0
+        },
+        {
+          "pitch": "C",
+          "octave": 1,
+          "beats": 1.0
+        },
+        {
+          "pitch": "D",
+          "octave": 1,
+          "beats": 1.0
+        },
+        {
+          "pitch": "E",
+          "octave": 1,
+          "beats": 1.0
+        },
+        {
+          "pitch": "E",
+          "octave": 1,
+          "beats": 1.0
+        },
+        {
+          "pitch": "E",
+          "octave": 1,
+          "beats": 1.0
+        },
+        {
+          "pitch": "E",
+          "octave": 1,
+          "beats": 1.0
+        },
+        {
+          "pitch": "D",
+          "octave": 1,
+          "beats": 1.0
+        },
+        {
+          "pitch": "D",
+          "octave": 1,
+          "beats": 1.0
+        },
+        {
+          "pitch": "E",
+          "octave": 1,
+          "beats": 1.0
+        },
+        {
+          "pitch": "D",
+          "octave": 1,
+          "beats": 1.0
+        },
+        {
+          "pitch": "C",
+          "octave": 1,
+          "beats": 3.0
+        }
+      ]
+    }
+  ]
+}

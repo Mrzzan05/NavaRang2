@@ -9,6 +9,7 @@ import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
@@ -27,9 +28,6 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
@@ -54,6 +52,7 @@ import com.mahsan.navarang.ui.theme.Coral
 import com.mahsan.navarang.ui.theme.CoralEdge
 import com.mahsan.navarang.ui.theme.Grape
 import com.mahsan.navarang.ui.theme.Ink
+import com.mahsan.navarang.ui.theme.InkSoft
 import com.mahsan.navarang.ui.theme.Mint
 import com.mahsan.navarang.ui.theme.MintEdge
 import com.mahsan.navarang.ui.theme.Ocean
@@ -87,82 +86,50 @@ fun PlayScreen(
     val activeBarIds = step.notes.mapNotNull { resolveBar(it.pitch, it.octave, state.octaveShift)?.id }.toSet()
     val profile = state.prefs.colorProfile
 
+    val expectedPracticePitch = if (state.practiceMode) {
+        step.notes.getOrNull(state.practiceNoteIndex)?.let { Pitch.fromSymbol(it.pitch) }
+    } else null
+
     Column(
         modifier = Modifier
             .fillMaxSize()
-            .padding(horizontal = 14.dp, vertical = 6.dp),
-        verticalArrangement = Arrangement.spacedBy(4.dp)
+            .padding(horizontal = 12.dp, vertical = 6.dp),
+        verticalArrangement = Arrangement.spacedBy(5.dp)
     ) {
-        // ---------- Row A: home, title, actions ----------
+        // ---------- Row A: Home, Title, Step Selector Pill, Primary Actions ----------
         Row(
             modifier = Modifier.fillMaxWidth(),
             verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(10.dp)
+            horizontalArrangement = Arrangement.spacedBy(8.dp)
         ) {
-            RoundEmojiButton(emoji = "🏠", size = 44.dp, onClick = onBack)
+            RoundEmojiButton(emoji = "🏠", size = 40.dp, onClick = onBack)
+
             Text(
                 text = "${song.emoji} ${song.title}",
                 modifier = Modifier.weight(1f),
-                fontSize = 18.sp,
+                fontSize = 16.sp,
                 fontWeight = FontWeight.Black,
                 color = Ink,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis
             )
-            if (state.isPlayingDemo) {
-                ChunkyButton(
-                    label = "وایسا",
-                    emoji = "⏹️",
-                    face = Coral,
-                    edge = CoralEdge,
-                    height = 42.dp,
-                    fontSize = 14.sp,
-                    onClick = onToggleDemo
-                )
-            } else {
-                ChunkyButton(
-                    label = "گوش بده",
-                    emoji = "🎧",
-                    face = Mint,
-                    edge = MintEdge,
-                    height = 42.dp,
-                    fontSize = 14.sp,
-                    onClick = onToggleDemo
-                )
-            }
-            if (state.practiceMode) {
-                ChunkyButton(
-                    label = "تمام",
-                    emoji = "✋",
-                    face = Coral,
-                    edge = CoralEdge,
-                    height = 42.dp,
-                    fontSize = 14.sp,
-                    onClick = onExitPractice
-                )
-            } else {
-                ChunkyButton(
-                    label = "نوبت منه!",
-                    emoji = "🎯",
-                    face = Sun,
-                    edge = SunEdge,
-                    contentColor = Ink,
-                    height = 42.dp,
-                    fontSize = 14.sp,
-                    onClick = onStartPractice
-                )
-            }
-        }
 
-        // ---------- Row B: steps, color trail, speed ----------
-        Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .height(50.dp),
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(10.dp)
-        ) {
-            Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
+            // Distinct frosted pill tray for Steps (separated from Note Trail!)
+            Row(
+                modifier = Modifier
+                    .clip(RoundedCornerShape(50))
+                    .background(Color.White.copy(alpha = 0.78f))
+                    .border(1.dp, Color(0xFFD7DBF5), RoundedCornerShape(50))
+                    .padding(horizontal = 8.dp, vertical = 3.dp),
+                horizontalArrangement = Arrangement.spacedBy(5.dp),
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Text(
+                    text = "مرحله:",
+                    fontSize = 11.sp,
+                    fontWeight = FontWeight.ExtraBold,
+                    color = InkSoft
+                )
                 song.steps.forEachIndexed { idx, s ->
                     StepBubble(
                         number = s.id,
@@ -173,6 +140,60 @@ fun PlayScreen(
                 }
             }
 
+            if (state.isPlayingDemo) {
+                ChunkyButton(
+                    label = "وایسا",
+                    emoji = "⏹️",
+                    face = Coral,
+                    edge = CoralEdge,
+                    height = 40.dp,
+                    fontSize = 13.sp,
+                    onClick = onToggleDemo
+                )
+            } else {
+                ChunkyButton(
+                    label = "گوش بده",
+                    emoji = "🎧",
+                    face = Mint,
+                    edge = MintEdge,
+                    height = 40.dp,
+                    fontSize = 13.sp,
+                    onClick = onToggleDemo
+                )
+            }
+
+            if (state.practiceMode) {
+                ChunkyButton(
+                    label = "تمام",
+                    emoji = "✋",
+                    face = Coral,
+                    edge = CoralEdge,
+                    height = 40.dp,
+                    fontSize = 13.sp,
+                    onClick = onExitPractice
+                )
+            } else {
+                ChunkyButton(
+                    label = "نوبت منه!",
+                    emoji = "🎯",
+                    face = Sun,
+                    edge = SunEdge,
+                    contentColor = Ink,
+                    height = 40.dp,
+                    fontSize = 13.sp,
+                    onClick = onStartPractice
+                )
+            }
+        }
+
+        // ---------- Row B: Dedicated Note Trail Card + Speed/Octave Controls ----------
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .height(48.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(8.dp)
+        ) {
             val listState = rememberLazyListState()
             LaunchedEffect(state.activeNoteIndex, state.currentStepIndex) {
                 val idx = state.activeNoteIndex
@@ -182,29 +203,46 @@ fun PlayScreen(
                     listState.scrollToItem(0)
                 }
             }
-            LazyRow(
-                state = listState,
-                modifier = Modifier.weight(1f),
-                horizontalArrangement = Arrangement.spacedBy(6.dp),
-                verticalAlignment = Alignment.CenterVertically
+
+            // Frosted rounded tray keeps note pills neatly framed with zero harsh clipping
+            Box(
+                modifier = Modifier
+                    .weight(1f)
+                    .fillMaxSize()
+                    .clip(RoundedCornerShape(24.dp))
+                    .background(Color.White.copy(alpha = 0.86f))
+                    .border(1.5.dp, Color(0xFFE2E8F0), RoundedCornerShape(24.dp)),
+                contentAlignment = Alignment.CenterStart
             ) {
-                itemsIndexed(step.notes) { idx, songNote ->
-                    val pitch = Pitch.fromSymbol(songNote.pitch) ?: Pitch.C
-                    val style = profile.styleFor(pitch)
-                    TrailNote(
-                        number = idx + 1,
-                        fill = style.fill,
-                        border = style.border,
-                        content = style.content,
-                        isLong = songNote.beats >= 2.0,
-                        isActive = state.activeNoteIndex == idx,
-                        isDone = state.practiceMode && idx < state.practiceNoteIndex,
-                        onClick = { resolveBar(songNote.pitch, songNote.octave, state.octaveShift)?.let(onBarTap) }
-                    )
+                LazyRow(
+                    state = listState,
+                    modifier = Modifier.fillMaxWidth(),
+                    contentPadding = PaddingValues(horizontal = 10.dp),
+                    horizontalArrangement = Arrangement.spacedBy(6.dp),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    itemsIndexed(step.notes) { idx, songNote ->
+                        val pitch = Pitch.fromSymbol(songNote.pitch) ?: Pitch.C
+                        val style = profile.styleFor(pitch)
+                        TrailNote(
+                            number = idx + 1,
+                            fill = style.fill,
+                            border = style.border,
+                            content = style.content,
+                            isLong = songNote.beats >= 2.0,
+                            isActive = state.activeNoteIndex == idx,
+                            isDone = state.practiceMode && idx < state.practiceNoteIndex,
+                            onClick = { resolveBar(songNote.pitch, songNote.octave, state.octaveShift)?.let(onBarTap) }
+                        )
+                    }
                 }
             }
 
-            Row(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalAlignment = Alignment.CenterVertically) {
+            // Speed & Octave grouped cleanly on the left
+            Row(
+                horizontalArrangement = Arrangement.spacedBy(5.dp),
+                verticalAlignment = Alignment.CenterVertically
+            ) {
                 PlaySpeed.entries.forEach { sp ->
                     MiniToggle(emoji = speedEmoji(sp), selected = state.speed == sp, onClick = { onSetSpeed(sp) })
                 }
@@ -217,25 +255,74 @@ fun PlayScreen(
             }
         }
 
-        // ---------- Row C: speech bubble ----------
-        Box(
+        // ---------- Row C: Compact Coach / Hint Pill ----------
+        Row(
             modifier = Modifier
                 .fillMaxWidth()
                 .clip(RoundedCornerShape(50))
-                .background(if (state.practiceMode) Color(0xFFFFF0B3) else Color.White.copy(alpha = 0.85f))
-                .padding(horizontal = 16.dp, vertical = 4.dp)
+                .background(if (state.practiceMode) Color(0xFFFFF3C4) else Color.White.copy(alpha = 0.85f))
+                .border(
+                    1.dp,
+                    if (state.practiceMode) Color(0xFFF59E0B).copy(alpha = 0.45f) else Color(0xFFE2E8F0),
+                    RoundedCornerShape(50)
+                )
+                .padding(horizontal = 14.dp, vertical = 4.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.SpaceBetween
         ) {
-            Text(
-                text = "🐥  " + (state.practiceFeedback ?: "${step.title} — ${step.hint}"),
-                fontSize = 14.sp,
-                fontWeight = FontWeight.Bold,
-                color = if (state.practiceMode) Color(0xFF8A5A00) else Ink,
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis
-            )
+            Row(
+                modifier = Modifier.weight(1f),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(6.dp)
+            ) {
+                Text(text = "🐥", fontSize = 15.sp)
+                if (state.practiceMode && expectedPracticePitch != null) {
+                    val cStyle = profile.styleFor(expectedPracticePitch)
+                    Text(
+                        text = state.practiceFeedback ?: "حالا روی این رنگ بزن:",
+                        fontSize = 13.sp,
+                        fontWeight = FontWeight.Bold,
+                        color = Color(0xFF8A5A00),
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis
+                    )
+                    Box(
+                        modifier = Modifier
+                            .clip(RoundedCornerShape(50))
+                            .background(cStyle.fill)
+                            .padding(horizontal = 10.dp, vertical = 1.dp)
+                    ) {
+                        Text(
+                            text = cStyle.nameFa,
+                            color = cStyle.content,
+                            fontSize = 12.sp,
+                            fontWeight = FontWeight.Black
+                        )
+                    }
+                } else {
+                    Text(
+                        text = "${step.title} — ${step.hint}",
+                        fontSize = 13.sp,
+                        fontWeight = FontWeight.Bold,
+                        color = Ink,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis
+                    )
+                }
+            }
+
+            if (state.practiceMode) {
+                Spacer(modifier = Modifier.width(8.dp))
+                Text(
+                    text = "${(state.practiceNoteIndex + 1).toFa()} از ${step.notes.size.toFa()}",
+                    fontSize = 12.sp,
+                    fontWeight = FontWeight.Black,
+                    color = Color(0xFF8A5A00)
+                )
+            }
         }
 
-        // ---------- The bellz ----------
+        // ---------- Interactive Raha Bellz ----------
         BellzBoard(
             colorProfile = profile,
             highlightedBarId = state.highlightedBarId,
@@ -253,22 +340,22 @@ fun PlayScreen(
 private fun StepBubble(number: Int, selected: Boolean, done: Boolean, onClick: () -> Unit) {
     Box(
         modifier = Modifier
-            .size(42.dp)
+            .size(34.dp)
             .pointerInput(Unit) { detectTapGestures(onTap = { onClick() }) }
     ) {
         Box(
             modifier = Modifier
                 .fillMaxSize()
-                .padding(2.dp)
-                .shadow(if (selected) 6.dp else 2.dp, CircleShape)
+                .padding(1.dp)
+                .shadow(if (selected) 4.dp else 1.dp, CircleShape)
                 .clip(CircleShape)
                 .background(if (selected) Grape else Color.White)
-                .border(2.dp, if (selected) Color.White else Color(0xFFD7DBF5), CircleShape),
+                .border(1.5.dp, if (selected) Color.White else Color(0xFFD7DBF5), CircleShape),
             contentAlignment = Alignment.Center
         ) {
             Text(
                 text = number.toFa(),
-                fontSize = 18.sp,
+                fontSize = 14.sp,
                 fontWeight = FontWeight.Black,
                 color = if (selected) Color.White else Ink
             )
@@ -276,7 +363,7 @@ private fun StepBubble(number: Int, selected: Boolean, done: Boolean, onClick: (
         if (done) {
             Text(
                 text = "⭐",
-                fontSize = 15.sp,
+                fontSize = 12.sp,
                 modifier = Modifier
                     .align(Alignment.TopEnd)
                     .offset(x = 3.dp, y = (-4).dp)
@@ -289,14 +376,14 @@ private fun StepBubble(number: Int, selected: Boolean, done: Boolean, onClick: (
 private fun MiniToggle(emoji: String, selected: Boolean, onClick: () -> Unit) {
     Box(
         modifier = Modifier
-            .size(38.dp)
+            .size(36.dp)
             .clip(CircleShape)
-            .background(if (selected) Sun else Color.White.copy(alpha = 0.85f))
+            .background(if (selected) Sun else Color.White.copy(alpha = 0.9f))
             .border(2.dp, if (selected) Color.White else Color(0xFFD7DBF5), CircleShape)
             .pointerInput(Unit) { detectTapGestures(onTap = { onClick() }) },
         contentAlignment = Alignment.Center
     ) {
-        Text(text = emoji, fontSize = 18.sp)
+        Text(text = emoji, fontSize = 16.sp)
     }
 }
 
@@ -312,28 +399,28 @@ private fun TrailNote(
     onClick: () -> Unit
 ) {
     val scale by animateFloatAsState(
-        targetValue = if (isActive) 1.14f else 1f,
+        targetValue = if (isActive) 1.10f else 1f,
         animationSpec = spring(dampingRatio = Spring.DampingRatioMediumBouncy),
         label = "trailScale"
     )
-    val shape = RoundedCornerShape(22.dp)
+    val shape = RoundedCornerShape(18.dp)
     Box(
         modifier = Modifier
-            .width(if (isLong) 78.dp else 48.dp)
-            .height(42.dp)
+            .width(if (isLong) 68.dp else 40.dp)
+            .height(34.dp)
             .scale(scale)
-            .alpha(if (isDone) 0.35f else 1f)
-            .shadow(if (isActive) 6.dp else 2.dp, shape)
+            .alpha(if (isDone) 0.34f else 1f)
+            .shadow(if (isActive) 5.dp else 2.dp, shape)
             .clip(shape)
-            .background(Brush.verticalGradient(listOf(lerp(fill, Color.White, 0.28f), fill)))
-            .border(if (isActive) 3.dp else 2.dp, if (isActive) Color(0xFFFFF176) else border, shape)
+            .background(Brush.verticalGradient(listOf(lerp(fill, Color.White, 0.25f), fill)))
+            .border(if (isActive) 3.dp else 1.5.dp, if (isActive) Color(0xFFFFEB3B) else border, shape)
             .pointerInput(Unit) { detectTapGestures(onTap = { onClick() }) },
         contentAlignment = Alignment.Center
     ) {
         Text(
             text = if (isDone) "✓" else if (isLong) "${number.toFa()} ••" else number.toFa(),
             color = content,
-            fontSize = 15.sp,
+            fontSize = 13.sp,
             fontWeight = FontWeight.Black
         )
     }
