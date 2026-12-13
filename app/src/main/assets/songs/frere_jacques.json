@@ -15,42 +15,42 @@
       "notes": [
         {
           "pitch": "C",
-          "octave": 1,
+          "octave": 2,
           "beats": 1.0
         },
         {
           "pitch": "D",
-          "octave": 1,
+          "octave": 2,
           "beats": 1.0
         },
         {
           "pitch": "E",
-          "octave": 1,
+          "octave": 2,
           "beats": 1.0
         },
         {
           "pitch": "C",
-          "octave": 1,
+          "octave": 2,
           "beats": 1.0
         },
         {
           "pitch": "C",
-          "octave": 1,
+          "octave": 2,
           "beats": 1.0
         },
         {
           "pitch": "D",
-          "octave": 1,
+          "octave": 2,
           "beats": 1.0
         },
         {
           "pitch": "E",
-          "octave": 1,
+          "octave": 2,
           "beats": 1.0
         },
         {
           "pitch": "C",
-          "octave": 1,
+          "octave": 2,
           "beats": 1.0
         }
       ]
@@ -62,32 +62,32 @@
       "notes": [
         {
           "pitch": "E",
-          "octave": 1,
+          "octave": 2,
           "beats": 1.0
         },
         {
           "pitch": "F",
-          "octave": 1,
+          "octave": 2,
           "beats": 1.0
         },
         {
           "pitch": "G",
-          "octave": 1,
+          "octave": 2,
           "beats": 2.0
         },
         {
           "pitch": "E",
-          "octave": 1,
+          "octave": 2,
           "beats": 1.0
         },
         {
           "pitch": "F",
-          "octave": 1,
+          "octave": 2,
           "beats": 1.0
         },
         {
           "pitch": "G",
-          "octave": 1,
+          "octave": 2,
           "beats": 2.0
         }
       ]
@@ -95,41 +95,41 @@
     {
       "id": 3,
       "title": "دینگ دانگ، زنگ مدرسه!",
-      "hint": "زرد، سبز روشن، زرد، نارنجی، قرمز، آبی",
+      "hint": "زرد، سبز روشن، زرد، نارنجی، قرمز، آبی — آخرش آبی، بعد زرد (از ردیف بزرگ‌ها، پایین‌تر!) و دوباره آبی",
       "notes": [
         {
           "pitch": "G",
-          "octave": 1,
+          "octave": 2,
           "beats": 0.75
         },
         {
           "pitch": "A",
-          "octave": 1,
+          "octave": 2,
           "beats": 0.5
         },
         {
           "pitch": "G",
-          "octave": 1,
+          "octave": 2,
           "beats": 0.75
         },
         {
           "pitch": "F",
-          "octave": 1,
+          "octave": 2,
           "beats": 0.75
         },
         {
           "pitch": "E",
-          "octave": 1,
+          "octave": 2,
           "beats": 1.0
         },
         {
           "pitch": "C",
-          "octave": 1,
+          "octave": 2,
           "beats": 2.0
         },
         {
           "pitch": "C",
-          "octave": 1,
+          "octave": 2,
           "beats": 1.0
         },
         {
@@ -139,7 +139,7 @@
         },
         {
           "pitch": "C",
-          "octave": 1,
+          "octave": 2,
           "beats": 2.5
         }
       ]
