@@ -1,0 +1,143 @@
+{
+  "id": "ode_to_joy",
+  "title": "سرود شادی (بتهوون)",
+  "subtitle": "یک شاهکار کلاسیک فقط با ۵ رنگ!",
+  "category": "کلاسیک",
+  "difficulty": "medium",
+  "defaultBpm": 110,
+  "defaultOctave": 1,
+  "emoji": "🎻",
+  "steps": [
+    {
+      "id": 1,
+      "title": "بخش اول سرود شادی",
+      "hint": "از قرمز بالا برو تا زرد، بعد پله‌پله برگرد تا آبی",
+      "notes": [
+        {
+          "pitch": "E",
+          "octave": 1,
+          "beats": 1.0
+        },
+        {
+          "pitch": "E",
+          "octave": 1,
+          "beats": 1.0
+        },
+        {
+          "pitch": "F",
+          "octave": 1,
+          "beats": 1.0
+        },
+        {
+          "pitch": "G",
+          "octave": 1,
+          "beats": 1.0
+        },
+        {
+          "pitch": "G",
+          "octave": 1,
+          "beats": 1.0
+        },
+        {
+          "pitch": "F",
+          "octave": 1,
+          "beats": 1.0
+        },
+        {
+          "pitch": "E",
+          "octave": 1,
+          "beats": 1.0
+        },
+        {
+          "pitch": "D",
+          "octave": 1,
+          "beats": 1.0
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "title": "بخش دوم سرود شادی",
+      "hint": "دو تا آبی، بنفش، قرمز، قرمز، بنفش، بنفش",
+      "notes": [
+        {
+          "pitch": "C",
+          "octave": 1,
+          "beats": 1.0
+        },
+        {
+          "pitch": "C",
+          "octave": 1,
+          "beats": 1.0
+        },
+        {
+          "pitch": "D",
+          "octave": 1,
+          "beats": 1.0
+        },
+        {
+          "pitch": "E",
+          "octave": 1,
+          "beats": 1.0
+        },
+        {
+          "pitch": "E",
+          "octave": 1,
+          "beats": 1.5
+        },
+        {
+          "pitch": "D",
+          "octave": 1,
+          "beats": 0.5
+        },
+        {
+          "pitch": "D",
+          "octave": 1,
+          "beats": 2.0
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "title": "پایان باشکوه!",
+      "hint": "دقیقاً مثل بخش دوم ولی آخرش روی آبی تموم میشه",
+      "notes": [
+        {
+          "pitch": "C",
+          "octave": 1,
+          "beats": 1.0
+        },
+        {
+          "pitch": "C",
+          "octave": 1,
+          "beats": 1.0
+        },
+        {
+          "pitch": "D",
+          "octave": 1,
+          "beats": 1.0
+        },
+        {
+          "pitch": "E",
+          "octave": 1,
+          "beats": 1.0
+        },
+        {
+          "pitch": "D",
+          "octave": 1,
+          "beats": 1.5
+        },
+        {
+          "pitch": "C",
+          "octave": 1,
+          "beats": 0.5
+        },
+        {
+          "pitch": "C",
+          "octave": 1,
+          "beats": 2.5
+        }
+      ]
+    }
+  ]
+}

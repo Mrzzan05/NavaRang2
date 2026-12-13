@@ -1,0 +1,290 @@
+{
+  "id": "jingle_bells",
+  "title": "جینگل بلز (کریسمس)",
+  "subtitle": "فقط ۵ رنگ اول! خیلی ساده و شاد",
+  "category": "کریسمس",
+  "difficulty": "easy",
+  "defaultBpm": 118,
+  "defaultOctave": 1,
+  "emoji": "🎄",
+  "steps": [
+    {
+      "id": 1,
+      "title": "جینگل بلز، جینگل آل دِ وِی!",
+      "hint": "سه بار قرمز، سه بار قرمز، بعدش قرمز-زرد-آبی-بنفش-قرمز",
+      "notes": [
+        {
+          "pitch": "E",
+          "octave": 1,
+          "beats": 1.0
+        },
+        {
+          "pitch": "E",
+          "octave": 1,
+          "beats": 1.0
+        },
+        {
+          "pitch": "E",
+          "octave": 1,
+          "beats": 2.0
+        },
+        {
+          "pitch": "E",
+          "octave": 1,
+          "beats": 1.0
+        },
+        {
+          "pitch": "E",
+          "octave": 1,
+          "beats": 1.0
+        },
+        {
+          "pitch": "E",
+          "octave": 1,
+          "beats": 2.0
+        },
+        {
+          "pitch": "E",
+          "octave": 1,
+          "beats": 1.0
+        },
+        {
+          "pitch": "G",
+          "octave": 1,
+          "beats": 1.0
+        },
+        {
+          "pitch": "C",
+          "octave": 1,
+          "beats": 1.5
+        },
+        {
+          "pitch": "D",
+          "octave": 1,
+          "beats": 0.5
+        },
+        {
+          "pitch": "E",
+          "octave": 1,
+          "beats": 3.5
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "title": "سوار بر سورتمه!",
+      "hint": "پنج بار نارنجی، چهار بار قرمز، بعدش بنفش و زرد",
+      "notes": [
+        {
+          "pitch": "F",
+          "octave": 1,
+          "beats": 1.0
+        },
+        {
+          "pitch": "F",
+          "octave": 1,
+          "beats": 1.0
+        },
+        {
+          "pitch": "F",
+          "octave": 1,
+          "beats": 1.5
+        },
+        {
+          "pitch": "F",
+          "octave": 1,
+          "beats": 0.5
+        },
+        {
+          "pitch": "F",
+          "octave": 1,
+          "beats": 1.0
+        },
+        {
+          "pitch": "E",
+          "octave": 1,
+          "beats": 1.0
+        },
+        {
+          "pitch": "E",
+          "octave": 1,
+          "beats": 1.0
+        },
+        {
+          "pitch": "E",
+          "octave": 1,
+          "beats": 1.0
+        },
+        {
+          "pitch": "E",
+          "octave": 1,
+          "beats": 1.0
+        },
+        {
+          "pitch": "D",
+          "octave": 1,
+          "beats": 1.0
+        },
+        {
+          "pitch": "D",
+          "octave": 1,
+          "beats": 1.0
+        },
+        {
+          "pitch": "E",
+          "octave": 1,
+          "beats": 1.0
+        },
+        {
+          "pitch": "D",
+          "octave": 1,
+          "beats": 2.0
+        },
+        {
+          "pitch": "G",
+          "octave": 1,
+          "beats": 2.5
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "title": "دوباره جینگل بلز!",
+      "hint": "دقیقاً مثل مرحله ۱ که از قبل بلدی!",
+      "notes": [
+        {
+          "pitch": "E",
+          "octave": 1,
+          "beats": 1.0
+        },
+        {
+          "pitch": "E",
+          "octave": 1,
+          "beats": 1.0
+        },
+        {
+          "pitch": "E",
+          "octave": 1,
+          "beats": 2.0
+        },
+        {
+          "pitch": "E",
+          "octave": 1,
+          "beats": 1.0
+        },
+        {
+          "pitch": "E",
+          "octave": 1,
+          "beats": 1.0
+        },
+        {
+          "pitch": "E",
+          "octave": 1,
+          "beats": 2.0
+        },
+        {
+          "pitch": "E",
+          "octave": 1,
+          "beats": 1.0
+        },
+        {
+          "pitch": "G",
+          "octave": 1,
+          "beats": 1.0
+        },
+        {
+          "pitch": "C",
+          "octave": 1,
+          "beats": 1.5
+        },
+        {
+          "pitch": "D",
+          "octave": 1,
+          "beats": 0.5
+        },
+        {
+          "pitch": "E",
+          "octave": 1,
+          "beats": 3.5
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "title": "پایان قشنگ جشن!",
+      "hint": "پنج بار نارنجی، چهار بار قرمز، بعدش دو زرد، نارنجی، بنفش و آبی",
+      "notes": [
+        {
+          "pitch": "F",
+          "octave": 1,
+          "beats": 1.0
+        },
+        {
+          "pitch": "F",
+          "octave": 1,
+          "beats": 1.0
+        },
+        {
+          "pitch": "F",
+          "octave": 1,
+          "beats": 1.5
+        },
+        {
+          "pitch": "F",
+          "octave": 1,
+          "beats": 0.5
+        },
+        {
+          "pitch": "F",
+          "octave": 1,
+          "beats": 1.0
+        },
+        {
+          "pitch": "E",
+          "octave": 1,
+          "beats": 1.0
+        },
+        {
+          "pitch": "E",
+          "octave": 1,
+          "beats": 1.0
+        },
+        {
+          "pitch": "E",
+          "octave": 1,
+          "beats": 1.0
+        },
+        {
+          "pitch": "E",
+          "octave": 1,
+          "beats": 1.0
+        },
+        {
+          "pitch": "G",
+          "octave": 1,
+          "beats": 1.0
+        },
+        {
+          "pitch": "G",
+          "octave": 1,
+          "beats": 1.0
+        },
+        {
+          "pitch": "F",
+          "octave": 1,
+          "beats": 1.0
+        },
+        {
+          "pitch": "D",
+          "octave": 1,
+          "beats": 1.0
+        },
+        {
+          "pitch": "C",
+          "octave": 1,
+          "beats": 3.5
+        }
+      ]
+    }
+  ]
+}

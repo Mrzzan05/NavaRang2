@@ -1,0 +1,165 @@
+{
+  "id": "happy_birthday",
+  "title": "تولدت مبارک",
+  "subtitle": "برای جشن تولد مامان و بابا و دوستات!",
+  "category": "جشن",
+  "difficulty": "medium",
+  "defaultBpm": 104,
+  "defaultOctave": 1,
+  "emoji": "🎂",
+  "steps": [
+    {
+      "id": 1,
+      "title": "تولد، تولد، تولدت مبارک!",
+      "hint": "دو تا آبی، بنفش، آبی، نارنجی، قرمز",
+      "notes": [
+        {
+          "pitch": "C",
+          "octave": 1,
+          "beats": 0.75
+        },
+        {
+          "pitch": "C",
+          "octave": 1,
+          "beats": 0.5
+        },
+        {
+          "pitch": "D",
+          "octave": 1,
+          "beats": 1.25
+        },
+        {
+          "pitch": "C",
+          "octave": 1,
+          "beats": 1.25
+        },
+        {
+          "pitch": "F",
+          "octave": 1,
+          "beats": 1.25
+        },
+        {
+          "pitch": "E",
+          "octave": 1,
+          "beats": 2.5
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "title": "مبارک، مبارک، تولدت مبارک!",
+      "hint": "مثل اولش ولی آخرش زرد و نارنجی بزن",
+      "notes": [
+        {
+          "pitch": "C",
+          "octave": 1,
+          "beats": 0.75
+        },
+        {
+          "pitch": "C",
+          "octave": 1,
+          "beats": 0.5
+        },
+        {
+          "pitch": "D",
+          "octave": 1,
+          "beats": 1.25
+        },
+        {
+          "pitch": "C",
+          "octave": 1,
+          "beats": 1.25
+        },
+        {
+          "pitch": "G",
+          "octave": 1,
+          "beats": 1.25
+        },
+        {
+          "pitch": "F",
+          "octave": 1,
+          "beats": 2.5
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "title": "بیا شمع‌ها رو فوت کن!",
+      "hint": "اینجا می‌پریم روی آبی دومی (تیغه وسطی)!",
+      "notes": [
+        {
+          "pitch": "C",
+          "octave": 1,
+          "beats": 0.75
+        },
+        {
+          "pitch": "C",
+          "octave": 1,
+          "beats": 0.5
+        },
+        {
+          "pitch": "C",
+          "octave": 2,
+          "beats": 1.25
+        },
+        {
+          "pitch": "A",
+          "octave": 1,
+          "beats": 1.25
+        },
+        {
+          "pitch": "F",
+          "octave": 1,
+          "beats": 1.25
+        },
+        {
+          "pitch": "E",
+          "octave": 1,
+          "beats": 1.25
+        },
+        {
+          "pitch": "D",
+          "octave": 1,
+          "beats": 2.5
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "title": "که صد سال زنده باشی!",
+      "hint": "دو تا آبی بالایی، سبز روشن، نارنجی، زرد، نارنجی",
+      "notes": [
+        {
+          "pitch": "C",
+          "octave": 2,
+          "beats": 0.75
+        },
+        {
+          "pitch": "C",
+          "octave": 2,
+          "beats": 0.5
+        },
+        {
+          "pitch": "A",
+          "octave": 1,
+          "beats": 1.25
+        },
+        {
+          "pitch": "F",
+          "octave": 1,
+          "beats": 1.25
+        },
+        {
+          "pitch": "G",
+          "octave": 1,
+          "beats": 1.25
+        },
+        {
+          "pitch": "F",
+          "octave": 1,
+          "beats": 3.0
+        }
+      ]
+    }
+  ]
+}
