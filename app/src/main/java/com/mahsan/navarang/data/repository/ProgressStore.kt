@@ -31,11 +31,10 @@ data class UserPreferences(
     val colorProfile: ColorProfile = ColorProfile.RAHA_2_OCTAVE,
     val worldTheme: WorldTheme = WorldTheme.SKY,
     val instrumentSound: InstrumentSound = InstrumentSound.GLOCKENSPIEL,
-    val language: AppLanguage = AppLanguage.defaultForDevice(),
+    val language: AppLanguage = AppLanguage.FA,
     val showNoteLetters: Boolean = false,
     val useSolfegeNames: Boolean = true,
     val notationMode: NotationMode = NotationMode.COLORS,
-    val voiceEnabled: Boolean = true,
     val muted: Boolean = false,
     val completedSteps: Set<String> = emptySet(),
     val earBestStreak: Int = 0,
@@ -53,7 +52,6 @@ class ProgressStore(private val context: Context) {
         val SHOW_LETTERS = booleanPreferencesKey("show_letters")
         val USE_SOLFEGE = booleanPreferencesKey("use_solfege")
         val NOTATION_MODE = stringPreferencesKey("notation_mode")
-        val VOICE_ENABLED = booleanPreferencesKey("voice_enabled")
         val MUTED = booleanPreferencesKey("muted")
         val COMPLETED_STEPS = stringSetPreferencesKey("completed_steps")
         val EAR_BEST_STREAK = intPreferencesKey("ear_best_streak")
@@ -71,7 +69,6 @@ class ProgressStore(private val context: Context) {
             showNoteLetters = prefs[Keys.SHOW_LETTERS] ?: false,
             useSolfegeNames = prefs[Keys.USE_SOLFEGE] ?: true,
             notationMode = NotationMode.fromId(prefs[Keys.NOTATION_MODE]),
-            voiceEnabled = prefs[Keys.VOICE_ENABLED] ?: true,
             muted = prefs[Keys.MUTED] ?: false,
             completedSteps = prefs[Keys.COMPLETED_STEPS] ?: emptySet(),
             earBestStreak = prefs[Keys.EAR_BEST_STREAK] ?: 0,
@@ -88,7 +85,6 @@ class ProgressStore(private val context: Context) {
     suspend fun setShowNoteLetters(show: Boolean) { context.dataStore.edit { it[Keys.SHOW_LETTERS] = show } }
     suspend fun setUseSolfegeNames(useSolfege: Boolean) { context.dataStore.edit { it[Keys.USE_SOLFEGE] = useSolfege } }
     suspend fun setNotationMode(mode: NotationMode) { context.dataStore.edit { it[Keys.NOTATION_MODE] = mode.id } }
-    suspend fun setVoiceEnabled(enabled: Boolean) { context.dataStore.edit { it[Keys.VOICE_ENABLED] = enabled } }
     suspend fun setMuted(muted: Boolean) { context.dataStore.edit { it[Keys.MUTED] = muted } }
     suspend fun markHomeTourSeen() { context.dataStore.edit { it[Keys.SEEN_HOME_TOUR] = true } }
     suspend fun markPlayTourSeen() { context.dataStore.edit { it[Keys.SEEN_PLAY_TOUR] = true } }

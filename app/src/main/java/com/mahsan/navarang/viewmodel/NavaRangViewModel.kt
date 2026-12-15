@@ -5,8 +5,6 @@ import android.os.SystemClock
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
 import com.mahsan.navarang.audio.BellAudioEngine
-import com.mahsan.navarang.audio.CheerEvent
-import com.mahsan.navarang.audio.VoiceCoachEngine
 import com.mahsan.navarang.data.model.BellBar
 import com.mahsan.navarang.data.model.ColorProfile
 import com.mahsan.navarang.data.model.InstrumentSound
@@ -31,7 +29,17 @@ import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import kotlin.random.Random
 
-enum class AppScreen { HOME, PLAY, FREE_PLAY, EAR_GAME, STAR_RAIN, STICKERS }
+enum class AppScreen {
+    TITLE_HUB,
+    HOME,
+    PLAY,
+    FREE_PLAY,
+    EAR_GAME,
+    STAR_RAIN,
+    STICKERS,
+    WORLD_SELECT,
+    INSTRUMENT_SELECT
+}
 
 enum class PlaySpeed(val labelFa: String, val multiplier: Double) {
     SLOW("آرام", 0.65), NORMAL("معمولی", 1.0), FAST("شاد", 1.25)
@@ -60,7 +68,7 @@ enum class StarRainLevel(val key: String, val maxBarIndex: Int, val fallSpeedFra
 data class RecordedHit(val barId: Int, val offsetMs: Long)
 
 data class NavaRangUiState(
-    val screen: AppScreen = AppScreen.HOME,
+    val screen: AppScreen = AppScreen.TITLE_HUB,
     val songs: List<Song> = emptyList(),
     val selectedDifficulty: String = "all",
     val currentSong: Song? = null,
@@ -126,7 +134,6 @@ class NavaRangViewModel(application: Application) : AndroidViewModel(application
     private val songRepository = SongRepository(application)
     private val progressStore = ProgressStore(application)
     private val audioEngine = BellAudioEngine(application)
-    private val voiceCoach = VoiceCoachEngine(application)
 
     private val _uiState = MutableStateFlow(NavaRangUiState())
     val uiState: StateFlow<NavaRangUiState> = _uiState.asStateFlow()
@@ -147,9 +154,42 @@ class NavaRangViewModel(application: Application) : AndroidViewModel(application
     private val currentLang: AppLanguage get() = _uiState.value.prefs.language
     private val currentInstrument: InstrumentSound get() = _uiState.value.prefs.instrumentSound
     private val isMuted: Boolean get() = _uiState.value.prefs.muted
-    private val isVoiceEnabled: Boolean get() = _uiState.value.prefs.voiceEnabled
 
     fun selectDifficulty(diff: String) { _uiState.update { it.copy(selectedDifficulty = diff) } }
+
+    fun goToTitleHub() {
+        stopAllPlayback()
+        _uiState.update {
+            it.copy(
+                screen = AppScreen.TITLE_HUB, celebrationMessage = null, celebrationIsStarRain = false,
+                practiceMode = false, isConcertMode = false, isRecording = false, isPlayingRecording = false,
+                isPlayingRainbow = false, earIsPlayingPattern = false, earPlayingSlotIndex = null,
+                playingStickerSongId = null, highlightedBarId = null, activeNoteIndex = null, wrongTapBarId = null
+            )
+        }
+    }
+
+    fun openSongs() {
+        stopAllPlayback()
+        _uiState.update {
+            it.copy(
+                screen = AppScreen.HOME, celebrationMessage = null, celebrationIsStarRain = false,
+                practiceMode = false, isConcertMode = false, isRecording = false, isPlayingRecording = false,
+                isPlayingRainbow = false, earIsPlayingPattern = false, earPlayingSlotIndex = null,
+                playingStickerSongId = null, highlightedBarId = null, activeNoteIndex = null, wrongTapBarId = null
+            )
+        }
+    }
+
+    fun openWorldSelect() {
+        stopAllPlayback()
+        _uiState.update { it.copy(screen = AppScreen.WORLD_SELECT, celebrationMessage = null) }
+    }
+
+    fun openInstrumentSelect() {
+        stopAllPlayback()
+        _uiState.update { it.copy(screen = AppScreen.INSTRUMENT_SELECT, celebrationMessage = null) }
+    }
 
     fun openSong(song: Song, concertMode: Boolean = false) {
         stopAllPlayback()
@@ -169,23 +209,22 @@ class NavaRangViewModel(application: Application) : AndroidViewModel(application
 
     fun openFreePlay() {
         stopAllPlayback()
-        if (!_uiState.value.prefs.hasSeenHomeTour) markHomeTourSeen()
         _uiState.update {
             it.copy(
                 screen = AppScreen.FREE_PLAY, practiceMode = false, highlightedBarId = null, lastTappedBarId = null,
                 isRecording = false, isPlayingRecording = false, isPlayingRainbow = false,
-                recentFreePlayBars = emptyList(), wrongTapBarId = null
+                recentFreePlayBars = emptyList(), wrongTapBarId = null, celebrationMessage = null
             )
         }
     }
 
     fun openEarGame() {
         stopAllPlayback()
-        if (!_uiState.value.prefs.hasSeenHomeTour) markHomeTourSeen()
         _uiState.update {
             it.copy(
                 screen = AppScreen.EAR_GAME, practiceMode = false, highlightedBarId = null,
-                earStreak = 0, earRoundWon = false, earPlayingSlotIndex = null, wrongTapBarId = null
+                earStreak = 0, earRoundWon = false, earPlayingSlotIndex = null, wrongTapBarId = null,
+                celebrationMessage = null
             )
         }
         startNewEarRound()
@@ -193,7 +232,6 @@ class NavaRangViewModel(application: Application) : AndroidViewModel(application
 
     fun openStarRain() {
         stopAllPlayback()
-        if (!_uiState.value.prefs.hasSeenHomeTour) markHomeTourSeen()
         _uiState.update {
             it.copy(
                 screen = AppScreen.STAR_RAIN, practiceMode = false, highlightedBarId = null,
@@ -206,24 +244,16 @@ class NavaRangViewModel(application: Application) : AndroidViewModel(application
 
     fun openStickers() {
         stopAllPlayback()
-        _uiState.update { it.copy(screen = AppScreen.STICKERS, practiceMode = false, highlightedBarId = null, playingStickerSongId = null) }
-    }
-
-    fun goHome() {
-        stopAllPlayback()
         _uiState.update {
             it.copy(
-                screen = AppScreen.HOME, celebrationMessage = null, celebrationIsStarRain = false,
-                practiceMode = false, isConcertMode = false, isRecording = false, isPlayingRecording = false,
-                isPlayingRainbow = false, earIsPlayingPattern = false, earPlayingSlotIndex = null,
-                playingStickerSongId = null, highlightedBarId = null, activeNoteIndex = null, wrongTapBarId = null
+                screen = AppScreen.STICKERS, practiceMode = false, highlightedBarId = null,
+                playingStickerSongId = null, celebrationMessage = null
             )
         }
     }
 
     fun onAppBackgrounded() {
         stopAllPlayback()
-        voiceCoach.stop()
         if (_uiState.value.isRecording) {
             _uiState.update { it.copy(isRecording = false) }
         }
@@ -268,26 +298,42 @@ class NavaRangViewModel(application: Application) : AndroidViewModel(application
         }
     }
 
-    // Preferences & Themes & Instruments & Languages & Onboarding
     fun setColorProfile(profile: ColorProfile) { viewModelScope.launch { progressStore.setColorProfile(profile) } }
-    fun setWorldTheme(world: WorldTheme) { viewModelScope.launch { progressStore.setWorldTheme(world) } }
-    fun cycleWorldTheme() { setWorldTheme(_uiState.value.prefs.worldTheme.next()) }
+    fun setWorldTheme(world: WorldTheme) {
+        audioEngine.playStarPop(isMuted)
+        viewModelScope.launch { progressStore.setWorldTheme(world) }
+    }
 
     fun setInstrumentSound(inst: InstrumentSound) {
         audioEngine.ensureInstrumentLoaded(inst)
         viewModelScope.launch { progressStore.setInstrumentSound(inst) }
-        // Play a cheerful sample C6 bar so the child hears the new instrument immediately!
-        viewModelScope.launch {
-            delay(40L)
-            audioEngine.playBar(7, inst, isMuted, 0.9f)
+        // Play a cheerful little 3-note sample arpeggio in the new instrument!
+        playbackJob?.cancel()
+        playbackJob = viewModelScope.launch {
+            delay(50L)
+            for (barId in listOf(7, 9, 11)) {
+                audioEngine.playBar(barId, inst, isMuted, 0.9f)
+                delay(115L)
+            }
         }
     }
 
     fun cycleInstrumentSound() { setInstrumentSound(_uiState.value.prefs.instrumentSound.next()) }
+
+    fun playKittenChime() {
+        val inst = currentInstrument
+        audioEngine.ensureInstrumentLoaded(inst)
+        playbackJob?.cancel()
+        playbackJob = viewModelScope.launch {
+            for (barId in listOf(7, 9, 11, 14)) {
+                audioEngine.playBar(barId, inst, isMuted, 0.92f)
+                delay(95L)
+            }
+        }
+    }
     fun setLanguage(language: AppLanguage) { viewModelScope.launch { progressStore.setLanguage(language) } }
     fun toggleShowNoteLetters() { viewModelScope.launch { progressStore.setShowNoteLetters(!_uiState.value.prefs.showNoteLetters) } }
     fun toggleUseSolfegeNames() { viewModelScope.launch { progressStore.setUseSolfegeNames(!_uiState.value.prefs.useSolfegeNames) } }
-    fun toggleVoiceEnabled() { viewModelScope.launch { progressStore.setVoiceEnabled(!_uiState.value.prefs.voiceEnabled) } }
     fun toggleMute() { viewModelScope.launch { progressStore.setMuted(!_uiState.value.prefs.muted) } }
     fun markHomeTourSeen() { viewModelScope.launch { progressStore.markHomeTourSeen() } }
     fun markPlayTourSeen() { viewModelScope.launch { progressStore.markPlayTourSeen() } }
@@ -472,7 +518,7 @@ class NavaRangViewModel(application: Application) : AndroidViewModel(application
         }
     }
 
-    // Star Rain Arcade Mini-Game
+    // Star Rain Arcade
     fun setStarRainLevel(level: StarRainLevel) {
         _uiState.update {
             it.copy(
@@ -502,7 +548,6 @@ class NavaRangViewModel(application: Application) : AndroidViewModel(application
 
         if (newScore >= _uiState.value.starRainLevel.roundGoal) {
             audioEngine.playCheerChime(isMuted)
-            voiceCoach.speakCheer(CheerEvent.RAIN_WIN, currentLang, isVoiceEnabled, isMuted)
             _uiState.update {
                 it.copy(
                     celebrationMessage = AppStrings.starRainRoundDone(newScore, currentLang),
@@ -573,7 +618,6 @@ class NavaRangViewModel(application: Application) : AndroidViewModel(application
                         )
                     }
                     audioEngine.playCheerChime(isMuted)
-                    voiceCoach.speakCheer(CheerEvent.EAR_WIN, currentLang, isVoiceEnabled, isMuted)
                     playbackJob?.cancel()
                     playbackJob = viewModelScope.launch {
                         delay(1350L)
@@ -589,7 +633,6 @@ class NavaRangViewModel(application: Application) : AndroidViewModel(application
                 }
             } else {
                 audioEngine.playWrongBoop(isMuted)
-                voiceCoach.speakCheer(CheerEvent.TRY_AGAIN, currentLang, isVoiceEnabled, isMuted)
                 _uiState.update {
                     it.copy(
                         earInputIndex = 0, earStreak = 0, wrongTapBarId = bar.id,
@@ -627,7 +670,6 @@ class NavaRangViewModel(application: Application) : AndroidViewModel(application
                         )
                     }
                     audioEngine.playConcertFanfare(isMuted)
-                    voiceCoach.speakCheer(CheerEvent.CONCERT_WIN, currentLang, isVoiceEnabled, isMuted)
                     showCelebration(
                         AppStrings.concertWon(AppStrings.songTitle(song, currentLang), currentLang),
                         hasNext = false,
@@ -644,7 +686,6 @@ class NavaRangViewModel(application: Application) : AndroidViewModel(application
                         )
                     }
                     audioEngine.playCheerChime(isMuted)
-                    voiceCoach.speakCheer(CheerEvent.STEP_WIN, currentLang, isVoiceEnabled, isMuted)
                     val stepId = step?.id ?: (state.currentStepIndex + 1)
                     showCelebration(
                         AppStrings.stepWon(stepId, currentLang),
@@ -698,10 +739,10 @@ class NavaRangViewModel(application: Application) : AndroidViewModel(application
         val state = _uiState.value
         dismissCelebration()
         when {
-            state.celebrationIsStarRain -> goHome()
+            state.celebrationIsStarRain -> goToTitleHub()
             state.celebrationHasNext -> { selectStep(state.currentStepIndex + 1); startPractice() }
             !state.isConcertMode && state.currentSong != null -> { selectConcertMode(); startPractice() }
-            else -> goHome()
+            else -> openSongs()
         }
     }
 
@@ -734,6 +775,5 @@ class NavaRangViewModel(application: Application) : AndroidViewModel(application
     override fun onCleared() {
         super.onCleared()
         audioEngine.release()
-        voiceCoach.release()
     }
 }

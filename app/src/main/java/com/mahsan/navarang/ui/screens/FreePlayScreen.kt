@@ -37,7 +37,7 @@ import com.mahsan.navarang.data.model.RahaInstrument
 import com.mahsan.navarang.ui.components.AnimatedSoundWaveIcon
 import com.mahsan.navarang.ui.components.BellzBoard
 import com.mahsan.navarang.ui.components.ChunkyButton
-import com.mahsan.navarang.ui.components.InstrumentSoundIcon
+import com.mahsan.navarang.ui.components.InstrumentArtIcon
 import com.mahsan.navarang.ui.components.LiquidGlassSurface
 import com.mahsan.navarang.ui.components.LiquidHomeButton
 import com.mahsan.navarang.ui.components.LiquidRoundButton
@@ -171,7 +171,7 @@ fun FreePlayScreen(
 
                 // 3-Instrument Switcher Orb (Bellz / Marimba / Music Box)!
                 LiquidRoundButton(onClick = onCycleInstrument, size = 41.dp) {
-                    InstrumentSoundIcon(state.prefs.instrumentSound, Modifier.size(25.dp))
+                    InstrumentArtIcon(state.prefs.instrumentSound, Modifier.size(29.dp))
                 }
 
                 // Magic Rainbow Wave Scale Button!

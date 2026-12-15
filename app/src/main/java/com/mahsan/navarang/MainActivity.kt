@@ -35,10 +35,13 @@ import com.mahsan.navarang.ui.components.VisualFirstTourBanner
 import com.mahsan.navarang.ui.screens.EarGameScreen
 import com.mahsan.navarang.ui.screens.FreePlayScreen
 import com.mahsan.navarang.ui.screens.HomeScreen
+import com.mahsan.navarang.ui.screens.InstrumentSelectScreen
 import com.mahsan.navarang.ui.screens.PlayScreen
 import com.mahsan.navarang.ui.screens.SettingsDialog
 import com.mahsan.navarang.ui.screens.StarRainScreen
 import com.mahsan.navarang.ui.screens.StickerAlbumScreen
+import com.mahsan.navarang.ui.screens.TitleHubScreen
+import com.mahsan.navarang.ui.screens.WorldSelectScreen
 import com.mahsan.navarang.ui.theme.NavaRangTheme
 import com.mahsan.navarang.ui.util.LocalAppLanguage
 import com.mahsan.navarang.viewmodel.AppScreen
@@ -65,7 +68,7 @@ class MainActivity : ComponentActivity() {
                     LocalAppLanguage provides lang,
                     LocalLayoutDirection provides layoutDir
                 ) {
-                    // Stop any active melody/demo/voice audio cleanly when app goes to background!
+                    // Stop any active melody/demo audio cleanly when app goes to background!
                     DisposableEffect(this@MainActivity) {
                         val observer = LifecycleEventObserver { _, event ->
                             if (event == Lifecycle.Event.ON_STOP) {
@@ -76,11 +79,18 @@ class MainActivity : ComponentActivity() {
                         onDispose { lifecycle.removeObserver(observer) }
                     }
 
-                    BackHandler(enabled = showParentGate || showSettings || state.screen != AppScreen.HOME) {
+                    BackHandler(
+                        enabled = state.celebrationMessage != null ||
+                            showParentGate ||
+                            showSettings ||
+                            state.screen != AppScreen.TITLE_HUB
+                    ) {
                         when {
+                            state.celebrationMessage != null -> vm.dismissCelebration()
                             showParentGate -> showParentGate = false
                             showSettings -> showSettings = false
-                            else -> vm.goHome()
+                            state.screen == AppScreen.PLAY -> vm.openSongs()
+                            else -> vm.goToTitleHub()
                         }
                     }
 
@@ -88,21 +98,41 @@ class MainActivity : ComponentActivity() {
                         Box(modifier = Modifier.fillMaxSize().safeDrawingPadding()) {
                             Crossfade(targetState = state.screen, label = "screen") { screen ->
                                 when (screen) {
+                                    AppScreen.TITLE_HUB -> TitleHubScreen(
+                                        state = state,
+                                        onOpenSongs = vm::openSongs,
+                                        onOpenStarRain = vm::openStarRain,
+                                        onOpenEarGame = vm::openEarGame,
+                                        onOpenFreePlay = vm::openFreePlay,
+                                        onOpenStickers = vm::openStickers,
+                                        onOpenWorldSelect = vm::openWorldSelect,
+                                        onOpenInstrumentSelect = vm::openInstrumentSelect,
+                                        onOpenSettings = { showParentGate = true },
+                                        onSelectLanguage = vm::setLanguage,
+                                        onKittenTap = vm::playKittenChime
+                                    )
                                     AppScreen.HOME -> HomeScreen(
                                         state = state,
+                                        onBack = vm::goToTitleHub,
                                         onSelectDifficulty = vm::selectDifficulty,
                                         onOpenSong = vm::openSong,
-                                        onOpenFreePlay = vm::openFreePlay,
-                                        onOpenEarGame = vm::openEarGame,
-                                        onOpenStarRain = vm::openStarRain,
-                                        onOpenStickers = vm::openStickers,
-                                        onCycleWorld = vm::cycleWorldTheme,
-                                        onOpenSettings = { showParentGate = true }
+                                        onOpenWorldSelect = vm::openWorldSelect,
+                                        onOpenInstrumentSelect = vm::openInstrumentSelect
+                                    )
+                                    AppScreen.WORLD_SELECT -> WorldSelectScreen(
+                                        selectedWorld = state.prefs.worldTheme,
+                                        onSelectWorld = vm::setWorldTheme,
+                                        onBack = vm::goToTitleHub
+                                    )
+                                    AppScreen.INSTRUMENT_SELECT -> InstrumentSelectScreen(
+                                        selectedInstrument = state.prefs.instrumentSound,
+                                        onSelectInstrument = vm::setInstrumentSound,
+                                        onBack = vm::goToTitleHub
                                     )
                                     AppScreen.PLAY -> PlayScreen(
                                         state = state,
                                         resolveBar = vm::resolveBar,
-                                        onBack = vm::goHome,
+                                        onBack = vm::openSongs,
                                         onSelectStep = vm::selectStep,
                                         onSelectConcert = vm::selectConcertMode,
                                         onSetNotationMode = vm::setNotationMode,
@@ -117,7 +147,7 @@ class MainActivity : ComponentActivity() {
                                     )
                                     AppScreen.FREE_PLAY -> FreePlayScreen(
                                         state = state,
-                                        onBack = vm::goHome,
+                                        onBack = vm::goToTitleHub,
                                         onToggleRecord = vm::toggleRecording,
                                         onTogglePlayRecording = vm::togglePlayRecording,
                                         onClearRecording = vm::clearRecording,
@@ -127,7 +157,7 @@ class MainActivity : ComponentActivity() {
                                     )
                                     AppScreen.EAR_GAME -> EarGameScreen(
                                         state = state,
-                                        onBack = vm::goHome,
+                                        onBack = vm::goToTitleHub,
                                         onSelectLevel = vm::setEarLevel,
                                         onReplayPattern = vm::replayEarPattern,
                                         onToggleVisualHint = vm::toggleEarVisualHint,
@@ -135,7 +165,7 @@ class MainActivity : ComponentActivity() {
                                     )
                                     AppScreen.STAR_RAIN -> StarRainScreen(
                                         state = state,
-                                        onBack = vm::goHome,
+                                        onBack = vm::goToTitleHub,
                                         onSelectLevel = vm::setStarRainLevel,
                                         onCycleInstrument = vm::cycleInstrumentSound,
                                         onCatchStar = vm::onStarRainCatch,
@@ -144,7 +174,7 @@ class MainActivity : ComponentActivity() {
                                     )
                                     AppScreen.STICKERS -> StickerAlbumScreen(
                                         state = state,
-                                        onBack = vm::goHome,
+                                        onBack = vm::goToTitleHub,
                                         onPlayPreview = vm::playStickerPreview,
                                         onOpenSong = vm::openSong
                                     )
@@ -152,7 +182,7 @@ class MainActivity : ComponentActivity() {
                             }
                         }
 
-                        // Zero-text first-launch visual guide (Home & Play)
+                        // Subtle zero-text first-launch visual guide on Song Select & Play screens
                         if (state.screen == AppScreen.HOME && !state.prefs.hasSeenHomeTour && !showParentGate && !showSettings) {
                             VisualFirstTourBanner(isPlayScreen = false, onDismiss = vm::markHomeTourSeen)
                         } else if (state.screen == AppScreen.PLAY && !state.prefs.hasSeenPlayTour && state.celebrationMessage == null) {
@@ -191,7 +221,6 @@ class MainActivity : ComponentActivity() {
                             onSelectLanguage = vm::setLanguage,
                             onToggleLetters = vm::toggleShowNoteLetters,
                             onToggleSolfege = vm::toggleUseSolfegeNames,
-                            onToggleVoice = vm::toggleVoiceEnabled,
                             onToggleMute = vm::toggleMute,
                             onReplayTour = vm::resetTours,
                             onDismiss = { showSettings = false }

@@ -112,6 +112,19 @@ fun SongMascotIcon(songId: String, modifier: Modifier = Modifier, animated: Bool
 @Composable fun EarGameOwlIcon(modifier: Modifier = Modifier, animated: Boolean = true) = AnimatedWebpIcon(R.drawable.ic_ui_ear_game, modifier, animated, 0.2f, 4.5f, 2.4f, 0.035f)
 @Composable fun StickerAlbumIcon(modifier: Modifier = Modifier, animated: Boolean = false) = AnimatedWebpIcon(R.drawable.ic_ui_stickers, modifier, animated, 0.6f, 4f, 2.0f, 0.03f)
 @Composable fun ConcertCrownIcon(modifier: Modifier = Modifier, animated: Boolean = true) = AnimatedWebpIcon(R.drawable.ic_ui_concert, modifier, animated, 0.1f, 5f, 2.4f, 0.04f)
+@Composable fun KittenHeroMascot(modifier: Modifier = Modifier, animated: Boolean = true) = AnimatedWebpIcon(R.drawable.mascot_kitten_hero, modifier, animated, 0f, 2.6f, 4.5f, 0.025f)
+@Composable fun KittenPeekMascot(modifier: Modifier = Modifier, animated: Boolean = true) = AnimatedWebpIcon(R.drawable.mascot_kitten_peek, modifier, animated, 0.25f, 2.2f, 2.5f, 0.018f)
+
+@DrawableRes
+fun instrumentDrawableRes(instrument: InstrumentSound): Int = when (instrument) {
+    InstrumentSound.GLOCKENSPIEL -> R.drawable.ic_inst_glockenspiel
+    InstrumentSound.MARIMBA -> R.drawable.ic_inst_marimba
+    InstrumentSound.MUSIC_BOX -> R.drawable.ic_inst_musicbox
+}
+
+@Composable
+fun InstrumentArtIcon(instrument: InstrumentSound, modifier: Modifier = Modifier, animated: Boolean = false) =
+    AnimatedWebpIcon(instrumentDrawableRes(instrument), modifier, animated, instrument.ordinal * 0.28f, 3.8f, 3.0f, 0.03f)
 
 @Composable
 fun SpeedAnimalIcon(speed: PlaySpeed, modifier: Modifier = Modifier, animated: Boolean = false) {

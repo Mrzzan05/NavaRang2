@@ -1,5 +1,8 @@
 package com.mahsan.navarang.ui.screens
 
+import androidx.compose.animation.core.Spring
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.spring
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -8,7 +11,6 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -38,6 +40,7 @@ import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.StrokeJoin
 import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.LayoutDirection
@@ -49,7 +52,8 @@ import com.mahsan.navarang.ui.components.BellzBoard
 import com.mahsan.navarang.ui.components.ConcertCrownIcon
 import com.mahsan.navarang.ui.components.DifficultyBadgeIcon
 import com.mahsan.navarang.ui.components.GlossyStarIcon
-import com.mahsan.navarang.ui.components.InstrumentSoundIcon
+import com.mahsan.navarang.ui.components.InstrumentArtIcon
+import com.mahsan.navarang.ui.components.KittenPeekMascot
 import com.mahsan.navarang.ui.components.LiquidGlassSurface
 import com.mahsan.navarang.ui.components.LiquidHomeButton
 import com.mahsan.navarang.ui.components.LiquidRoundButton
@@ -57,10 +61,10 @@ import com.mahsan.navarang.ui.components.LiquidSegmentItem
 import com.mahsan.navarang.ui.components.LiquidSegmentedControl
 import com.mahsan.navarang.ui.components.StarRainArcadeIcon
 import com.mahsan.navarang.ui.theme.Berry
+import com.mahsan.navarang.ui.theme.GoldGlow
 import com.mahsan.navarang.ui.theme.Grape
 import com.mahsan.navarang.ui.theme.Ink
 import com.mahsan.navarang.ui.theme.Mint
-import com.mahsan.navarang.ui.theme.Ocean
 import com.mahsan.navarang.ui.theme.Sun
 import com.mahsan.navarang.ui.theme.WarmBrown
 import com.mahsan.navarang.ui.util.AppStrings
@@ -68,6 +72,7 @@ import com.mahsan.navarang.ui.util.LocalAppLanguage
 import com.mahsan.navarang.ui.util.formatLocalized
 import com.mahsan.navarang.viewmodel.NavaRangUiState
 import com.mahsan.navarang.viewmodel.StarRainLevel
+import kotlinx.coroutines.delay
 import kotlin.math.PI
 import kotlin.math.cos
 import kotlin.math.sin
@@ -92,11 +97,25 @@ fun StarRainScreen(
     val activeBars = remember(level) { (0..level.maxBarIndex).toSet() }
     val isPaused = state.celebrationMessage != null
 
-    // Mutable lists mutated purely inside frame loop + tap handler (zero Compose recomposition per frame!)
     val stars = remember(state.starRainSessionId, level) { mutableListOf<FallingStar>() }
     val sparks = remember(state.starRainSessionId, level) { mutableListOf<PopSpark>() }
     var frameTick by remember { mutableLongStateOf(0L) }
     var guideBarId by remember(state.starRainSessionId, level) { mutableStateOf<Int?>(null) }
+
+    // Cheering kitten bounce whenever the child catches a star!
+    var kittenCheer by remember { mutableStateOf(false) }
+    LaunchedEffect(state.rightTapTick) {
+        if (state.rightTapTick > 0) {
+            kittenCheer = true
+            delay(240L)
+            kittenCheer = false
+        }
+    }
+    val kittenScale by animateFloatAsState(
+        targetValue = if (kittenCheer) 1.16f else 1f,
+        animationSpec = spring(dampingRatio = Spring.DampingRatioMediumBouncy),
+        label = "rainKittenCheer"
+    )
 
     LaunchedEffect(state.starRainSessionId, level, isPaused) {
         if (isPaused) return@LaunchedEffect
@@ -119,7 +138,6 @@ fun StarRainScreen(
                     stars.add(FallingStar(nextStarId++, candidate, 0.0f, Random.nextFloat() * 6.28f))
                 }
 
-                // Move stars down gently
                 val iter = stars.iterator()
                 while (iter.hasNext()) {
                     val s = iter.next()
@@ -134,7 +152,6 @@ fun StarRainScreen(
                     }
                 }
 
-                // Advance catch pop bursts
                 val spIter = sparks.iterator()
                 while (spIter.hasNext()) {
                     val sp = spIter.next()
@@ -142,9 +159,8 @@ fun StarRainScreen(
                     if (sp.progress >= 1f) spIter.remove()
                 }
 
-                // Helpful visual guide on Easy mode for the lowest star nearing the bars!
                 val lowest = stars.maxByOrNull { it.yFrac }
-                val newGuide = if (level == StarRainLevel.EASY && lowest != null && lowest.yFrac > 0.28f) lowest.barId else null
+                val newGuide = if (level == StarRainLevel.EASY && lowest != null && lowest.yFrac > 0.25f) lowest.barId else null
                 if (guideBarId != newGuide) guideBarId = newGuide
 
                 frameTick = now
@@ -160,19 +176,23 @@ fun StarRainScreen(
         )
     }
 
-    BoxWithConstraints(modifier = Modifier.fillMaxSize()) {
+    BoxWithConstraints(
+        modifier = Modifier
+            .fillMaxSize()
+            .padding(horizontal = 12.dp, vertical = 5.dp)
+    ) {
         val compact = maxWidth < 680.dp
 
-        Column(modifier = Modifier.fillMaxSize().padding(horizontal = 12.dp, vertical = 5.dp), verticalArrangement = Arrangement.spacedBy(5.dp)) {
-            // Top HUD bar
+        Column(modifier = Modifier.fillMaxSize(), verticalArrangement = Arrangement.spacedBy(5.dp)) {
+            // Top Luminous HUD bar
             Row(modifier = Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(7.dp)) {
                 LiquidHomeButton(onClick = onBack, size = 42.dp, showLabel = false)
 
-                LiquidGlassSurface(modifier = Modifier.height(42.dp), shape = RoundedCornerShape(50), elevation = 5.dp) {
+                LiquidGlassSurface(modifier = Modifier.height(40.dp), shape = RoundedCornerShape(50), elevation = 5.dp) {
                     Row(modifier = Modifier.padding(horizontal = 11.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                        StarRainArcadeIcon(animated = true, modifier = Modifier.size(25.dp))
+                        StarRainArcadeIcon(animated = true, modifier = Modifier.size(24.dp))
                         if (!compact) {
-                            Text(AppStrings.starRain(lang), fontSize = 14.5.sp, fontWeight = FontWeight.Black, color = Ink)
+                            Text(AppStrings.starRain(lang), fontSize = 14.sp, fontWeight = FontWeight.Black, color = Ink)
                         }
                     }
                 }
@@ -185,7 +205,7 @@ fun StarRainScreen(
                     height = 38.dp
                 )
 
-                // Visual progress bar toward round trophy!
+                // Golden Star Progress Meter
                 LiquidGlassSurface(modifier = Modifier.weight(1f).height(38.dp), shape = RoundedCornerShape(50), elevation = 4.dp) {
                     Row(modifier = Modifier.fillMaxSize().padding(horizontal = 11.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(7.dp)) {
                         GlossyStarIcon(filled = true, animated = state.starRainCombo >= 2, modifier = Modifier.size(20.dp))
@@ -195,7 +215,7 @@ fun StarRainScreen(
                                 .weight(1f)
                                 .height(11.dp)
                                 .clip(RoundedCornerShape(50))
-                                .background(Color(0xFFE7EFFA))
+                                .background(Color(0xFFE3ECFA))
                                 .border(1.dp, Color.White, RoundedCornerShape(50))
                         ) {
                             Box(
@@ -216,7 +236,7 @@ fun StarRainScreen(
                 }
 
                 if (state.starRainCombo >= 2) {
-                    LiquidGlassSurface(shape = RoundedCornerShape(50), tint = Berry, elevation = 5.dp) {
+                    LiquidGlassSurface(shape = RoundedCornerShape(50), tint = Berry, glowBorderColor = GoldGlow, elevation = 5.dp) {
                         Text(
                             text = AppStrings.comboLabel(state.starRainCombo, lang),
                             modifier = Modifier.padding(horizontal = 10.dp, vertical = 5.dp),
@@ -235,11 +255,11 @@ fun StarRainScreen(
                 }
 
                 LiquidRoundButton(onClick = onCycleInstrument, size = 40.dp) {
-                    InstrumentSoundIcon(state.prefs.instrumentSound, Modifier.size(24.dp))
+                    InstrumentArtIcon(state.prefs.instrumentSound, Modifier.size(28.dp))
                 }
             }
 
-            // Falling Stars Sky Lane — pixel-aligned with the 15 bars right below!
+            // Starlight Falling Sky Lane + Cheering Kitten perched on inactive side!
             CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
                 Box(
                     modifier = Modifier
@@ -248,49 +268,65 @@ fun StarRainScreen(
                         .padding(start = 24.dp, end = 12.dp)
                 ) {
                     Canvas(modifier = Modifier.fillMaxSize()) {
-                        // Read frameTick so ONLY this Canvas invalidates on each vsync!
                         val tick = frameTick
                         val w = size.width
                         val h = size.height
                         val gap = 4.dp.toPx()
                         val n = RahaInstrument.bars.size
                         val colW = (w - gap * (n - 1)) / n
-                        val starR = (colW * 0.44f).coerceIn(13.dp.toPx(), 23.dp.toPx())
+                        val starR = (colW * 0.45f).coerceIn(13.dp.toPx(), 23.dp.toPx())
 
-                        // Subtle lane rails for active columns
+                        // Luminous vertical starlight strings (just like the concept art!)
                         for (i in 0..level.maxBarIndex) {
                             val cx = i * (colW + gap) + colW / 2f
                             val barColor = profile.styleFor(RahaInstrument.bars[i].pitch).fill
                             drawLine(
-                                color = barColor.copy(alpha = 0.22f),
-                                start = Offset(cx, 6.dp.toPx()),
-                                end = Offset(cx, h - 4.dp.toPx()),
-                                strokeWidth = 3.dp.toPx(),
+                                color = barColor.copy(alpha = 0.24f),
+                                start = Offset(cx, 0f),
+                                end = Offset(cx, h - 2.dp.toPx()),
+                                strokeWidth = 5.dp.toPx(),
+                                cap = StrokeCap.Round
+                            )
+                            drawLine(
+                                color = Color.White.copy(alpha = 0.52f),
+                                start = Offset(cx, 0f),
+                                end = Offset(cx, h - 2.dp.toPx()),
+                                strokeWidth = 1.6.dp.toPx(),
                                 cap = StrokeCap.Round
                             )
                         }
 
-                        // Draw falling smiling candy stars!
+                        // Falling glowing smiling stars hanging on starlight strings!
                         for (idx in stars.indices) {
                             val s = stars[idx]
                             val bar = RahaInstrument.bars.getOrNull(s.barId) ?: continue
                             val style = profile.styleFor(bar.pitch)
-                            val cx = s.barId * (colW + gap) + colW / 2f + sin(s.yFrac * 10f + s.wobblePhase) * 2.5.dp.toPx()
-                            val cy = starR + s.yFrac * (h - starR * 1.6f)
+                            val cx = s.barId * (colW + gap) + colW / 2f + sin(s.yFrac * 10f + s.wobblePhase) * 2.dp.toPx()
+                            val cy = starR + s.yFrac * (h - starR * 1.55f)
 
-                            // Soft halo glow behind falling star
-                            drawCircle(Color.White.copy(alpha = 0.48f), starR * 1.24f, Offset(cx, cy))
-                            drawCircle(style.fill.copy(alpha = 0.30f), starR * 1.42f, Offset(cx, cy))
+                            // Bright glowing string trail above star
+                            drawLine(
+                                color = Color.White.copy(alpha = 0.72f),
+                                start = Offset(cx, 0f),
+                                end = Offset(cx, cy - starR * 0.7f),
+                                strokeWidth = 2.dp.toPx()
+                            )
 
-                            // Vibrant star shape
+                            // Soft radiant starlight halo
+                            drawCircle(style.fill.copy(alpha = 0.36f), starR * 1.55f, Offset(cx, cy))
+                            drawCircle(Color.White.copy(alpha = 0.62f), starR * 1.22f, Offset(cx, cy))
+
+                            // Glossy candy star body
                             val starPath = buildFallingStarPath(cx, cy, starR, starR * 0.54f)
                             drawPath(starPath, style.fill)
                             drawPath(starPath, Color.White, style = Stroke(width = 2.4.dp.toPx(), join = StrokeJoin.Round))
 
-                            // Cute kawaii eyes & smile!
+                            // Cute kawaii eyes, rosy cheeks & smile!
                             val eyeC = style.content
                             drawCircle(eyeC, starR * 0.11f, Offset(cx - starR * 0.24f, cy - starR * 0.04f))
                             drawCircle(eyeC, starR * 0.11f, Offset(cx + starR * 0.24f, cy - starR * 0.04f))
+                            drawCircle(Color(0x88FF80AB), starR * 0.10f, Offset(cx - starR * 0.36f, cy + starR * 0.10f))
+                            drawCircle(Color(0x88FF80AB), starR * 0.10f, Offset(cx + starR * 0.36f, cy + starR * 0.10f))
                             drawArc(
                                 color = eyeC,
                                 startAngle = 20f,
@@ -302,31 +338,43 @@ fun StarRainScreen(
                             )
                         }
 
-                        // Catch sparkle bursts!
+                        // Radiant catch sparkle bursts!
                         for (idx in sparks.indices) {
                             val sp = sparks[idx]
                             val p = sp.progress.coerceIn(0f, 1f)
                             val fade = 1f - p
                             val cx = sp.barId * (colW + gap) + colW / 2f
-                            val cy = starR + sp.yFrac * (h - starR * 1.6f)
-                            drawCircle(Color.White.copy(alpha = fade * 0.85f), starR * (0.5f + p * 1.4f), Offset(cx, cy), style = Stroke(width = 3.dp.toPx() * fade))
+                            val cy = starR + sp.yFrac * (h - starR * 1.55f)
+                            drawCircle(Color.White.copy(alpha = fade * 0.90f), starR * (0.5f + p * 1.45f), Offset(cx, cy), style = Stroke(width = 3.dp.toPx() * fade))
                             for (k in 0 until 8) {
                                 val a = k * (2f * PI.toFloat() / 8f)
-                                val r = starR * (0.4f + p * 1.6f)
+                                val r = starR * (0.4f + p * 1.7f)
                                 drawCircle(
                                     color = if (k % 2 == 0) Color(0xFFFFF59D).copy(alpha = fade) else sp.color.copy(alpha = fade),
-                                    radius = 4.dp.toPx() * (1f - p * 0.5f),
+                                    radius = 4.2.dp.toPx() * (1f - p * 0.5f),
                                     center = Offset(cx + cos(a) * r, cy + sin(a) * r)
                                 )
                             }
                         }
-                        // Prevent unused warning on tick
                         if (tick < 0L) drawCircle(Color.Transparent, 0f, Offset.Zero)
                     }
+
+                    // Cute cheering tuxedo kitten perched on the quiet right edge!
+                    KittenPeekMascot(
+                        animated = true,
+                        modifier = Modifier
+                            .align(Alignment.BottomEnd)
+                            .padding(end = 10.dp)
+                            .size(width = 92.dp, height = 60.dp)
+                            .graphicsLayer {
+                                scaleX = kittenScale
+                                scaleY = kittenScale
+                            }
+                    )
                 }
             }
 
-            // BellzBoard below the falling stars!
+            // BellzBoard below the falling starlight lane!
             BellzBoard(
                 colorProfile = profile,
                 highlightedBarId = guideBarId,
@@ -340,7 +388,6 @@ fun StarRainScreen(
                 wrongTapTick = state.wrongTapTick,
                 onBarTap = { bar ->
                     if (isPaused) return@BellzBoard
-                    // Find the lowest star in this column!
                     val hitIdx = stars.indices
                         .filter { stars[it].barId == bar.id }
                         .maxByOrNull { stars[it].yFrac }

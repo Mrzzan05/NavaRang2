@@ -61,6 +61,26 @@ class SongJsonValidationTest {
     }
 
     @Test
+    fun storybookWorldsMascotsAndInstrumentAssetsExist() {
+        listOf(
+            "bg_world_sky.webp",
+            "bg_world_ocean.webp",
+            "bg_world_night.webp",
+            "bg_world_forest.webp",
+            "mascot_kitten_hero.webp",
+            "mascot_kitten_peek.webp",
+            "ic_inst_glockenspiel.webp",
+            "ic_inst_marimba.webp",
+            "ic_inst_musicbox.webp"
+        ).forEach { name ->
+            assertTrue("Missing storybook artwork: $name", File(drawablesDir, name).exists())
+        }
+        assertEquals("App must default to Persian (FA)", AppLanguage.FA, AppLanguage.fromId(null))
+        assertEquals("App must default to Persian (FA) on unknown id", AppLanguage.FA, AppLanguage.fromId("unknown"))
+        assertEquals("English selection must still work", AppLanguage.EN, AppLanguage.fromId("en"))
+    }
+
+    @Test
     fun allThreeInstrumentsAndSfxAudioFilesExist() {
         val prefixes = listOf("bell", "marimba", "musicbox")
         val notes = listOf("c5", "d5", "e5", "f5", "g5", "a5", "b5", "c6", "d6", "e6", "f6", "g6", "a6", "b6", "c7")

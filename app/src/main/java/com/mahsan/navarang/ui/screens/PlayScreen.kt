@@ -59,7 +59,7 @@ import com.mahsan.navarang.ui.components.ChunkyButton
 import com.mahsan.navarang.ui.components.CoachMood
 import com.mahsan.navarang.ui.components.ConcertCrownIcon
 import com.mahsan.navarang.ui.components.GlossyStarIcon
-import com.mahsan.navarang.ui.components.InstrumentSoundIcon
+import com.mahsan.navarang.ui.components.InstrumentArtIcon
 import com.mahsan.navarang.ui.components.KidChip
 import com.mahsan.navarang.ui.components.LiquidGlassSurface
 import com.mahsan.navarang.ui.components.LiquidHomeButton
@@ -311,7 +311,7 @@ fun PlayScreen(
                         )
                     }
                     LiquidRoundButton(onClick = onCycleInstrument, size = 38.dp) {
-                        InstrumentSoundIcon(state.prefs.instrumentSound, Modifier.size(23.dp))
+                        InstrumentArtIcon(state.prefs.instrumentSound, Modifier.size(27.dp))
                     }
                 }
             }

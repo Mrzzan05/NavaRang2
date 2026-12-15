@@ -3,7 +3,7 @@ package com.mahsan.navarang.ui.components
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
-import androidx.compose.foundation.gestures.detectTapGestures
+import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -15,7 +15,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Close
 import androidx.compose.material.icons.rounded.Lock
@@ -30,25 +29,25 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
-import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
-import com.mahsan.navarang.ui.theme.Coral
 import com.mahsan.navarang.ui.theme.CoralEdge
+import com.mahsan.navarang.ui.theme.GoldGlow
 import com.mahsan.navarang.ui.theme.Grape
 import com.mahsan.navarang.ui.theme.GrapeEdge
-import com.mahsan.navarang.ui.theme.Ink
 import com.mahsan.navarang.ui.theme.Mint
 import com.mahsan.navarang.ui.theme.MintEdge
 import com.mahsan.navarang.ui.theme.Ocean
 import com.mahsan.navarang.ui.theme.OceanEdge
-import com.mahsan.navarang.ui.theme.ToyCream
+import com.mahsan.navarang.ui.theme.Sun
+import com.mahsan.navarang.ui.theme.WoodText
 import com.mahsan.navarang.ui.util.AppStrings
 import com.mahsan.navarang.ui.util.LocalAppLanguage
 import com.mahsan.navarang.ui.util.formatLocalized
@@ -58,8 +57,8 @@ import kotlin.math.sin
 import kotlin.random.Random
 
 /**
- * Kid-friendly, Google Play Families Policy compliant Parent Gate.
- * Blocks accidental 4–6 year old taps into Settings while taking parents less than 1 second!
+ * Storybook Parent Gate matching the bottom-right concept art panel:
+ * Warm parchment panel with golden padlock emblem, cozy peeking kitten, and 3 glossy answer buttons.
  */
 @Composable
 fun ParentGateDialog(
@@ -80,45 +79,64 @@ fun ParentGateDialog(
     val shake = remember { Animatable(0f) }
 
     Dialog(onDismissRequest = onDismiss, properties = DialogProperties(usePlatformDefaultWidth = false)) {
-        LiquidGlassSurface(
+        ParchmentSurface(
             modifier = Modifier
-                .widthIn(max = 420.dp)
-                .fillMaxWidth(0.86f)
+                .widthIn(max = 460.dp)
+                .fillMaxWidth(0.88f)
                 .graphicsLayer {
                     val s = shake.value
                     if (s > 0f && s < 1f) {
                         translationX = sin(s * 4f * PI.toFloat()) * 10.dp.toPx() * (1f - s)
                     }
                 },
-            shape = RoundedCornerShape(30.dp),
-            elevation = 10.dp,
-            borderWidth = 2.5.dp
+            cornerRadius = 28.dp
         ) {
             Column(
-                modifier = Modifier.background(ToyCream).padding(horizontal = 22.dp, vertical = 18.dp),
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(horizontal = 20.dp, vertical = 16.dp),
                 horizontalAlignment = Alignment.CenterHorizontally,
-                verticalArrangement = Arrangement.spacedBy(12.dp)
+                verticalArrangement = Arrangement.spacedBy(10.dp)
             ) {
-                Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
                     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                         Box(
-                            modifier = Modifier.size(34.dp).clip(CircleShape).background(Grape),
+                            modifier = Modifier
+                                .size(38.dp)
+                                .clip(CircleShape)
+                                .background(Brush.verticalGradient(listOf(GoldGlow, Sun)))
+                                .border(2.dp, Color.White, CircleShape),
                             contentAlignment = Alignment.Center
                         ) {
-                            Icon(Icons.Rounded.Lock, null, tint = Color.White, modifier = Modifier.size(19.dp))
+                            Icon(Icons.Rounded.Lock, null, tint = WoodText, modifier = Modifier.size(21.dp))
                         }
-                        Text(AppStrings.parentGateTitle(lang), fontSize = 18.sp, fontWeight = FontWeight.Black, color = Ink)
+                        Text(AppStrings.parentGateTitle(lang), fontSize = 19.sp, fontWeight = FontWeight.Black, color = WoodText)
                     }
                     RoundIconButton(Icons.Rounded.Close, size = 36.dp, tint = CoralEdge, onClick = onDismiss)
                 }
 
-                Text(
-                    text = AppStrings.parentGatePrompt(a, b, lang),
-                    fontSize = 15.5.sp,
-                    fontWeight = FontWeight.ExtraBold,
-                    color = Ink,
-                    textAlign = TextAlign.Center
-                )
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(12.dp)
+                ) {
+                    KittenPeekMascot(
+                        animated = true,
+                        modifier = Modifier.size(width = 88.dp, height = 58.dp)
+                    )
+                    Text(
+                        text = AppStrings.parentGatePrompt(a, b, lang),
+                        fontSize = 15.5.sp,
+                        fontWeight = FontWeight.Black,
+                        color = WoodText,
+                        textAlign = TextAlign.Center,
+                        modifier = Modifier.weight(1f)
+                    )
+                }
 
                 Row(horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically) {
                     val colors = listOf(Ocean to OceanEdge, Mint to MintEdge, Grape to GrapeEdge)

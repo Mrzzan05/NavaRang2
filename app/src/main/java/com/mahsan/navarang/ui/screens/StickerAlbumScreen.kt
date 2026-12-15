@@ -26,6 +26,7 @@ import androidx.compose.foundation.lazy.grid.rememberLazyGridState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.rounded.ArrowBack
 import androidx.compose.material.icons.rounded.Lock
 import androidx.compose.material.icons.rounded.MusicNote
 import androidx.compose.material3.Icon
@@ -48,14 +49,21 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.compose.ui.zIndex
 import com.mahsan.navarang.data.model.Song
 import com.mahsan.navarang.ui.components.AnimatedSoundWaveIcon
 import com.mahsan.navarang.ui.components.ConcertCrownIcon
 import com.mahsan.navarang.ui.components.GlossyStarIcon
+import com.mahsan.navarang.ui.components.KittenPeekMascot
 import com.mahsan.navarang.ui.components.LiquidGlassSurface
 import com.mahsan.navarang.ui.components.LiquidHomeButton
+import com.mahsan.navarang.ui.components.RoundIconButton
 import com.mahsan.navarang.ui.components.SongMascotIcon
 import com.mahsan.navarang.ui.components.StickerAlbumIcon
+import com.mahsan.navarang.ui.components.WoodBoardSurface
+import com.mahsan.navarang.ui.components.WoodHeaderPlaque
+import com.mahsan.navarang.ui.theme.GoldGlow
+import com.mahsan.navarang.ui.theme.Grape
 import com.mahsan.navarang.ui.theme.Ink
 import com.mahsan.navarang.ui.theme.InkSoft
 import com.mahsan.navarang.ui.theme.Mint
@@ -88,48 +96,76 @@ fun StickerAlbumScreen(
     BoxWithConstraints(modifier = Modifier.fillMaxSize()) {
         val compact = maxWidth < 680.dp
 
-        Column(modifier = Modifier.fillMaxSize().padding(horizontal = 14.dp, vertical = 7.dp), verticalArrangement = Arrangement.spacedBy(9.dp)) {
+        Column(modifier = Modifier.fillMaxSize().padding(horizontal = 12.dp, vertical = 6.dp), verticalArrangement = Arrangement.spacedBy(7.dp)) {
             Row(modifier = Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                LiquidHomeButton(onClick = onBack, size = 43.dp, showLabel = false)
+                RoundIconButton(
+                    icon = Icons.AutoMirrored.Rounded.ArrowBack,
+                    tint = Color.White,
+                    surfaceTint = Grape,
+                    size = 42.dp,
+                    onClick = onBack
+                )
 
-                LiquidGlassSurface(modifier = Modifier.height(42.dp), shape = RoundedCornerShape(50), elevation = 6.dp) {
-                    Row(modifier = Modifier.padding(horizontal = 12.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(7.dp)) {
-                        StickerAlbumIcon(modifier = Modifier.size(26.dp), animated = false)
-                        Text(text = AppStrings.stickerAlbum(lang, compact), fontSize = 15.sp, fontWeight = FontWeight.Black, color = Ink)
-                    }
-                }
+                WoodHeaderPlaque(
+                    title = AppStrings.stickerAlbum(lang, compact),
+                    leadingIcon = { StickerAlbumIcon(modifier = Modifier.size(25.dp), animated = false) }
+                )
 
                 Spacer(modifier = Modifier.weight(1f))
 
-                LiquidGlassSurface(shape = RoundedCornerShape(50), tint = Mint, elevation = 5.dp) {
-                    Row(modifier = Modifier.padding(horizontal = 11.dp, vertical = 5.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+                LiquidGlassSurface(shape = RoundedCornerShape(50), tint = Mint, elevation = 5.dp, modifier = Modifier.height(38.dp)) {
+                    Row(modifier = Modifier.padding(horizontal = 11.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
                         GlossyStarIcon(filled = true, animated = false, modifier = Modifier.size(18.dp))
                         Text("${unlockedCount.formatLocalized(lang)} / ${state.songs.size.formatLocalized(lang)}", fontSize = 13.sp, fontWeight = FontWeight.Black, color = Color.White)
                     }
                 }
 
-                LiquidGlassSurface(shape = RoundedCornerShape(50), tint = Sun, elevation = 5.dp) {
-                    Row(modifier = Modifier.padding(horizontal = 11.dp, vertical = 5.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(5.dp)) {
+                LiquidGlassSurface(shape = RoundedCornerShape(50), tint = Sun, elevation = 5.dp, modifier = Modifier.height(38.dp)) {
+                    Row(modifier = Modifier.padding(horizontal = 11.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(5.dp)) {
                         ConcertCrownIcon(modifier = Modifier.size(19.dp), animated = false)
                         Text(text = AppStrings.crownsCount(crownCount, lang, compact), fontSize = 13.sp, fontWeight = FontWeight.Black, color = WarmBrown)
                     }
                 }
+
+                LiquidHomeButton(onClick = onBack, size = 40.dp)
             }
 
-            LazyVerticalGrid(
-                state = gridState,
-                columns = GridCells.Adaptive(minSize = 144.dp),
-                modifier = Modifier.fillMaxSize(),
-                contentPadding = PaddingValues(top = 2.dp, bottom = 18.dp),
-                horizontalArrangement = Arrangement.spacedBy(12.dp),
-                verticalArrangement = Arrangement.spacedBy(12.dp)
-            ) {
-                items(state.songs, key = { it.id }, contentType = { "sticker_card" }) { song ->
-                    val isUnlocked = song.steps.any { "${song.id}:${it.id}" in state.prefs.completedSteps }
-                    val hasCrown = "concert:${song.id}" in state.prefs.completedSteps
-                    val isPlaying = state.playingStickerSongId == song.id
-                    StickerCard(song, isUnlocked, hasCrown, isPlaying, animate = isUnlocked && isPlaying && !isScrolling) {
-                        if (isUnlocked) onPlayPreview(song) else onOpenSong(song)
+            Box(modifier = Modifier.weight(1f).fillMaxWidth()) {
+                KittenPeekMascot(
+                    animated = !isScrolling,
+                    modifier = Modifier
+                        .align(Alignment.TopEnd)
+                        .padding(end = 36.dp)
+                        .offset(y = (-22).dp)
+                        .size(width = 82.dp, height = 54.dp)
+                        .zIndex(2f)
+                )
+
+                WoodBoardSurface(
+                    modifier = Modifier
+                        .fillMaxSize()
+                        .padding(top = 10.dp),
+                    cornerRadius = 26.dp,
+                    showBlossoms = true
+                ) {
+                    LazyVerticalGrid(
+                        state = gridState,
+                        columns = GridCells.Adaptive(minSize = 144.dp),
+                        modifier = Modifier
+                            .fillMaxSize()
+                            .padding(horizontal = 10.dp, vertical = 8.dp),
+                        contentPadding = PaddingValues(top = 6.dp, bottom = 14.dp, start = 4.dp, end = 4.dp),
+                        horizontalArrangement = Arrangement.spacedBy(11.dp),
+                        verticalArrangement = Arrangement.spacedBy(11.dp)
+                    ) {
+                        items(state.songs, key = { it.id }, contentType = { "sticker_card" }) { song ->
+                            val isUnlocked = song.steps.any { "${song.id}:${it.id}" in state.prefs.completedSteps }
+                            val hasCrown = "concert:${song.id}" in state.prefs.completedSteps
+                            val isPlaying = state.playingStickerSongId == song.id
+                            StickerCard(song, isUnlocked, hasCrown, isPlaying, animate = isUnlocked && isPlaying && !isScrolling) {
+                                if (isUnlocked) onPlayPreview(song) else onOpenSong(song)
+                            }
+                        }
                     }
                 }
             }
@@ -155,6 +191,7 @@ private fun StickerCard(song: Song, unlocked: Boolean, hasCrown: Boolean, isPlay
             hasCrown -> Color(0xFFFFF4C2)
             else -> null
         },
+        glowBorderColor = if (isPlaying || hasCrown) GoldGlow else null,
         elevation = if (isPlaying) 8.dp else if (unlocked) 6.dp else 4.dp
     ) {
         Column(
@@ -162,7 +199,7 @@ private fun StickerCard(song: Song, unlocked: Boolean, hasCrown: Boolean, isPlay
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.spacedBy(6.dp)
         ) {
-            Box(modifier = Modifier.size(74.dp), contentAlignment = Alignment.Center) {
+            Box(modifier = Modifier.size(72.dp), contentAlignment = Alignment.Center) {
                 SongMascotIcon(song.id, Modifier.fillMaxSize().alpha(if (unlocked) 1f else 0.52f), animate, if (unlocked) null else lockedFilter)
                 if (!unlocked) {
                     Box(
