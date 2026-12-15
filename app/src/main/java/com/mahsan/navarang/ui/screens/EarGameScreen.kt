@@ -32,11 +32,8 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.draw.shadow
-import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
-import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -64,8 +61,11 @@ import com.mahsan.navarang.ui.theme.Mint
 import com.mahsan.navarang.ui.theme.MintEdge
 import com.mahsan.navarang.ui.theme.Ocean
 import com.mahsan.navarang.ui.theme.Sun
+import com.mahsan.navarang.ui.theme.ToyCreamSoft
 import com.mahsan.navarang.ui.theme.WarmBrown
-import com.mahsan.navarang.ui.util.toFa
+import com.mahsan.navarang.ui.util.AppStrings
+import com.mahsan.navarang.ui.util.LocalAppLanguage
+import com.mahsan.navarang.ui.util.formatLocalized
 import com.mahsan.navarang.viewmodel.EarGameLevel
 import com.mahsan.navarang.viewmodel.NavaRangUiState
 import kotlin.math.PI
@@ -80,23 +80,27 @@ fun EarGameScreen(
     onToggleVisualHint: () -> Unit,
     onBarTap: (BellBar) -> Unit
 ) {
+    val lang = LocalAppLanguage.current
     val profile = state.prefs.colorProfile
     val activeBars = remember(state.earLevel) { (0..state.earLevel.maxBarIndex).toSet() }
     val owlShake = remember { Animatable(0f) }
 
     LaunchedEffect(state.earWrongTick) {
         if (state.earWrongTick > 0) {
-            owlShake.snapTo(0f)
-            owlShake.animateTo(1f, tween(380))
-            owlShake.snapTo(0f)
+            try {
+                owlShake.snapTo(0f)
+                owlShake.animateTo(1f, tween(360))
+            } finally {
+                owlShake.snapTo(0f)
+            }
         }
     }
 
-    val levelItems = remember {
+    val levelItems = remember(lang) {
         listOf(
-            LiquidSegmentItem(EarGameLevel.EASY.key, "۳", Mint) { sel -> DifficultyBadgeIcon("easy", Modifier.size(16.dp), sel) },
-            LiquidSegmentItem(EarGameLevel.MEDIUM.key, "۴", Color(0xFFFF9838)) { sel -> DifficultyBadgeIcon("medium", Modifier.size(16.dp), sel) },
-            LiquidSegmentItem(EarGameLevel.HARD.key, "۵", Grape) { sel -> DifficultyBadgeIcon("hard", Modifier.size(16.dp), sel) }
+            LiquidSegmentItem(EarGameLevel.EASY.key, 3.formatLocalized(lang), Mint) { sel -> DifficultyBadgeIcon("easy", Modifier.size(16.dp), sel) },
+            LiquidSegmentItem(EarGameLevel.MEDIUM.key, 4.formatLocalized(lang), Color(0xFFFF9838)) { sel -> DifficultyBadgeIcon("medium", Modifier.size(16.dp), sel) },
+            LiquidSegmentItem(EarGameLevel.HARD.key, 5.formatLocalized(lang), Grape) { sel -> DifficultyBadgeIcon("hard", Modifier.size(16.dp), sel) }
         )
     }
 
@@ -111,11 +115,9 @@ fun EarGameScreen(
         val compact = maxWidth < 680.dp
 
         Column(modifier = Modifier.fillMaxSize().padding(horizontal = 12.dp, vertical = 6.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-            // Responsive non-overflowing top bar!
             Row(modifier = Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                 LiquidHomeButton(onClick = onBack, size = 42.dp, showLabel = false)
 
-                // Expressive Animated Owl Mascot Badge!
                 LiquidGlassSurface(
                     modifier = Modifier
                         .height(42.dp)
@@ -130,9 +132,9 @@ fun EarGameScreen(
                     elevation = 5.dp
                 ) {
                     Row(modifier = Modifier.padding(horizontal = 10.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(5.dp)) {
-                        EarGameOwlIcon(animated = true, modifier = Modifier.size(30.dp))
+                        EarGameOwlIcon(modifier = Modifier.size(29.dp), animated = true)
                         if (!compact) {
-                            Text("گوش تیز", fontSize = 14.5.sp, fontWeight = FontWeight.Black, color = if (state.earRoundWon) Color.White else Ink)
+                            Text(AppStrings.earGame(lang), fontSize = 14.5.sp, fontWeight = FontWeight.Black, color = if (state.earRoundWon) Color.White else Ink)
                         }
                     }
                 }
@@ -148,20 +150,18 @@ fun EarGameScreen(
 
                 Spacer(modifier = Modifier.weight(1f))
 
-                // Compact visual score & best streak pill!
                 LiquidGlassSurface(shape = RoundedCornerShape(50), tint = Sun, elevation = 5.dp) {
                     Row(modifier = Modifier.padding(horizontal = 10.dp, vertical = 5.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
                         GlossyStarIcon(filled = true, animated = state.earRoundWon, modifier = Modifier.size(19.dp))
-                        Text(state.earStreak.toFa(), fontSize = 14.sp, fontWeight = FontWeight.Black, color = WarmBrown)
+                        Text(state.earStreak.formatLocalized(lang), fontSize = 14.sp, fontWeight = FontWeight.Black, color = WarmBrown)
                         Text("·", fontSize = 14.sp, fontWeight = FontWeight.Black, color = WarmBrown.copy(alpha = 0.55f))
-                        ConcertCrownIcon(animated = false, modifier = Modifier.size(18.dp))
-                        Text(state.prefs.earBestStreak.toFa(), fontSize = 13.sp, fontWeight = FontWeight.Black, color = WarmBrown)
+                        ConcertCrownIcon(modifier = Modifier.size(18.dp), animated = false)
+                        Text(state.prefs.earBestStreak.formatLocalized(lang), fontSize = 13.sp, fontWeight = FontWeight.Black, color = WarmBrown)
                     }
                 }
 
-                // Visual Eye vs Ear-only toggle!
                 KidChip(
-                    label = if (compact) "" else if (state.earShowVisualHint) "نور" else "گوش",
+                    label = if (compact) "" else if (state.earShowVisualHint) AppStrings.lightOn(lang) else AppStrings.earOnly(lang),
                     selected = state.earShowVisualHint,
                     selectedColor = Ocean,
                     height = 38.dp,
@@ -177,10 +177,10 @@ fun EarGameScreen(
                 )
 
                 ChunkyButton(
-                    label = if (compact) "" else "دوباره",
+                    label = if (compact) "" else AppStrings.repeat(lang),
                     face = Mint,
                     edge = MintEdge,
-                    iconContent = { ListeningHeadphoneMascot(Modifier.size(25.dp), isPlaying = state.earIsPlayingPattern) },
+                    iconContent = { ListeningHeadphoneMascot(Modifier.size(24.dp), isPlaying = state.earIsPlayingPattern) },
                     height = 39.dp,
                     fontSize = 13.sp,
                     horizontalPadding = if (compact) 10.dp else 12.dp,
@@ -188,7 +188,6 @@ fun EarGameScreen(
                 )
             }
 
-            // Synchronized visual pattern slot bar + Star Coach!
             Row(modifier = Modifier.fillMaxWidth().height(44.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 LiquidGlassSurface(modifier = Modifier.height(42.dp), shape = RoundedCornerShape(50), elevation = 5.dp) {
                     Row(modifier = Modifier.padding(horizontal = 12.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(7.dp)) {
@@ -198,28 +197,27 @@ fun EarGameScreen(
                             val isNext = !state.earIsPlayingPattern && !state.earRoundWon && idx == state.earInputIndex
                             val style = RahaInstrument.bars.getOrNull(barId)?.let { profile.styleFor(it.pitch) }
                             val slotScale = animateFloatAsState(
-                                targetValue = if (isPlayingNow || isNext) 1.16f else 1f,
+                                targetValue = if (isPlayingNow || isNext) 1.15f else 1f,
                                 animationSpec = spring(dampingRatio = Spring.DampingRatioMediumBouncy),
                                 label = "earSlotScale"
                             )
                             Box(
                                 modifier = Modifier
-                                    .size(31.dp)
+                                    .size(30.dp)
                                     .graphicsLayer { scaleX = slotScale.value; scaleY = slotScale.value }
-                                    .shadow(if (guessed || isNext || isPlayingNow) 5.dp else 1.dp, CircleShape)
                                     .clip(CircleShape)
                                     .background(
                                         when {
-                                            guessed && style != null -> Brush.verticalGradient(listOf(lerp(style.fill, Color.White, 0.35f), style.fill))
-                                            isPlayingNow && state.earShowVisualHint && style != null -> Brush.verticalGradient(listOf(lerp(style.fill, Color.White, 0.45f), style.fill))
-                                            isPlayingNow -> Brush.verticalGradient(listOf(Color(0xFF9DF2D6), Mint))
-                                            isNext -> Brush.verticalGradient(listOf(Color(0xFFFFF59D), Color(0xFFFFCA28)))
-                                            else -> Brush.verticalGradient(listOf(Color(0xCCFFFFFF), Color(0x88D6ECFF)))
+                                            guessed && style != null -> style.fill
+                                            isPlayingNow && state.earShowVisualHint && style != null -> style.fill
+                                            isPlayingNow -> Mint
+                                            isNext -> Sun
+                                            else -> ToyCreamSoft
                                         }
                                     )
                                     .border(
-                                        width = if (isNext || isPlayingNow) 2.2.dp else 1.4.dp,
-                                        color = if (isNext || isPlayingNow) Color(0xFFFF9800) else Color.White,
+                                        width = if (isNext || isPlayingNow) 2.4.dp else 1.5.dp,
+                                        color = if (isNext || isPlayingNow) Color(0xFFFF8F00) else Color(0xFFCDE0F7),
                                         shape = CircleShape
                                     ),
                                 contentAlignment = Alignment.Center
@@ -234,8 +232,8 @@ fun EarGameScreen(
                                     Text(
                                         text = when {
                                             guessed -> "✓"
-                                            isNext -> "؟"
-                                            else -> (idx + 1).toFa()
+                                            isNext -> if (lang.isPersian) "؟" else "?"
+                                            else -> (idx + 1).formatLocalized(lang)
                                         },
                                         fontSize = 13.sp,
                                         fontWeight = FontWeight.Black,
@@ -254,17 +252,17 @@ fun EarGameScreen(
                 LiquidGlassSurface(
                     modifier = Modifier.weight(1f).height(42.dp),
                     shape = RoundedCornerShape(50),
-                    tint = if (state.earRoundWon) Mint else if (!state.earIsPlayingPattern) Color(0xFFFFD866) else null,
+                    tint = if (state.earRoundWon) Mint else if (!state.earIsPlayingPattern) Sun else null,
                     elevation = 5.dp,
                     contentAlignment = Alignment.CenterStart
                 ) {
                     Row(modifier = Modifier.padding(horizontal = 13.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                        MusicalStarCoachMascot(mood = coachMood, modifier = Modifier.size(27.dp))
+                        MusicalStarCoachMascot(mood = coachMood, modifier = Modifier.size(26.dp))
                         if (state.earIsPlayingPattern) {
                             AnimatedSoundWaveIcon(color = Ink, active = true, modifier = Modifier.size(18.dp))
                         }
                         Text(
-                            text = state.earFeedback,
+                            text = state.earFeedback.ifBlank { AppStrings.earListen(lang) },
                             fontSize = 13.5.sp,
                             fontWeight = FontWeight.Black,
                             color = if (state.earRoundWon) Color.White else if (state.earIsPlayingPattern) Ink else WarmBrown,
@@ -281,6 +279,7 @@ fun EarGameScreen(
                 activeBarIds = activeBars,
                 showNoteLetters = state.prefs.showNoteLetters,
                 useSolfegeLetters = state.prefs.useSolfegeNames,
+                instrumentSound = state.prefs.instrumentSound,
                 showPointer = false,
                 hitTick = state.noteTick,
                 onBarTap = onBarTap,

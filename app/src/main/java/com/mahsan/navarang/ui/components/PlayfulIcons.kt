@@ -21,6 +21,8 @@ import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
 import com.mahsan.navarang.R
+import com.mahsan.navarang.data.model.InstrumentSound
+import com.mahsan.navarang.data.model.WorldTheme
 import com.mahsan.navarang.data.repository.NotationMode
 import com.mahsan.navarang.viewmodel.PlaySpeed
 import kotlin.math.PI
@@ -493,5 +495,133 @@ fun SoundToggleIcon(muted: Boolean, modifier: Modifier = Modifier) {
             drawArc(bodyColor, -45f, 90f, false, Offset(cx + u * 0.02f, cy - u * 0.20f), Size(u * 0.26f, u * 0.40f), style = Stroke(width = u * 0.075f, cap = StrokeCap.Round))
             drawArc(bodyColor.copy(alpha = 0.65f), -48f, 96f, false, Offset(cx + u * 0.06f, cy - u * 0.30f), Size(u * 0.36f, u * 0.60f), style = Stroke(width = u * 0.065f, cap = StrokeCap.Round))
         }
+    }
+}
+
+/** Cute icon for each of the 4 selectable storybook game worlds. */
+@Composable
+fun WorldThemeIcon(world: WorldTheme, modifier: Modifier = Modifier) {
+    Canvas(modifier = modifier) {
+        val u = min(size.width, size.height)
+        val cx = size.width / 2f
+        val cy = size.height / 2f
+        when (world) {
+            WorldTheme.SKY -> {
+                drawCircle(Color(0xFFFFCA28), u * 0.25f, Offset(cx - u * 0.14f, cy - u * 0.14f))
+                drawCircle(Color.White, u * 0.21f, Offset(cx + u * 0.10f, cy + u * 0.10f))
+                drawCircle(Color.White, u * 0.16f, Offset(cx - u * 0.08f, cy + u * 0.14f))
+                drawCircle(Color.White, u * 0.15f, Offset(cx + u * 0.24f, cy + u * 0.14f))
+            }
+            WorldTheme.OCEAN -> {
+                drawCircle(Color(0xFF00BCD4), u * 0.40f, Offset(cx, cy))
+                // Cute orange tropical fish inside
+                drawOval(Color(0xFFFF8A5B), Offset(cx - u * 0.18f, cy - u * 0.12f), Size(u * 0.40f, u * 0.25f))
+                drawCircle(Color(0xFFFFD54F), u * 0.11f, Offset(cx - u * 0.22f, cy))
+                drawCircle(Color(0xFF1E2952), u * 0.045f, Offset(cx + u * 0.10f, cy - u * 0.02f))
+            }
+            WorldTheme.NIGHT -> {
+                drawCircle(Color(0xFF392F8C), u * 0.42f, Offset(cx, cy))
+                drawCircle(Color(0xFFFFE57F), u * 0.26f, Offset(cx - u * 0.04f, cy))
+                drawCircle(Color(0xFF392F8C), u * 0.22f, Offset(cx + u * 0.09f, cy - u * 0.07f))
+                drawMiniSparkle(Offset(cx + u * 0.22f, cy - u * 0.16f), u * 0.11f, Color(0xFFFFF59D))
+            }
+            WorldTheme.FOREST -> {
+                drawLine(Color(0xFF8D5524), Offset(cx, cy + u * 0.36f), Offset(cx, cy + u * 0.04f), u * 0.14f, StrokeCap.Round)
+                drawCircle(Color(0xFF38B856), u * 0.28f, Offset(cx, cy - u * 0.10f))
+                drawCircle(Color(0xFF66DB78), u * 0.16f, Offset(cx - u * 0.14f, cy - u * 0.02f))
+                drawCircle(Color(0xFFFF80AB), u * 0.08f, Offset(cx + u * 0.12f, cy - u * 0.08f))
+            }
+        }
+    }
+}
+
+/** Cute icon for the 3 switchable musical instruments (Glockenspiel Bell / Wooden Marimba / Fairy Music Box). */
+@Composable
+fun InstrumentSoundIcon(instrument: InstrumentSound, modifier: Modifier = Modifier) {
+    Canvas(modifier = modifier) {
+        val u = min(size.width, size.height)
+        val cx = size.width / 2f
+        val cy = size.height / 2f
+        when (instrument) {
+            InstrumentSound.GLOCKENSPIEL -> {
+                drawCircle(Color(0xFFD98600), u * 0.10f, Offset(cx, cy + u * 0.32f))
+                val bell = Path().apply {
+                    moveTo(cx, cy - u * 0.34f)
+                    cubicTo(cx + u * 0.30f, cy - u * 0.30f, cx + u * 0.28f, cy + u * 0.10f, cx + u * 0.36f, cy + u * 0.24f)
+                    lineTo(cx - u * 0.36f, cy + u * 0.24f)
+                    cubicTo(cx - u * 0.28f, cy + u * 0.10f, cx - u * 0.30f, cy - u * 0.30f, cx, cy - u * 0.34f)
+                    close()
+                }
+                drawPath(bell, Color(0xFFFFCA28))
+                drawPath(bell, Color(0xFFB55D00), style = Stroke(width = u * 0.055f, join = StrokeJoin.Round))
+                drawMiniSparkle(Offset(cx + u * 0.32f, cy - u * 0.26f), u * 0.12f, Color(0xFFFFF59D))
+            }
+            InstrumentSound.MARIMBA -> {
+                // Warm wooden rosewood bars
+                val barCols = listOf(Color(0xFFC86D3B), Color(0xFFA85428), Color(0xFF8C411D))
+                val bw = u * 0.21f
+                val gap = u * 0.07f
+                val startX = cx - (bw * 3f + gap * 2f) / 2f
+                listOf(0.76f, 0.62f, 0.48f).forEachIndexed { i, hf ->
+                    val bh = u * hf
+                    val x = startX + i * (bw + gap)
+                    drawRoundRect(barCols[i], Offset(x, cy - bh / 2f), Size(bw, bh), CornerRadius(bw * 0.35f))
+                    drawCircle(Color(0xFFFFE0B2), bw * 0.16f, Offset(x + bw / 2f, cy - bh * 0.30f))
+                    drawCircle(Color(0xFFFFE0B2), bw * 0.16f, Offset(x + bw / 2f, cy + bh * 0.30f))
+                }
+            }
+            InstrumentSound.MUSIC_BOX -> {
+                // Dreamy purple wind-up music box with golden musical note
+                drawRoundRect(Color(0xFF9C6BFF), Offset(cx - u * 0.32f, cy - u * 0.06f), Size(u * 0.64f, u * 0.42f), CornerRadius(u * 0.12f))
+                drawRoundRect(Color(0xFF6B3FD8), Offset(cx - u * 0.32f, cy - u * 0.06f), Size(u * 0.64f, u * 0.42f), CornerRadius(u * 0.12f), style = Stroke(width = u * 0.05f))
+                // Golden winding key on top & musical sparkle
+                drawCircle(Color(0xFFFFD54F), u * 0.11f, Offset(cx - u * 0.04f, cy - u * 0.24f))
+                drawLine(Color(0xFFFFD54F), Offset(cx + u * 0.04f, cy - u * 0.24f), Offset(cx + u * 0.04f, cy - u * 0.42f), u * 0.07f, StrokeCap.Round)
+                drawLine(Color(0xFFFFD54F), Offset(cx + u * 0.04f, cy - u * 0.42f), Offset(cx + u * 0.22f, cy - u * 0.34f), u * 0.08f, StrokeCap.Round)
+                drawMiniSparkle(Offset(cx - u * 0.28f, cy - u * 0.28f), u * 0.10f, Color(0xFFFFF59D))
+            }
+        }
+    }
+}
+
+/** Vibrant falling rainbow star icon for the Star Rain Arcade Mini-Game! */
+@Composable
+fun StarRainArcadeIcon(animated: Boolean = true, modifier: Modifier = Modifier) {
+    val phaseState = LocalAmbientPhase.current
+    Canvas(modifier = modifier) {
+        val u = min(size.width, size.height)
+        val cx = size.width / 2f
+        val dy = if (animated) sin(phaseState.value * 4f * PI.toFloat()) * u * 0.08f else 0f
+        val cy = size.height * 0.56f + dy
+        // Rainbow falling tail lines
+        drawLine(Color(0xFFFF80AB), Offset(cx - u * 0.22f, cy - u * 0.44f), Offset(cx - u * 0.08f, cy - u * 0.14f), u * 0.09f, StrokeCap.Round)
+        drawLine(Color(0xFFFFF176), Offset(cx, cy - u * 0.48f), Offset(cx, cy - u * 0.16f), u * 0.10f, StrokeCap.Round)
+        drawLine(Color(0xFF80D8FF), Offset(cx + u * 0.22f, cy - u * 0.44f), Offset(cx + u * 0.08f, cy - u * 0.14f), u * 0.09f, StrokeCap.Round)
+        val star = buildStarPath(cx, cy, u * 0.34f, u * 0.17f)
+        drawPath(star, Color(0xFFFFD54F))
+        drawPath(star, Color(0xFFE07D00), style = Stroke(width = u * 0.055f, join = StrokeJoin.Round))
+    }
+}
+
+/** Adorable bouncing cartoon pointing finger for the zero-text first-launch kid guide! */
+@Composable
+fun PointingHandGuideIcon(modifier: Modifier = Modifier) {
+    val phaseState = LocalAmbientPhase.current
+    Canvas(modifier = modifier) {
+        val bob = sin(phaseState.value * 6f * PI.toFloat()) * size.minDimension * 0.08f
+        val u = min(size.width, size.height)
+        val cx = size.width / 2f
+        val cy = size.height / 2f + bob
+        // Glow ring around fingertip
+        drawCircle(Color(0x66FFF176), u * 0.24f, Offset(cx, cy - u * 0.26f))
+        // Palm
+        drawRoundRect(Color(0xFFFFE0B2), Offset(cx - u * 0.22f, cy - u * 0.02f), Size(u * 0.44f, u * 0.36f), CornerRadius(u * 0.16f))
+        // Pointing index finger straight up
+        drawRoundRect(Color(0xFFFFE0B2), Offset(cx - u * 0.09f, cy - u * 0.36f), Size(u * 0.18f, u * 0.40f), CornerRadius(u * 0.09f))
+        // Outline
+        drawRoundRect(Color(0xFFC67B3C), Offset(cx - u * 0.22f, cy - u * 0.02f), Size(u * 0.44f, u * 0.36f), CornerRadius(u * 0.16f), style = Stroke(width = u * 0.05f))
+        drawRoundRect(Color(0xFFC67B3C), Offset(cx - u * 0.09f, cy - u * 0.36f), Size(u * 0.18f, u * 0.40f), CornerRadius(u * 0.09f), style = Stroke(width = u * 0.05f))
+        // Cute wristband cuff
+        drawRoundRect(Color(0xFF2BA2FF), Offset(cx - u * 0.19f, cy + u * 0.28f), Size(u * 0.38f, u * 0.12f), CornerRadius(u * 0.06f))
     }
 }

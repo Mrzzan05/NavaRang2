@@ -38,9 +38,9 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawWithCache
-import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
@@ -64,11 +64,16 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.mahsan.navarang.data.model.BellBar
 import com.mahsan.navarang.data.model.ColorProfile
+import com.mahsan.navarang.data.model.InstrumentSound
 import com.mahsan.navarang.data.model.RahaInstrument
 import com.mahsan.navarang.ui.theme.RahaRedDark
 import com.mahsan.navarang.ui.theme.RahaRedMid
 import com.mahsan.navarang.ui.theme.RahaRedTop
 import com.mahsan.navarang.ui.theme.RahaRedWall
+import com.mahsan.navarang.ui.util.LocalAppLanguage
+import com.mahsan.navarang.ui.util.localizedSolfege
+import kotlinx.coroutines.coroutineScope
+import kotlinx.coroutines.launch
 import kotlin.math.PI
 import kotlin.math.cos
 import kotlin.math.max
@@ -95,17 +100,47 @@ fun BellzBoard(
     hitTick: Int,
     onBarTap: (BellBar) -> Unit,
     useSolfegeLetters: Boolean = false,
+    instrumentSound: InstrumentSound = InstrumentSound.GLOCKENSPIEL,
     wrongTapBarId: Int? = null,
     wrongTapTick: Int = 0,
     modifier: Modifier = Modifier
 ) {
     val bars = RahaInstrument.bars
     val haptic = LocalHapticFeedback.current
+    val lang = LocalAppLanguage.current
     val currentOnBarTap by rememberUpdatedState(onBarTap)
-    val flangeLabel = if (colorProfile == ColorProfile.RAHA_2_OCTAVE) "2 Octaves  ·  Raha" else "2 Octaves  ·  NavaRang"
+    val currentShowPointer by rememberUpdatedState(showPointer)
+
+    val frameTop: Color
+    val frameMid: Color
+    val frameDark: Color
+    val frameWall: Color
+    val flangeLabel: String
+    when (instrumentSound) {
+        InstrumentSound.GLOCKENSPIEL -> {
+            frameTop = RahaRedTop; frameMid = RahaRedMid; frameDark = RahaRedDark; frameWall = RahaRedWall
+            flangeLabel = if (colorProfile == ColorProfile.RAHA_2_OCTAVE) "2 Octaves  ·  Raha" else "2 Octaves  ·  NavaRang"
+        }
+        InstrumentSound.MARIMBA -> {
+            frameTop = Color(0xFFD98642); frameMid = Color(0xFFB36224); frameDark = Color(0xFF7D3D10); frameWall = Color(0xFF562809)
+            flangeLabel = "Marimba  ·  NavaRang"
+        }
+        InstrumentSound.MUSIC_BOX -> {
+            frameTop = Color(0xFF9C6BFF); frameMid = Color(0xFF7645DB); frameDark = Color(0xFF5228A8); frameWall = Color(0xFF391978)
+            flangeLabel = "Music Box  ·  NavaRang"
+        }
+    }
 
     val pressedBars = remember { mutableStateListOf<Boolean>().apply { repeat(bars.size) { add(false) } } }
-    val localBurstTicks = remember { mutableStateListOf<Int>().apply { repeat(bars.size) { add(0) } } }
+    // Unified per-bar hit trigger counter — NEVER cancelled when another bar highlights!
+    val barTriggerTicks = remember { mutableStateListOf<Int>().apply { repeat(bars.size) { add(0) } } }
+
+    LaunchedEffect(highlightedBarId, hitTick) {
+        val id = highlightedBarId
+        if (id != null && id in bars.indices && !currentShowPointer) {
+            barTriggerTicks[id] = barTriggerTicks[id] + 1
+        }
+    }
 
     CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr) {
         Box(
@@ -138,27 +173,27 @@ fun BellzBoard(
                         moveTo(inset, topL + inset); lineTo(w - inset, topR + inset)
                         lineTo(w - inset, botR - inset); lineTo(inset, botL - inset); close()
                     }
-                    val shadowPath = Path().apply { addPath(body, Offset(0f, 8.dp.toPx())) }
-                    val wallPath = Path().apply { addPath(body, Offset(0f, 4.5.dp.toPx())) }
+                    val shadowPath = Path().apply { addPath(body, Offset(0f, 9.dp.toPx())) }
+                    val wallPath = Path().apply { addPath(body, Offset(0f, 5.dp.toPx())) }
                     val innerL = padL - 2.dp.toPx()
                     val innerR = w - padR + 2.dp.toPx()
                     val innerTray = Path().apply {
                         moveTo(innerL, topL + 8.dp.toPx()); lineTo(innerR, topR + 8.dp.toPx())
                         lineTo(innerR, botR - 8.dp.toPx()); lineTo(innerL, botL - 8.dp.toPx()); close()
                     }
-                    val bodyBrush = Brush.verticalGradient(listOf(RahaRedTop, RahaRedMid, RahaRedDark), topL, botL)
-                    val railBrush = Brush.verticalGradient(listOf(Color(0xFFFFF8EE), Color(0xFFE7D8C3)))
+                    val bodyBrush = Brush.verticalGradient(listOf(frameTop, frameMid, frameDark), topL, botL)
+                    val railBrush = Brush.verticalGradient(listOf(Color(0xFFFFFAF2), Color(0xFFE6D5BE)))
                     val firstX = padL + colW / 2f
                     val lastX = padL + (n - 1) * (colW + gap) + colW / 2f
                     val pinInset = 11.dp.toPx()
                     val flangeX = padL * 0.56f
                     val textSizePx = (areaH * 0.056f).coerceIn(8.dp.toPx(), 12.dp.toPx())
                     val shadowPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-                        color = android.graphics.Color.argb(120, 95, 8, 8); textSize = textSizePx
+                        color = android.graphics.Color.argb(120, 45, 10, 10); textSize = textSizePx
                         typeface = Typeface.create(Typeface.SANS_SERIF, Typeface.BOLD); textAlign = Paint.Align.CENTER
                     }
                     val mainPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-                        color = android.graphics.Color.argb(195, 255, 226, 220); textSize = textSizePx
+                        color = android.graphics.Color.argb(210, 255, 240, 232); textSize = textSizePx
                         typeface = Typeface.create(Typeface.SANS_SERIF, Typeface.BOLD); textAlign = Paint.Align.CENTER
                     }
                     val sepCoords = List(n - 1) { i ->
@@ -166,15 +201,15 @@ fun BellzBoard(
                     }
 
                     onDrawBehind {
-                        drawPath(shadowPath, Color(0x301B2B4B))
-                        drawPath(shadowPath, Color(0x221B2B4B), style = Stroke(width = inset * 2.2f, join = StrokeJoin.Round))
-                        drawPath(wallPath, RahaRedWall)
-                        drawPath(wallPath, RahaRedWall, style = Stroke(width = inset * 2f, join = StrokeJoin.Round))
+                        drawPath(shadowPath, Color(0x281B2B4B))
+                        drawPath(shadowPath, Color(0x1E1B2B4B), style = Stroke(width = inset * 2.2f, join = StrokeJoin.Round))
+                        drawPath(wallPath, frameWall)
+                        drawPath(wallPath, frameWall, style = Stroke(width = inset * 2f, join = StrokeJoin.Round))
                         drawPath(body, bodyBrush)
                         drawPath(body, bodyBrush, style = Stroke(width = inset * 2f, join = StrokeJoin.Round))
-                        drawPath(innerTray, Color(0x285A0606))
-                        drawLine(Color.White.copy(alpha = 0.44f), Offset(inset * 1.3f, topL + inset * 0.7f), Offset(w - inset * 1.3f, topR + inset * 0.7f), 2.2.dp.toPx(), StrokeCap.Round)
-                        drawLine(Color.White.copy(alpha = 0.26f), Offset(inset * 0.8f, topL + inset * 1.6f), Offset(inset * 0.8f, botL - inset * 1.6f), 2.dp.toPx(), StrokeCap.Round)
+                        drawPath(innerTray, Color(0x2A3B0404))
+                        drawLine(Color.White.copy(alpha = 0.42f), Offset(inset * 1.3f, topL + inset * 0.7f), Offset(w - inset * 1.3f, topR + inset * 0.7f), 2.2.dp.toPx(), StrokeCap.Round)
+                        drawLine(Color.White.copy(alpha = 0.24f), Offset(inset * 0.8f, topL + inset * 1.6f), Offset(inset * 0.8f, botL - inset * 1.6f), 2.dp.toPx(), StrokeCap.Round)
                         drawIntoCanvas { canvas ->
                             val native = canvas.nativeCanvas
                             native.save(); native.rotate(-90f, flangeX, cy)
@@ -184,7 +219,7 @@ fun BellzBoard(
                         }
                         drawLine(railBrush, Offset(firstX, cy - barH(0) / 2f + pinInset), Offset(lastX, cy - barH(n - 1) / 2f + pinInset), 5.5.dp.toPx(), StrokeCap.Round)
                         drawLine(railBrush, Offset(firstX, cy + barH(0) / 2f - pinInset), Offset(lastX, cy + barH(n - 1) / 2f - pinInset), 5.5.dp.toPx(), StrokeCap.Round)
-                        sepCoords.forEach { pt -> drawLine(RahaRedTop.copy(alpha = 0.85f), Offset(pt.x, pt.y - 4.dp.toPx()), Offset(pt.x, pt.y + 5.dp.toPx()), 2.dp.toPx(), StrokeCap.Round) }
+                        sepCoords.forEach { pt -> drawLine(frameTop.copy(alpha = 0.85f), Offset(pt.x, pt.y - 4.dp.toPx()), Offset(pt.x, pt.y + 5.dp.toPx()), 2.dp.toPx(), StrokeCap.Round) }
                     }
                 }
         ) {
@@ -205,7 +240,7 @@ fun BellzBoard(
                                             val idx = ((change.position.x / rowW) * bars.size).toInt().coerceIn(0, bars.lastIndex)
                                             if (activePointers[change.id] != idx) {
                                                 activePointers[change.id] = idx
-                                                localBurstTicks[idx] = localBurstTicks[idx] + 1
+                                                barTriggerTicks[idx] = barTriggerTicks[idx] + 1
                                                 haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
                                                 currentOnBarTap(bars[idx])
                                             }
@@ -229,17 +264,19 @@ fun BellzBoard(
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 bars.forEachIndexed { idx, bar ->
+                    val noteLabel = if (useSolfegeLetters) bar.pitch.localizedSolfege(lang) else bar.pitch.symbol
                     BarView(
                         bar = bar,
                         colorProfile = colorProfile,
                         isTarget = highlightedBarId == bar.id,
                         isDimmed = activeBarIds != null && bar.id !in activeBarIds && highlightedBarId != bar.id,
                         isPressed = pressedBars[idx],
-                        localBurstTick = localBurstTicks[idx],
+                        triggerTick = barTriggerTicks[idx],
                         isWrongBar = wrongTapBarId == bar.id,
                         wrongTapTick = wrongTapTick,
                         showNoteLetters = showNoteLetters,
-                        useSolfegeLetters = useSolfegeLetters,
+                        noteLabel = noteLabel,
+                        isSolfege = useSolfegeLetters,
                         showPointer = showPointer,
                         hitTick = hitTick
                     )
@@ -256,51 +293,76 @@ private fun RowScope.BarView(
     isTarget: Boolean,
     isDimmed: Boolean,
     isPressed: Boolean,
-    localBurstTick: Int,
+    triggerTick: Int,
     isWrongBar: Boolean,
     wrongTapTick: Int,
     showNoteLetters: Boolean,
-    useSolfegeLetters: Boolean,
+    noteLabel: String,
+    isSolfege: Boolean,
     showPointer: Boolean,
     hitTick: Int
 ) {
     val style = colorProfile.styleFor(bar.pitch)
     val pressScale = animateFloatAsState(
-        targetValue = if (isPressed) 0.91f else 1f,
+        targetValue = if (isPressed) 0.92f else 1f,
         animationSpec = spring(dampingRatio = Spring.DampingRatioMediumBouncy, stiffness = Spring.StiffnessMedium),
         label = "barPress"
     )
     val pop = remember { Animatable(1f) }
     val burst = remember { Animatable(0f) }
+    val targetBounce = remember { Animatable(1f) }
     val wiggle = remember { Animatable(0f) }
 
-    LaunchedEffect(localBurstTick) {
-        if (localBurstTick > 0) {
-            burst.snapTo(0.001f)
-            burst.animateTo(1f, tween(540))
-        }
-    }
-    LaunchedEffect(isTarget, hitTick) {
-        if (isTarget) {
-            if (!showPointer) {
-                burst.snapTo(0.001f)
-                burst.animateTo(1f, tween(540))
+    // Keyed ONLY on this bar's own triggerTick + parallel launch + guaranteed finally cleanup!
+    // Fixes the frozen burst ring & stuck-shrunk bar bug permanently!
+    LaunchedEffect(triggerTick) {
+        if (triggerTick > 0) {
+            try {
+                coroutineScope {
+                    launch {
+                        burst.snapTo(0.001f)
+                        burst.animateTo(1f, tween(450))
+                        burst.snapTo(0f)
+                    }
+                    launch {
+                        pop.snapTo(0.89f)
+                        pop.animateTo(1f, spring(dampingRatio = Spring.DampingRatioMediumBouncy, stiffness = Spring.StiffnessMedium))
+                    }
+                }
+            } finally {
+                burst.snapTo(0f)
+                pop.snapTo(1f)
             }
-            pop.snapTo(0.88f)
-            pop.animateTo(1f, spring(dampingRatio = Spring.DampingRatioMediumBouncy, stiffness = Spring.StiffnessLow))
-        }
-    }
-    LaunchedEffect(isWrongBar, wrongTapTick) {
-        if (isWrongBar && wrongTapTick > 0) {
-            wiggle.snapTo(0f)
-            wiggle.animateTo(1f, tween(340))
-            wiggle.snapTo(0f)
         }
     }
 
-    val effectiveFill = if (isDimmed) lerp(style.fill, Color(0xFFEAF3FF), 0.78f) else style.fill
-    val effectiveBorder = if (isDimmed) Color(0xFFB5CBE6) else style.border
-    val effectiveContent = if (isDimmed) Color(0xFF6B7F9E) else style.content
+    // Gentle inviting attention pop in Practice Mode (always resets cleanly in finally!)
+    LaunchedEffect(isTarget, hitTick) {
+        if (isTarget && showPointer) {
+            try {
+                targetBounce.snapTo(1.06f)
+                targetBounce.animateTo(1f, spring(dampingRatio = Spring.DampingRatioMediumBouncy, stiffness = Spring.StiffnessLow))
+            } finally {
+                targetBounce.snapTo(1f)
+            }
+        }
+    }
+
+    // Playful gentle horizontal wiggle on wrong tap (always resets cleanly!)
+    LaunchedEffect(isWrongBar, wrongTapTick) {
+        if (isWrongBar && wrongTapTick > 0) {
+            try {
+                wiggle.snapTo(0f)
+                wiggle.animateTo(1f, tween(320))
+            } finally {
+                wiggle.snapTo(0f)
+            }
+        }
+    }
+
+    val effectiveFill = if (isDimmed) lerp(style.fill, Color(0xFFFFFBF2), 0.74f) else style.fill
+    val effectiveBorder = if (isDimmed) Color(0xFFD5DCE8) else style.border
+    val effectiveContent = if (isDimmed) Color(0xFF7B8BA6) else style.content
     val shape = RoundedCornerShape(11.dp)
 
     Column(modifier = Modifier.weight(1f).fillMaxHeight(), horizontalAlignment = Alignment.CenterHorizontally) {
@@ -316,7 +378,7 @@ private fun RowScope.BarView(
                     .fillMaxWidth()
                     .height(barHeight)
                     .graphicsLayer {
-                        val s = pressScale.value * pop.value
+                        val s = pressScale.value * pop.value * targetBounce.value
                         scaleX = s
                         scaleY = s
                         val wVal = wiggle.value
@@ -326,109 +388,77 @@ private fun RowScope.BarView(
                             rotationZ = sin(wVal * 4f * PI.toFloat()) * 3.5f * damp
                         }
                     }
-                    .shadow(
-                        elevation = if (isPressed || isDimmed) 2.dp else if (isTarget) 13.dp else 7.dp,
-                        shape = shape,
-                        ambientColor = if (isTarget) Color(0xFFFFD54F) else effectiveBorder,
-                        spotColor = if (isTarget) Color(0xFFFFB300) else effectiveBorder
-                    )
                     .clip(shape)
                     .drawWithCache {
                         val barGradient = if (isDimmed) {
                             Brush.horizontalGradient(
-                                0f to Color(0xDCE3EEF9),
-                                0.30f to lighten(effectiveFill, 0.35f).copy(alpha = 0.88f),
-                                0.75f to effectiveFill.copy(alpha = 0.86f),
-                                1f to Color(0xDCCCDCEF)
+                                0f to Color(0xFFF6F4EE),
+                                0.35f to lighten(effectiveFill, 0.25f),
+                                1f to Color(0xFFE7E5DF)
                             )
                         } else {
                             Brush.horizontalGradient(
-                                0f to darken(effectiveFill, 0.10f).copy(alpha = 0.94f),
-                                0.24f to lighten(effectiveFill, 0.36f).copy(alpha = 0.90f),
-                                0.55f to effectiveFill.copy(alpha = 0.92f),
-                                0.85f to lighten(effectiveFill, 0.16f).copy(alpha = 0.92f),
-                                1f to darken(effectiveFill, 0.22f).copy(alpha = 0.96f)
+                                0f to darken(effectiveFill, 0.08f),
+                                0.26f to lighten(effectiveFill, 0.26f),
+                                0.56f to effectiveFill,
+                                0.88f to lighten(effectiveFill, 0.12f),
+                                1f to darken(effectiveFill, 0.18f)
                             )
                         }
-                        val domeGloss = Brush.verticalGradient(
-                            listOf(
-                                Color.White.copy(alpha = if (isDimmed) 0.45f else 0.58f),
-                                Color.White.copy(alpha = 0.05f),
-                                Color.Transparent,
-                                lighten(effectiveFill, 0.45f).copy(alpha = if (isDimmed) 0.22f else 0.42f)
-                            )
-                        )
+                        val bottomBevelH = 4.dp.toPx()
+                        val bottomBevelCol = darken(effectiveFill, if (isDimmed) 0.10f else 0.28f)
                         val rCorner = CornerRadius(11.dp.toPx())
                         onDrawBehind {
                             drawRect(barGradient)
-                            drawRoundRect(brush = domeGloss, cornerRadius = rCorner)
-                            if (!isDimmed) {
-                                drawCircle(Color.White.copy(alpha = 0.34f), 2.1.dp.toPx(), Offset(size.width * 0.72f, size.height * 0.34f))
-                                drawCircle(Color.White.copy(alpha = 0.26f), 1.4.dp.toPx(), Offset(size.width * 0.30f, size.height * 0.64f))
-                                drawCircle(Color.White.copy(alpha = 0.24f), 1.7.dp.toPx(), Offset(size.width * 0.68f, size.height * 0.72f))
-                            }
+                            // Tactile solid bottom edge bevel (zero RenderNode shadow overhead!)
+                            drawRect(bottomBevelCol, Offset(0f, size.height - bottomBevelH), Size(size.width, bottomBevelH))
+                            drawRoundRect(
+                                Color.White.copy(alpha = if (isDimmed) 0.35f else 0.42f),
+                                Offset(3.dp.toPx(), 2.dp.toPx()),
+                                Size(size.width - 6.dp.toPx(), 8.dp.toPx()),
+                                rCorner
+                            )
                             val bVal = burst.value
-                            val flashAlpha = if (isPressed) 0.44f else if (bVal in 0.001f..0.44f) (0.44f - bVal) else 0f
+                            val flashAlpha = if (isPressed) 0.42f else if (bVal in 0.001f..0.42f) (0.42f - bVal) else 0f
                             if (flashAlpha > 0f) drawRect(Color.White.copy(alpha = flashAlpha))
                         }
                     }
                     .then(
                         if (isTarget) {
-                            Modifier.border(
-                                3.dp,
-                                Brush.verticalGradient(listOf(Color(0xFFFFFDE7), Color(0xFFFFD54F), Color(0xFFFFA000))),
-                                shape
-                            )
+                            Modifier.border(3.dp, Color(0xFFFFD54F), shape)
                         } else {
-                            Modifier.border(
-                                1.4.dp,
-                                Brush.linearGradient(
-                                    listOf(
-                                        Color.White.copy(alpha = if (isDimmed) 0.75f else 0.94f),
-                                        lighten(effectiveFill, 0.45f).copy(alpha = 0.55f),
-                                        effectiveBorder.copy(alpha = 0.85f)
-                                    )
-                                ),
-                                shape
-                            )
+                            Modifier.border(1.6.dp, if (isDimmed) effectiveBorder else Color.White.copy(alpha = 0.78f), shape)
                         }
                     )
             ) {
+                // Crisp vertical glossy specular bar
                 Box(
                     modifier = Modifier
                         .align(Alignment.TopStart)
-                        .padding(top = 16.dp, start = 3.dp)
+                        .padding(top = 15.dp, start = 3.dp)
                         .width(3.dp)
-                        .fillMaxHeight(0.52f)
+                        .fillMaxHeight(0.50f)
                         .clip(RoundedCornerShape(50))
-                        .background(
-                            Brush.verticalGradient(
-                                listOf(
-                                    Color.White.copy(alpha = if (isPressed) 0.88f else if (isDimmed) 0.35f else 0.58f),
-                                    Color.White.copy(alpha = 0.06f)
-                                )
-                            )
-                        )
+                        .background(Color.White.copy(alpha = if (isPressed) 0.85f else if (isDimmed) 0.35f else 0.48f))
                 )
                 RahaRedPin(dimmed = isDimmed, modifier = Modifier.align(Alignment.TopCenter).padding(top = 6.dp))
-                RahaRedPin(dimmed = isDimmed, modifier = Modifier.align(Alignment.BottomCenter).padding(bottom = 6.dp))
+                RahaRedPin(dimmed = isDimmed, modifier = Modifier.align(Alignment.BottomCenter).padding(bottom = 7.dp))
                 if (showNoteLetters) {
-                    val noteText = if (useSolfegeLetters) bar.pitch.solfegeFa else bar.pitch.symbol
                     Box(modifier = Modifier.align(Alignment.Center)) {
                         if (!isDimmed) {
                             Text(
-                                text = noteText,
+                                text = noteLabel,
                                 modifier = Modifier.offset(x = 0.5.dp, y = 1.dp),
                                 color = Color.Black.copy(alpha = 0.25f),
-                                fontSize = if (useSolfegeLetters) 11.sp else 13.5.sp,
+                                fontSize = if (isSolfege) 11.sp else 13.5.sp,
                                 fontWeight = FontWeight.Black,
                                 maxLines = 1
                             )
                         }
                         Text(
-                            text = noteText,
+                            text = noteLabel,
                             color = effectiveContent.copy(alpha = 0.96f),
-                            fontSize = if (useSolfegeLetters) 11.sp else 13.5.sp,
+                            fontSize = if (isSolfege) 11.sp else 13.5.sp,
                             fontWeight = FontWeight.Black,
                             maxLines = 1
                         )
@@ -436,7 +466,6 @@ private fun RowScope.BarView(
                 }
             }
             if (isTarget) TargetFloatingNotes()
-            // Read burst.value ONLY inside draw phase so BarView never recomposes at 60 FPS!
             TapLiquidBurst(burstProgress = { burst.value }, color = lighten(style.fill, 0.32f))
         }
     }
@@ -452,18 +481,14 @@ private fun RahaRedPin(dimmed: Boolean, modifier: Modifier = Modifier) {
                 val r = size.minDimension / 2f
                 val a = if (dimmed) 0.55f else 1f
                 val pinBrush = Brush.radialGradient(
-                    listOf(
-                        Color(0xFFFF8A80).copy(alpha = a),
-                        Color(0xFFE52521).copy(alpha = a),
-                        Color(0xFF8B0D0D).copy(alpha = a)
-                    ),
+                    listOf(Color(0xFFFF8A80).copy(alpha = a), Color(0xFFE52521).copy(alpha = a), Color(0xFF8B0D0D).copy(alpha = a)),
                     center = Offset(c.x - r * 0.28f, c.y - r * 0.28f),
                     radius = r * 1.3f
                 )
                 val shadowOffset = Offset(c.x, c.y + 0.8.dp.toPx())
                 val shineOffset = Offset(c.x - r * 0.26f, c.y - r * 0.26f)
                 onDrawBehind {
-                    drawCircle(Color.Black.copy(alpha = 0.24f * a), r * 1.05f, shadowOffset)
+                    drawCircle(Color.Black.copy(alpha = 0.22f * a), r * 1.04f, shadowOffset)
                     drawCircle(pinBrush, r * 0.92f, c)
                     drawCircle(Color.White.copy(alpha = 0.85f * a), r * 0.28f, shineOffset)
                 }
@@ -473,38 +498,30 @@ private fun RahaRedPin(dimmed: Boolean, modifier: Modifier = Modifier) {
 
 @Composable
 private fun BoxScope.TapLiquidBurst(burstProgress: () -> Float, color: Color) {
-    Canvas(modifier = Modifier.align(Alignment.Center).size(112.dp)) {
+    Canvas(modifier = Modifier.align(Alignment.Center).size(110.dp)) {
         val progress = burstProgress()
         if (progress <= 0f || progress >= 1f) return@Canvas
         val c = center
         val ease = 1f - (1f - progress) * (1f - progress)
         val fade = (1f - progress).coerceIn(0f, 1f)
 
-        // Concentric glossy splash rings
-        drawCircle(Color.White.copy(alpha = 0.88f * fade), 8.dp.toPx() + 40.dp.toPx() * ease, c, style = Stroke(width = 3.dp.toPx() * fade))
-        drawCircle(color.copy(alpha = 0.72f * fade), 5.dp.toPx() + 26.dp.toPx() * ease, c, style = Stroke(width = 2.dp.toPx() * fade))
+        drawCircle(Color.White.copy(alpha = 0.88f * fade), 8.dp.toPx() + 38.dp.toPx() * ease, c, style = Stroke(width = 3.dp.toPx() * fade))
+        drawCircle(color.copy(alpha = 0.72f * fade), 5.dp.toPx() + 25.dp.toPx() * ease, c, style = Stroke(width = 2.dp.toPx() * fade))
 
-        // Radiant confetti droplets & 4-point sparkles
         for (k in 0 until 8) {
             val angle = k * (2f * PI.toFloat() / 8f) + 0.3f
-            val r = 10.dp.toPx() + 38.dp.toPx() * ease
+            val r = 10.dp.toPx() + 36.dp.toPx() * ease
             val px = c.x + cos(angle) * r
             val py = c.y + sin(angle) * r
-            val dotR = (if (k % 2 == 0) 4.2.dp.toPx() else 2.6.dp.toPx()) * (1f - progress * 0.45f)
+            val dotR = (if (k % 2 == 0) 4.dp.toPx() else 2.4.dp.toPx()) * (1f - progress * 0.45f)
             val col = if (k % 2 == 0) Color(0xFFFFF59D).copy(alpha = fade) else color.copy(alpha = fade)
             drawCircle(col, dotR, Offset(px, py))
-            if (k % 2 == 0) {
-                val sr = dotR * 1.4f
-                drawLine(Color.White.copy(alpha = fade * 0.9f), Offset(px - sr, py), Offset(px + sr, py), 1.3.dp.toPx(), StrokeCap.Round)
-                drawLine(Color.White.copy(alpha = fade * 0.9f), Offset(px, py - sr), Offset(px, py + sr), 1.3.dp.toPx(), StrokeCap.Round)
-            }
         }
 
-        // Joyful little musical note popping upward from the struck bar!
-        val noteY = c.y - 12.dp.toPx() - 36.dp.toPx() * ease
+        val noteY = c.y - 12.dp.toPx() - 34.dp.toPx() * ease
         val noteX = c.x + sin(progress * 5f) * 4.dp.toPx()
         val noteCol = Color(0xFFFFF59D).copy(alpha = fade * 0.95f)
-        drawCircle(noteCol, 3.6.dp.toPx(), Offset(noteX, noteY))
+        drawCircle(noteCol, 3.5.dp.toPx(), Offset(noteX, noteY))
         drawLine(noteCol, Offset(noteX + 2.8.dp.toPx(), noteY), Offset(noteX + 2.8.dp.toPx(), noteY - 10.dp.toPx()), 2.dp.toPx(), StrokeCap.Round)
         drawLine(noteCol, Offset(noteX + 2.8.dp.toPx(), noteY - 10.dp.toPx()), Offset(noteX + 7.2.dp.toPx(), noteY - 7.dp.toPx()), 2.2.dp.toPx(), StrokeCap.Round)
     }
@@ -523,10 +540,10 @@ private fun BoxScope.TargetLiquidGlow(barHeight: Dp, barColor: Color) {
                 val sc = 1.04f + pulse * 0.10f
                 scaleX = sc
                 scaleY = sc
-                alpha = 0.44f + pulse * 0.52f
+                alpha = 0.48f + pulse * 0.48f
             }
             .clip(RoundedCornerShape(15.dp))
-            .background(Brush.verticalGradient(listOf(Color(0xFFFFF59D), Color(0xFFFFCA28), lighten(barColor, 0.5f))))
+            .background(Brush.verticalGradient(listOf(Color(0xFFFFF59D), Color(0xFFFFCA28), lighten(barColor, 0.45f))))
     )
 }
 
@@ -543,10 +560,6 @@ private fun BoxScope.TargetFloatingNotes() {
         drawCircle(col, 3.5.dp.toPx(), Offset(x, y))
         drawLine(col, Offset(x + 2.8.dp.toPx(), y), Offset(x + 2.8.dp.toPx(), y - 11.dp.toPx()), 2.dp.toPx(), StrokeCap.Round)
         drawLine(col, Offset(x + 2.8.dp.toPx(), y - 11.dp.toPx()), Offset(x + 7.5.dp.toPx(), y - 8.dp.toPx()), 2.2.dp.toPx(), StrokeCap.Round)
-
-        val p2 = (p + 0.5f) % 1f
-        val fade2 = sin(p2 * PI.toFloat()).coerceIn(0f, 1f)
-        drawCircle(Color.White.copy(alpha = fade2 * 0.9f), 2.4.dp.toPx(), Offset(cx - 6.dp.toPx() + cos(p2 * 6.283f) * 3.dp.toPx(), size.height * 0.72f - p2 * size.height * 0.52f))
     }
 }
 
@@ -557,7 +570,6 @@ private fun RahaMalletPointer() {
         modifier = Modifier
             .size(width = 40.dp, height = 30.dp)
             .graphicsLayer {
-                // Cheerful realistic mallet swing + tiny tap bounce!
                 val wave = sin(phaseState.value * 6f * PI.toFloat())
                 val down = 0.5f + 0.5f * wave
                 transformOrigin = TransformOrigin(0.95f, 0.15f)

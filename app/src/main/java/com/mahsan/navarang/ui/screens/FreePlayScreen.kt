@@ -37,6 +37,7 @@ import com.mahsan.navarang.data.model.RahaInstrument
 import com.mahsan.navarang.ui.components.AnimatedSoundWaveIcon
 import com.mahsan.navarang.ui.components.BellzBoard
 import com.mahsan.navarang.ui.components.ChunkyButton
+import com.mahsan.navarang.ui.components.InstrumentSoundIcon
 import com.mahsan.navarang.ui.components.LiquidGlassSurface
 import com.mahsan.navarang.ui.components.LiquidHomeButton
 import com.mahsan.navarang.ui.components.LiquidRoundButton
@@ -53,7 +54,12 @@ import com.mahsan.navarang.ui.theme.MintEdge
 import com.mahsan.navarang.ui.theme.Ocean
 import com.mahsan.navarang.ui.theme.OceanEdge
 import com.mahsan.navarang.ui.theme.Sun
-import com.mahsan.navarang.ui.util.toFa
+import com.mahsan.navarang.ui.theme.ToyCream
+import com.mahsan.navarang.ui.util.AppStrings
+import com.mahsan.navarang.ui.util.LocalAppLanguage
+import com.mahsan.navarang.ui.util.formatLocalized
+import com.mahsan.navarang.ui.util.localizedName
+import com.mahsan.navarang.ui.util.localizedSolfege
 import com.mahsan.navarang.viewmodel.NavaRangUiState
 import kotlin.math.PI
 import kotlin.math.sin
@@ -66,12 +72,14 @@ fun FreePlayScreen(
     onTogglePlayRecording: () -> Unit,
     onClearRecording: () -> Unit,
     onPlayRainbowScale: () -> Unit,
+    onCycleInstrument: () -> Unit,
     onBarTap: (BellBar) -> Unit
 ) {
+    val lang = LocalAppLanguage.current
     val profile = state.prefs.colorProfile
     val lastBar = state.lastTappedBarId?.let { id -> RahaInstrument.bars.firstOrNull { it.id == id } }
     val lastStyle = lastBar?.let { profile.styleFor(it.pitch) }
-    val badgeColor by animateColorAsState(lastStyle?.fill ?: Color.Transparent, label = "freePlayColor")
+    val badgeColor by animateColorAsState(lastStyle?.fill ?: ToyCream, label = "freePlayColor")
     val phaseState = LocalAmbientPhase.current
 
     BoxWithConstraints(modifier = Modifier.fillMaxSize()) {
@@ -79,13 +87,13 @@ fun FreePlayScreen(
 
         Column(modifier = Modifier.fillMaxSize().padding(horizontal = 12.dp, vertical = 6.dp), verticalArrangement = Arrangement.spacedBy(7.dp)) {
             Row(modifier = Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(7.dp)) {
-                LiquidHomeButton(onClick = onBack, size = 44.dp, showLabel = false)
+                LiquidHomeButton(onClick = onBack, size = 43.dp, showLabel = false)
 
                 LiquidGlassSurface(modifier = Modifier.height(42.dp), shape = RoundedCornerShape(50), elevation = 5.dp) {
                     Row(modifier = Modifier.padding(horizontal = 11.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                        XylophoneMiniIcon(modifier = Modifier.size(25.dp), animated = true)
+                        XylophoneMiniIcon(modifier = Modifier.size(24.dp), animated = false)
                         if (!compact) {
-                            Text("بازی آزاد", fontSize = 15.sp, fontWeight = FontWeight.Black, color = Ink)
+                            Text(AppStrings.freePlay(lang), fontSize = 14.5.sp, fontWeight = FontWeight.Black, color = Ink)
                         }
                     }
                 }
@@ -95,7 +103,7 @@ fun FreePlayScreen(
                     modifier = Modifier.weight(1f).height(42.dp),
                     shape = RoundedCornerShape(50),
                     tint = if (lastStyle != null && !state.isRecording) badgeColor else null,
-                    elevation = 6.dp
+                    elevation = 5.dp
                 ) {
                     Row(
                         modifier = Modifier.fillMaxSize().padding(horizontal = 12.dp),
@@ -121,14 +129,14 @@ fun FreePlayScreen(
                                 }
                             }
                             val statusText = when {
-                                state.isRecording -> "${state.recordedHits.size.toFa()} نت ضبط شد..."
-                                state.isPlayingRecording -> "ملودی خودت!"
-                                state.isPlayingRainbow -> "موج رنگین‌کمون!"
+                                state.isRecording -> AppStrings.recordingCount(state.recordedHits.size, lang)
+                                state.isPlayingRecording -> AppStrings.playingMelody(lang)
+                                state.isPlayingRainbow -> AppStrings.rainbowWave(lang)
                                 lastBar != null -> {
                                     val style = profile.styleFor(lastBar.pitch)
-                                    "${style.nameFa} · ${if (state.prefs.useSolfegeNames) lastBar.pitch.solfegeFa else lastBar.pitch.symbol}"
+                                    "${style.localizedName(lang)} · ${if (state.prefs.useSolfegeNames) lastBar.pitch.localizedSolfege(lang) else lastBar.pitch.symbol}"
                                 }
-                                else -> "بزن یا انگشتت رو بکش!"
+                                else -> AppStrings.tapOrSlide(lang)
                             }
                             Text(
                                 text = statusText,
@@ -139,14 +147,14 @@ fun FreePlayScreen(
                                 overflow = TextOverflow.Ellipsis
                             )
                         }
-                        // Live bouncing candy bubbles for the recent notes played!
                         if (state.recentFreePlayBars.isNotEmpty()) {
+                            val slice = state.recentFreePlayBars.takeLast(if (compact) 5 else 8)
                             Row(horizontalArrangement = Arrangement.spacedBy(3.dp), verticalAlignment = Alignment.CenterVertically) {
-                                state.recentFreePlayBars.takeLast(if (compact) 5 else 8).forEachIndexed { idx, barId ->
+                                slice.forEachIndexed { idx, barId ->
                                     val bar = RahaInstrument.bars.getOrNull(barId)
                                     if (bar != null) {
                                         val col = profile.styleFor(bar.pitch).fill
-                                        val isLatest = idx == state.recentFreePlayBars.takeLast(if (compact) 5 else 8).lastIndex
+                                        val isLatest = idx == slice.lastIndex
                                         Box(
                                             modifier = Modifier
                                                 .size(if (isLatest) 14.dp else 10.dp)
@@ -161,39 +169,44 @@ fun FreePlayScreen(
                     }
                 }
 
-                // Magical Rainbow Glissando Button — kids LOVE tapping this!
+                // 3-Instrument Switcher Orb (Bellz / Marimba / Music Box)!
+                LiquidRoundButton(onClick = onCycleInstrument, size = 41.dp) {
+                    InstrumentSoundIcon(state.prefs.instrumentSound, Modifier.size(25.dp))
+                }
+
+                // Magic Rainbow Wave Scale Button!
                 LiquidRoundButton(
                     onClick = onPlayRainbowScale,
-                    size = 42.dp,
+                    size = 41.dp,
                     tint = if (state.isPlayingRainbow) Sun else null
                 ) {
-                    RainbowWaveIcon(animated = true, modifier = Modifier.size(27.dp))
+                    RainbowWaveIcon(animated = true, modifier = Modifier.size(26.dp))
                 }
 
                 ChunkyButton(
-                    label = if (compact) "" else if (state.isRecording) "توقف" else "ضبط",
+                    label = if (compact) "" else if (state.isRecording) AppStrings.stopRec(lang) else AppStrings.record(lang),
                     face = Coral,
                     edge = CoralEdge,
                     icon = if (state.isRecording) Icons.Rounded.Stop else Icons.Rounded.FiberManualRecord,
                     height = 40.dp,
                     fontSize = 13.sp,
                     pulsing = state.isRecording,
-                    horizontalPadding = if (compact) 11.dp else 12.dp,
+                    horizontalPadding = if (compact) 10.dp else 12.dp,
                     onClick = onToggleRecord
                 )
 
                 if (state.recordedHits.isNotEmpty() && !state.isRecording) {
                     ChunkyButton(
-                        label = if (state.isPlayingRecording) "" else if (compact) state.recordedHits.size.toFa() else "پخش (${state.recordedHits.size.toFa()})",
+                        label = if (state.isPlayingRecording) "" else if (compact) state.recordedHits.size.formatLocalized(lang) else AppStrings.playRec(state.recordedHits.size, lang),
                         face = if (state.isPlayingRecording) Ocean else Mint,
                         edge = if (state.isPlayingRecording) OceanEdge else MintEdge,
                         icon = if (state.isPlayingRecording) Icons.Rounded.Stop else Icons.Rounded.PlayArrow,
                         height = 40.dp,
                         fontSize = 13.sp,
-                        horizontalPadding = if (compact) 11.dp else 12.dp,
+                        horizontalPadding = if (compact) 10.dp else 12.dp,
                         onClick = onTogglePlayRecording
                     )
-                    RoundIconButton(Icons.Rounded.DeleteOutline, size = 41.dp, tint = CoralEdge, onClick = onClearRecording)
+                    RoundIconButton(Icons.Rounded.DeleteOutline, size = 40.dp, tint = CoralEdge, onClick = onClearRecording)
                 }
             }
 
@@ -203,6 +216,7 @@ fun FreePlayScreen(
                 activeBarIds = null,
                 showNoteLetters = state.prefs.showNoteLetters,
                 useSolfegeLetters = state.prefs.useSolfegeNames,
+                instrumentSound = state.prefs.instrumentSound,
                 showPointer = false,
                 hitTick = state.noteTick,
                 onBarTap = onBarTap,

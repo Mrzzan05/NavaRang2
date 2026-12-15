@@ -1,12 +1,16 @@
 package com.mahsan.navarang
 
+import com.mahsan.navarang.data.model.InstrumentSound
 import com.mahsan.navarang.data.model.Pitch
 import com.mahsan.navarang.data.model.RahaInstrument
 import com.mahsan.navarang.data.model.Song
 import com.mahsan.navarang.data.model.SongIndex
+import com.mahsan.navarang.ui.util.AppLanguage
+import com.mahsan.navarang.ui.util.AppStrings
 import kotlinx.serialization.json.Json
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNotEquals
 import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
@@ -20,6 +24,7 @@ class SongJsonValidationTest {
     private val json = Json { ignoreUnknownKeys = true }
     private val songsDir = File("src/main/assets/songs")
     private val drawablesDir = File("src/main/res/drawable-nodpi")
+    private val rawDir = File("src/main/res/raw")
     private val allowedDifficulties = setOf("easy", "medium", "hard")
 
     private fun readIndex(): SongIndex {
@@ -56,6 +61,26 @@ class SongJsonValidationTest {
     }
 
     @Test
+    fun allThreeInstrumentsAndSfxAudioFilesExist() {
+        val prefixes = listOf("bell", "marimba", "musicbox")
+        val notes = listOf("c5", "d5", "e5", "f5", "g5", "a5", "b5", "c6", "d6", "e6", "f6", "g6", "a6", "b6", "c7")
+        prefixes.forEach { prefix ->
+            notes.forEach { note ->
+                val wav = File(rawDir, "${prefix}_$note.wav")
+                assertTrue("Missing audio sample: ${wav.path}", wav.exists())
+            }
+        }
+        listOf("sfx_star_pop.wav", "sfx_wrong_boop.wav", "sfx_cheer_chime.wav", "sfx_concert_fanfare.wav").forEach { name ->
+            assertTrue("Missing SFX sample: $name", File(rawDir, name).exists())
+        }
+        RahaInstrument.bars.forEach { bar ->
+            InstrumentSound.entries.forEach { inst ->
+                assertNotEquals("Sound resId must be non-zero for ${bar.pitch}${bar.octave} $inst", 0, bar.soundFor(inst))
+            }
+        }
+    }
+
+    @Test
     fun allBundledSongJsonFilesAreValid() {
         val index = readIndex()
         val seenIds = mutableSetOf<String>()
@@ -68,6 +93,7 @@ class SongJsonValidationTest {
             assertEquals("Song id inside $songId.json must equal the file name", songId, song.id)
             assertTrue("Duplicate song id: ${song.id}", seenIds.add(song.id))
             assertTrue("Song title must not be blank in $songId", song.title.isNotBlank())
+            assertTrue("English title missing for $songId", AppStrings.songTitle(song, AppLanguage.EN).isNotBlank())
             assertTrue(
                 "Unknown difficulty '${song.difficulty}' in $songId (use easy / medium / hard)",
                 song.difficulty.lowercase() in allowedDifficulties
@@ -85,7 +111,6 @@ class SongJsonValidationTest {
                     val where = "$songId step ${step.id} note ${index + 1}"
                     val pitch = Pitch.fromSymbol(note.pitch)
                     assertNotNull("Invalid pitch '${note.pitch}' in $where", pitch)
-                    // The Raha bellz has C D E F G A B twice (octave 1 and 2) plus one last high C (octave 3).
                     val validOctave = note.octave in 1..2 || (note.octave == 3 && pitch == Pitch.C)
                     assertTrue("Invalid octave ${note.octave} for ${note.pitch} in $where", validOctave)
                     assertNotNull("No physical bar found for ${note.pitch}${note.octave} in $where", RahaInstrument.findBar(pitch!!, note.octave))

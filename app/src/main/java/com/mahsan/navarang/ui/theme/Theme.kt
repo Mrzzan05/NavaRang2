@@ -10,37 +10,38 @@ import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import com.mahsan.navarang.R
 
-// Luminous dreamy sky palette for Liquid Glass backdrop
-val SkyTop = Color(0xFF79C7FF)
-val SkyMid = Color(0xFFBCE7FF)
-val SkyBottom = Color(0xFFEAF6FF)
+// Bright storybook sky palette
+val SkyTop = Color(0xFF5FC2FF)
+val SkyMid = Color(0xFFA8E2FF)
+val SkyBottom = Color(0xFFE6F8FF)
 
-// Liquid Glass surface tokens
-val GlassFillTop = Color(0xCCFFFFFF)
-val GlassFillMid = Color(0x78FFFFFF)
-val GlassFillBottom = Color(0xA6E6F6FF)
-val GlassBorderBright = Color(0xE6FFFFFF)
-val GlassBorderSoft = Color(0x73B8DCFF)
+// Warm opaque Toy-Box surfaces (crisp, joyful, 120 FPS zero-alpha-overdraw!)
+val ToyCream = Color(0xFFFFFDF7)
+val ToyCreamSoft = Color(0xFFF3F8FF)
+val ToyBorder = Color(0xFFD6E6FA)
+val ToyLedge = Color(0xFFBBD3F0)
 
 // Text
-val Ink = Color(0xFF212B59)
-val InkSoft = Color(0xFF566494)
-val WarmBrown = Color(0xFF7B4800)
+val Ink = Color(0xFF1E2952)
+val InkSoft = Color(0xFF566491)
+val WarmBrown = Color(0xFF6E3D00)
 
-// Liquid candy glass accents (face + deeper edge for translucent 3D depth)
-val Sun = Color(0xFFFFCA3A)
-val SunEdge = Color(0xFFE08E00)
-val Mint = Color(0xFF28D59C)
-val MintEdge = Color(0xFF0E966C)
-val Coral = Color(0xFFFF6464)
-val CoralEdge = Color(0xFFCC2E3C)
-val Grape = Color(0xFF8B63F8)
-val GrapeEdge = Color(0xFF6038D1)
-val Ocean = Color(0xFF33A6FF)
-val OceanEdge = Color(0xFF1270C9)
+// Playful chunky candy Toy-Box accents (face + deep solid 3D ledge)
+val Sun = Color(0xFFFFC82C)
+val SunEdge = Color(0xFFD98600)
+val Mint = Color(0xFF22CC8E)
+val MintEdge = Color(0xFF0E8F61)
+val Coral = Color(0xFFFF5E62)
+val CoralEdge = Color(0xFFC92A38)
+val Grape = Color(0xFF8B5CF6)
+val GrapeEdge = Color(0xFF5E33C7)
+val Ocean = Color(0xFF2BA2FF)
+val OceanEdge = Color(0xFF0F6CC2)
+val Berry = Color(0xFFFF66B2)
+val BerryEdge = Color(0xFFC9327D)
 
 val StarGold = Color(0xFFFFC107)
-val StarGoldDeep = Color(0xFFE58A00)
+val StarGoldDeep = Color(0xFFE08300)
 
 // Authentic Raha 2-octave red frame tones
 val RahaRedTop = Color(0xFFF44E43)
@@ -83,7 +84,7 @@ private val NavaRangColorScheme = lightColorScheme(
     onSecondary = Color.White,
     tertiary = Sun,
     background = SkyMid,
-    surface = Color.White,
+    surface = ToyCream,
     onBackground = Ink,
     onSurface = Ink
 )

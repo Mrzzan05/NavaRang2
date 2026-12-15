@@ -13,7 +13,7 @@ permissions:
 
 jobs:
   build:
-    name: Test & Build APK
+    name: Test & Build Optimized Release APK
     runs-on: ubuntu-latest
 
     steps:
@@ -32,43 +32,43 @@ jobs:
       - name: Make gradlew executable
         run: chmod +x ./gradlew
 
-      - name: Run unit tests (songs, artwork & instrument validation)
+      - name: Run unit tests (songs, artwork, instruments & localization)
         run: ./gradlew testDebugUnitTest --stacktrace
 
-      - name: Build Debug APK
-        run: ./gradlew assembleDebug --stacktrace
-
-      - name: Prepare Debug APK artifact
-        run: |
-          mkdir -p release-files
-          cp app/build/outputs/apk/debug/app-debug.apk release-files/NavaRang-debug.apk
-
-      - name: Upload Debug APK artifact
-        uses: actions/upload-artifact@v4
-        with:
-          name: NavaRang-apk
-          path: release-files/NavaRang-debug.apk
-          retention-days: 30
-
-      - name: Build Release APK & AAB on tag
-        if: startsWith(github.ref, 'refs/tags/v')
+      - name: Build R8-Optimized Release APK (fast 120 FPS Compose build)
         env:
           KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
           KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
           KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
           KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
         run: |
-          TAG_NAME="${GITHUB_REF_NAME}"
+          mkdir -p release-files
           if [ -n "$KEYSTORE_BASE64" ]; then
             echo "$KEYSTORE_BASE64" | base64 --decode > release.keystore
             KEYSTORE_PATH="release.keystore" ./gradlew assembleRelease bundleRelease --stacktrace
-            cp app/build/outputs/apk/release/app-release.apk "release-files/NavaRang-${TAG_NAME}.apk"
-            cp app/build/outputs/bundle/release/app-release.aab "release-files/NavaRang-${TAG_NAME}.aab"
+            cp app/build/outputs/apk/release/app-release.apk release-files/NavaRang.apk
+            cp app/build/outputs/bundle/release/app-release.aab release-files/NavaRang.aab
             rm -f release.keystore
           else
-            # Verify R8 release compilation/shrinking too, while attaching installable APK to Release
+            # Uses R8 minification & non-debuggable Compose for smooth 60/120 FPS testing!
             ./gradlew assembleRelease --stacktrace
-            cp app/build/outputs/apk/debug/app-debug.apk "release-files/NavaRang-${TAG_NAME}.apk"
+            cp app/build/outputs/apk/release/app-release.apk release-files/NavaRang.apk
+          fi
+
+      - name: Upload Optimized APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: NavaRang-apk
+          path: release-files/NavaRang.apk
+          retention-days: 30
+
+      - name: Prepare tagged Release files
+        if: startsWith(github.ref, 'refs/tags/v')
+        run: |
+          TAG_NAME="${GITHUB_REF_NAME}"
+          cp release-files/NavaRang.apk "release-files/NavaRang-${TAG_NAME}.apk"
+          if [ -f release-files/NavaRang.aab ]; then
+            cp release-files/NavaRang.aab "release-files/NavaRang-${TAG_NAME}.aab"
           fi
 
       - name: Upload test report on failure

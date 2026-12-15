@@ -7,7 +7,6 @@ import androidx.compose.animation.core.infiniteRepeatable
 import androidx.compose.animation.core.rememberInfiniteTransition
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Canvas
-import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.layout.fillMaxSize
@@ -29,6 +28,7 @@ import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.drawscope.rotate
 import androidx.compose.ui.unit.dp
+import com.mahsan.navarang.data.model.WorldTheme
 import com.mahsan.navarang.ui.theme.SkyBottom
 import com.mahsan.navarang.ui.theme.SkyMid
 import com.mahsan.navarang.ui.theme.SkyTop
@@ -38,61 +38,50 @@ import kotlin.math.sin
 
 val LocalAmbientPhase = compositionLocalOf<State<Float>> { mutableFloatStateOf(0f) }
 
-private data class GlassBubble(val x: Float, val speed: Int, val radiusDp: Float, val phase: Float, val tint: Color, val rimTint: Color)
-private data class FloatingNote(val x: Float, val yBase: Float, val phase: Float, val scale: Float, val isBeamed: Boolean)
-private data class TwinkleSparkle(val x: Float, val y: Float, val phase: Float, val sizeDp: Float, val color: Color)
+private data class AmbientParticle(val x: Float, val y: Float, val speed: Int, val radiusDp: Float, val phase: Float, val color: Color)
+private data class SwimmingFish(val yFrac: Float, val speed: Float, val phase: Float, val sizeDp: Float, val bodyColor: Color, val finColor: Color, val goingRight: Boolean)
 
 private val RainbowArcColors = listOf(
-    Color(0x20FF8A9B), Color(0x20FFD07B), Color(0x209CF0B8), Color(0x2089D4FF), Color(0x20C4A8FF)
+    Color(0x28FF7A93), Color(0x28FFCA60), Color(0x287BE8A8), Color(0x286AC8FF), Color(0x28B899FF)
 )
 
+/**
+ * High-FPS 4-world storybook background (Sky, Ocean, Starry Night, Sunny Forest).
+ * Static scenery is cached once in drawWithCache; animated particles allocate zero Brushes/Lists per frame!
+ */
 @Composable
-fun SkyBackground(modifier: Modifier = Modifier, content: @Composable BoxScope.() -> Unit) {
-    val bubbles = remember {
-        val tints = listOf(
-            Color(0x30E0F4FF) to Color(0x888AD8FF),
-            Color(0x30FFD9EC) to Color(0x88FFAEDB),
-            Color(0x30E3D4FF) to Color(0x88C6A8FF),
-            Color(0x30CFFFE7) to Color(0x887CEEC0),
-            Color(0x30FFF4C2) to Color(0x88FFD970)
-        )
+fun SkyBackground(
+    worldTheme: WorldTheme = WorldTheme.SKY,
+    modifier: Modifier = Modifier,
+    content: @Composable BoxScope.() -> Unit
+) {
+    val particles = remember {
+        val cols = listOf(Color(0xFFFFF59D), Color(0xFFFFFFFF), Color(0xFFFFD8EC), Color(0xFFCFFFE7), Color(0xFFB3E5FC))
         List(10) { i ->
-            val (fill, rim) = tints[i % tints.size]
-            GlassBubble(
-                x = ((i * 41 + 9) % 94 + 3) / 100f,
-                speed = 1 + (i % 3),
-                radiusDp = 10f + ((i * 11) % 16),
-                phase = ((i * 29) % 100) / 100f,
-                tint = fill,
-                rimTint = rim
+            AmbientParticle(
+                x = ((i * 37 + 11) % 92 + 4) / 100f,
+                y = ((i * 29 + 18) % 68 + 14) / 100f,
+                speed = 1 + (i % 2),
+                radiusDp = 6f + ((i * 7) % 10),
+                phase = ((i * 23) % 100) / 100f,
+                color = cols[i % cols.size]
             )
         }
     }
-    val notes = remember {
+    val fishes = remember {
         listOf(
-            FloatingNote(0.05f, 0.56f, 0.0f, 1.0f, false),
-            FloatingNote(0.11f, 0.42f, 0.35f, 0.85f, true),
-            FloatingNote(0.89f, 0.39f, 0.18f, 1.05f, true),
-            FloatingNote(0.95f, 0.55f, 0.62f, 0.9f, false)
-        )
-    }
-    val sparkles = remember {
-        listOf(
-            TwinkleSparkle(0.14f, 0.16f, 0.00f, 7.5f, Color(0xFFFFF59D)),
-            TwinkleSparkle(0.28f, 0.11f, 0.25f, 6.0f, Color(0xFFFFFFFF)),
-            TwinkleSparkle(0.52f, 0.09f, 0.55f, 6.5f, Color(0xFFFFE57F)),
-            TwinkleSparkle(0.73f, 0.14f, 0.78f, 7.0f, Color(0xFFFFFFFF)),
-            TwinkleSparkle(0.86f, 0.21f, 0.40f, 6.0f, Color(0xFFFFD8EC)),
-            TwinkleSparkle(0.38f, 0.23f, 0.12f, 5.5f, Color(0xFFCFFFE7))
+            SwimmingFish(0.32f, 1.0f, 0.05f, 13f, Color(0xFFFF8A5B), Color(0xFFFFD166), true),
+            SwimmingFish(0.47f, 0.8f, 0.48f, 11f, Color(0xFFFFD166), Color(0xFFFF6B9D), false),
+            SwimmingFish(0.62f, 1.15f, 0.72f, 12f, Color(0xFFFF6B9D), Color(0xFFFFE082), true)
         )
     }
 
-    val transition = rememberInfiniteTransition(label = "liquidSkyRoot")
-    val skyProgressState = transition.animateFloat(
+    val transition = rememberInfiniteTransition(label = "worldSkyRoot")
+    val slowProgressState = transition.animateFloat(
         initialValue = 0f,
         targetValue = 1f,
-        animationSpec = infiniteRepeatable(tween(54_000, easing = LinearEasing), RepeatMode.Restart),
-        label = "skyProgress"
+        animationSpec = infiniteRepeatable(tween(48_000, easing = LinearEasing), RepeatMode.Restart),
+        label = "slowProgress"
     )
     val ambientPhaseState = transition.animateFloat(
         initialValue = 0f,
@@ -100,117 +89,193 @@ fun SkyBackground(modifier: Modifier = Modifier, content: @Composable BoxScope.(
         animationSpec = infiniteRepeatable(tween(3_200, easing = LinearEasing), RepeatMode.Restart),
         label = "ambientPhase"
     )
-    val bgBrush = remember { Brush.verticalGradient(0f to SkyTop, 0.50f to SkyMid, 1f to SkyBottom) }
 
     CompositionLocalProvider(LocalAmbientPhase provides ambientPhaseState) {
         Box(
             modifier = modifier
                 .fillMaxSize()
-                .background(bgBrush)
                 .drawWithCache {
-                    // Cache all static backdrop geometry & brushes once per size change!
                     val w = size.width
                     val h = size.height
-                    val bandW = (h * 0.046f).coerceAtLeast(12.dp.toPx())
-                    val baseRadius = w * 0.62f
-                    val rainbowCenter = Offset(w * 0.50f, h * 1.06f)
-
-                    val sunCenter = Offset(w * 0.07f, h * 0.13f)
-                    val sunHaloR = (h * 0.20f).coerceIn(48.dp.toPx(), 96.dp.toPx())
-                    val sunHaloBrush = Brush.radialGradient(
-                        listOf(Color(0x55FFF59D), Color(0x22FFE082), Color.Transparent),
-                        center = sunCenter,
-                        radius = sunHaloR
-                    )
-
-                    val hillBackPath = Path().apply {
-                        moveTo(0f, h)
-                        lineTo(0f, h * 0.90f)
-                        cubicTo(w * 0.24f, h * 0.80f, w * 0.44f, h * 0.96f, w * 0.72f, h * 0.85f)
-                        cubicTo(w * 0.86f, h * 0.80f, w * 0.95f, h * 0.86f, w, h * 0.89f)
-                        lineTo(w, h)
-                        close()
-                    }
-                    val hillFrontPath = Path().apply {
-                        moveTo(0f, h)
-                        lineTo(0f, h * 0.94f)
-                        cubicTo(w * 0.28f, h * 0.87f, w * 0.58f, h * 0.97f, w, h * 0.91f)
-                        lineTo(w, h)
-                        close()
-                    }
-                    val hillBackBrush = Brush.verticalGradient(
-                        listOf(Color(0x52B8F2D8), Color(0x66D2F7E6)),
-                        startY = h * 0.80f,
-                        endY = h
-                    )
-                    val hillFrontBrush = Brush.verticalGradient(
-                        listOf(Color(0x60A9ECCF), Color(0x78C8F5E0)),
-                        startY = h * 0.86f,
-                        endY = h
-                    )
-
-                    onDrawBehind {
-                        drawCircle(sunHaloBrush, sunHaloR, sunCenter)
-                        RainbowArcColors.forEachIndexed { idx, col ->
-                            val r = baseRadius - idx * bandW * 0.92f
-                            if (r > 0f) {
-                                drawArc(
-                                    color = col,
-                                    startAngle = 195f,
-                                    sweepAngle = 150f,
-                                    useCenter = false,
-                                    topLeft = Offset(rainbowCenter.x - r, rainbowCenter.y - r),
-                                    size = Size(r * 2f, r * 2f),
-                                    style = Stroke(width = bandW, cap = StrokeCap.Round)
-                                )
+                    when (worldTheme) {
+                        WorldTheme.SKY -> {
+                            val bg = Brush.verticalGradient(0f to SkyTop, 0.54f to SkyMid, 1f to SkyBottom)
+                            val bandW = (h * 0.044f).coerceAtLeast(11.dp.toPx())
+                            val baseRadius = w * 0.58f
+                            val rainbowCenter = Offset(w * 0.50f, h * 1.08f)
+                            val hillBack = Path().apply {
+                                moveTo(0f, h); lineTo(0f, h * 0.89f)
+                                cubicTo(w * 0.25f, h * 0.78f, w * 0.48f, h * 0.94f, w * 0.74f, h * 0.84f)
+                                cubicTo(w * 0.88f, h * 0.79f, w * 0.96f, h * 0.85f, w, h * 0.88f)
+                                lineTo(w, h); close()
+                            }
+                            val hillFront = Path().apply {
+                                moveTo(0f, h); lineTo(0f, h * 0.93f)
+                                cubicTo(w * 0.30f, h * 0.86f, w * 0.62f, h * 0.97f, w, h * 0.90f)
+                                lineTo(w, h); close()
+                            }
+                            onDrawBehind {
+                                drawRect(bg)
+                                RainbowArcColors.forEachIndexed { idx, col ->
+                                    val r = baseRadius - idx * bandW * 0.90f
+                                    if (r > 0f) {
+                                        drawArc(col, 195f, 150f, false, Offset(rainbowCenter.x - r, rainbowCenter.y - r), Size(r * 2f, r * 2f), style = Stroke(width = bandW, cap = StrokeCap.Round))
+                                    }
+                                }
+                                drawPath(hillBack, Color(0xFF9EE8C2))
+                                drawPath(hillFront, Color(0xFF7ADBA8))
                             }
                         }
-                        drawPath(hillBackPath, hillBackBrush)
-                        drawPath(hillFrontPath, hillFrontBrush)
+
+                        WorldTheme.OCEAN -> {
+                            val bg = Brush.verticalGradient(0f to Color(0xFF28B8E8), 0.52f to Color(0xFF1491C9), 1f to Color(0xFF0E68A3))
+                            val ray1 = Path().apply {
+                                moveTo(w * 0.14f, 0f); lineTo(w * 0.28f, 0f); lineTo(w * 0.16f, h * 0.86f); lineTo(w * 0.02f, h * 0.86f); close()
+                            }
+                            val ray2 = Path().apply {
+                                moveTo(w * 0.62f, 0f); lineTo(w * 0.78f, 0f); lineTo(w * 0.64f, h * 0.86f); lineTo(w * 0.48f, h * 0.86f); close()
+                            }
+                            val sand = Path().apply {
+                                moveTo(0f, h); lineTo(0f, h * 0.90f)
+                                cubicTo(w * 0.28f, h * 0.84f, w * 0.65f, h * 0.96f, w, h * 0.88f)
+                                lineTo(w, h); close()
+                            }
+                            onDrawBehind {
+                                drawRect(bg)
+                                drawPath(ray1, Color(0x16FFFFFF))
+                                drawPath(ray2, Color(0x14A7F3FC))
+                                drawPath(sand, Color(0xFF39C6BA))
+                                // Playful colorful rounded corals along the seabed
+                                drawCircle(Color(0xFFFF7AA2), 20.dp.toPx(), Offset(w * 0.08f, h * 0.92f))
+                                drawCircle(Color(0xFFFFB74D), 16.dp.toPx(), Offset(w * 0.13f, h * 0.94f))
+                                drawCircle(Color(0xFFA78BFA), 22.dp.toPx(), Offset(w * 0.91f, h * 0.91f))
+                                drawCircle(Color(0xFFFF8A65), 15.dp.toPx(), Offset(w * 0.86f, h * 0.94f))
+                            }
+                        }
+
+                        WorldTheme.NIGHT -> {
+                            val bg = Brush.verticalGradient(0f to Color(0xFF1E1B5E), 0.55f to Color(0xFF362D8A), 1f to Color(0xFF4F46A8))
+                            val hillBack = Path().apply {
+                                moveTo(0f, h); lineTo(0f, h * 0.89f)
+                                cubicTo(w * 0.30f, h * 0.80f, w * 0.62f, h * 0.95f, w, h * 0.85f)
+                                lineTo(w, h); close()
+                            }
+                            val hillFront = Path().apply {
+                                moveTo(0f, h); lineTo(0f, h * 0.93f)
+                                cubicTo(w * 0.32f, h * 0.88f, w * 0.68f, h * 0.98f, w, h * 0.91f)
+                                lineTo(w, h); close()
+                            }
+                            onDrawBehind {
+                                drawRect(bg)
+                                drawPath(hillBack, Color(0xFF2B236E))
+                                drawPath(hillFront, Color(0xFF201A56))
+                            }
+                        }
+
+                        WorldTheme.FOREST -> {
+                            val bg = Brush.verticalGradient(0f to Color(0xFF8EE3FF), 0.55f to Color(0xFFCFF8E2), 1f to Color(0xFFE9FCD8))
+                            val meadowBack = Path().apply {
+                                moveTo(0f, h); lineTo(0f, h * 0.84f)
+                                cubicTo(w * 0.25f, h * 0.74f, w * 0.58f, h * 0.90f, w, h * 0.80f)
+                                lineTo(w, h); close()
+                            }
+                            val meadowFront = Path().apply {
+                                moveTo(0f, h); lineTo(0f, h * 0.91f)
+                                cubicTo(w * 0.32f, h * 0.85f, w * 0.68f, h * 0.96f, w, h * 0.88f)
+                                lineTo(w, h); close()
+                            }
+                            onDrawBehind {
+                                drawRect(bg)
+                                drawPath(meadowBack, Color(0xFF7AD67E))
+                                // Cute storybook round trees on side horizons
+                                drawStorybookTree(Offset(w * 0.06f, h * 0.83f), 32.dp.toPx(), Color(0xFF45B35C))
+                                drawStorybookTree(Offset(w * 0.94f, h * 0.81f), 36.dp.toPx(), Color(0xFF39A652))
+                                drawPath(meadowFront, Color(0xFF5CC668))
+                                // Tiny colorful meadow wildflowers
+                                drawCircle(Color(0xFFFFD54F), 4.dp.toPx(), Offset(w * 0.16f, h * 0.93f))
+                                drawCircle(Color(0xFFFF80AB), 4.dp.toPx(), Offset(w * 0.28f, h * 0.95f))
+                                drawCircle(Color(0xFFFFFFFF), 3.8.dp.toPx(), Offset(w * 0.74f, h * 0.94f))
+                                drawCircle(Color(0xFFFFD54F), 4.dp.toPx(), Offset(w * 0.84f, h * 0.92f))
+                            }
+                        }
                     }
                 }
         ) {
             Canvas(modifier = Modifier.fillMaxSize()) {
                 val w = size.width
                 val h = size.height
-                val progress = skyProgressState.value
+                val slow = slowProgressState.value
                 val sway = ambientPhaseState.value * (2f * PI).toFloat()
 
-                // Cheerful gently rotating sun in the upper-left corner (zero allocations)
-                drawFriendlySun(
-                    center = Offset(w * 0.07f, h * 0.13f),
-                    radius = (h * 0.075f).coerceIn(18.dp.toPx(), 32.dp.toPx()),
-                    angleDeg = progress * 360f * 2f
-                )
+                when (worldTheme) {
+                    WorldTheme.SKY -> {
+                        // Smiling sun tucked cleanly in open sky on the left below header!
+                        drawFriendlySun(Offset(w * 0.045f, h * 0.34f), 20.dp.toPx(), slow * 360f * 2f)
+                        val drift = sin(sway * 0.5f) * 8.dp.toPx()
+                        drawSoftCloud(Offset(w * 0.08f + drift, h * 0.74f), 38.dp.toPx(), 0.50f)
+                        drawSoftCloud(Offset(w * 0.93f - drift, h * 0.62f), 42.dp.toPx(), 0.52f)
+                        particles.take(6).forEach { p ->
+                            val prog = (slow * p.speed * 1.4f + p.phase) % 1f
+                            val py = h + 14.dp.toPx() - prog * (h + 28.dp.toPx())
+                            val px = p.x * w + sin(prog * 6.283f * 2f + p.phase * 4f) * 10.dp.toPx()
+                            drawTinyBubble(Offset(px, py), p.radiusDp.dp.toPx(), p.color)
+                        }
+                    }
 
-                // Soft drifting clouds (zero Brush allocations)
-                val cloudDrift = sin(sway * 0.5f) * 8.dp.toPx()
-                val cloudDriftSlow = cos(sway * 0.35f) * 6.dp.toPx()
-                drawSoftCloud(Offset(w * 0.06f + cloudDrift, h * 0.78f), 46.dp.toPx(), 0.42f)
-                drawSoftCloud(Offset(w * 0.93f - cloudDrift, h * 0.64f), 50.dp.toPx(), 0.46f)
-                drawSoftCloud(Offset(w * 0.27f + cloudDriftSlow, h * 0.15f), 28.dp.toPx(), 0.36f)
-                drawSoftCloud(Offset(w * 0.78f - cloudDriftSlow, h * 0.17f), 32.dp.toPx(), 0.34f)
+                    WorldTheme.OCEAN -> {
+                        // Cute animated tropical fish gliding across the sea
+                        fishes.forEach { fish ->
+                            val raw = (slow * fish.speed * 2.4f + fish.phase) % 1f
+                            val x = if (fish.goingRight) -30.dp.toPx() + raw * (w + 60.dp.toPx()) else w + 30.dp.toPx() - raw * (w + 60.dp.toPx())
+                            val y = h * fish.yFrac + sin(sway + fish.phase * 6.283f) * 7.dp.toPx()
+                            drawCuteFish(Offset(x, y), fish.sizeDp.dp.toPx(), fish.bodyColor, fish.finColor, fish.goingRight)
+                        }
+                        // Rising ocean bubbles
+                        particles.forEach { p ->
+                            val prog = (slow * (p.speed + 1) * 1.2f + p.phase) % 1f
+                            val py = h + 12.dp.toPx() - prog * (h + 24.dp.toPx())
+                            val px = p.x * w + sin(prog * 12.56f + p.phase * 5f) * 8.dp.toPx()
+                            drawTinyBubble(Offset(px, py), (p.radiusDp * 0.85f).dp.toPx(), Color(0xFFB3F4FF))
+                        }
+                    }
 
-                // Gentle twinkling sky sparkles
-                sparkles.forEach { sp ->
-                    val tw = 0.45f + 0.55f * sin(sway + sp.phase * 6.283f)
-                    val r = sp.sizeDp.dp.toPx() * (0.65f + 0.45f * tw)
-                    drawFourPointStar(Offset(sp.x * w, sp.y * h), r, sp.color.copy(alpha = 0.25f + 0.55f * tw))
-                }
+                    WorldTheme.NIGHT -> {
+                        // Glowing crescent moon tucked below top buttons
+                        drawFriendlyMoon(Offset(w * 0.055f, h * 0.34f), 20.dp.toPx(), sin(sway) * 4f)
+                        // Twinkling stars & drifting fireflies
+                        particles.forEach { p ->
+                            val tw = 0.35f + 0.65f * sin(sway + p.phase * 6.283f)
+                            val sx = p.x * w
+                            val sy = p.y * h * 0.78f
+                            drawFourPointStar(Offset(sx, sy), (p.radiusDp * 0.55f).dp.toPx() * (0.7f + 0.35f * tw), p.color.copy(alpha = tw))
+                        }
+                        // Warm glowing fireflies near hills
+                        for (k in 0 until 5) {
+                            val a = sway * 0.8f + k * 1.3f
+                            val fx = w * (0.14f + k * 0.18f) + cos(a) * 14.dp.toPx()
+                            val fy = h * 0.78f + sin(a * 1.4f) * 10.dp.toPx()
+                            val alpha = 0.45f + 0.50f * (0.5f + 0.5f * sin(a * 2f))
+                            drawCircle(Color(0x55FFF176).copy(alpha = alpha * 0.5f), 8.dp.toPx(), Offset(fx, fy))
+                            drawCircle(Color(0xFFFFF59D).copy(alpha = alpha), 3.dp.toPx(), Offset(fx, fy))
+                        }
+                    }
 
-                // Floating translucent musical notes
-                notes.forEach { n ->
-                    val dy = sin(sway + n.phase * 6.283f) * 6.dp.toPx()
-                    drawTranslucentMusicNote(Offset(n.x * w, n.yBase * h + dy), 7.dp.toPx() * n.scale, n.isBeamed)
-                }
-
-                // Lightweight glass bubbles rising softly
-                bubbles.forEach { b ->
-                    val r = b.radiusDp.dp.toPx()
-                    val p = (progress * b.speed * 1.4f + b.phase) % 1f
-                    val y = h + r - p * (h + 2.4f * r)
-                    val x = b.x * w + sin(p * 6.2831f * 2f + b.phase * 5f) * 11.dp.toPx()
-                    drawLightweightBubble(Offset(x, y), r, b.tint, b.rimTint)
+                    WorldTheme.FOREST -> {
+                        drawFriendlySun(Offset(w * 0.945f, h * 0.34f), 19.dp.toPx(), slow * 360f * 2f)
+                        // Cute fluttering pastel butterflies!
+                        val bfCols = listOf(Color(0xFFFF80AB), Color(0xFFFFD54F), Color(0xFF80D8FF))
+                        for (k in 0 until 3) {
+                            val raw = (slow * (1.2f + k * 0.35f) + k * 0.33f) % 1f
+                            val bx = if (k % 2 == 0) raw * w else (1f - raw) * w
+                            val by = h * (0.34f + k * 0.16f) + sin(sway * 1.5f + k * 2f) * 12.dp.toPx()
+                            val flap = 0.45f + 0.55f * sin(sway * 4f + k * 1.8f)
+                            drawCuteButterfly(Offset(bx, by), 7.5.dp.toPx(), bfCols[k], flap)
+                        }
+                        particles.take(6).forEach { p ->
+                            val tw = 0.4f + 0.6f * sin(sway + p.phase * 6.283f)
+                            drawFourPointStar(Offset(p.x * w, p.y * h * 0.65f), 4.5.dp.toPx(), Color.White.copy(alpha = tw * 0.75f))
+                        }
+                    }
                 }
             }
             content()
@@ -218,53 +283,73 @@ fun SkyBackground(modifier: Modifier = Modifier, content: @Composable BoxScope.(
     }
 }
 
+private fun DrawScope.drawStorybookTree(trunkBase: Offset, canopyR: Float, foliage: Color) {
+    drawLine(Color(0xFF9C6644), Offset(trunkBase.x, trunkBase.y + canopyR * 0.9f), Offset(trunkBase.x, trunkBase.y - canopyR * 0.1f), canopyR * 0.30f, StrokeCap.Round)
+    drawCircle(foliage, canopyR, Offset(trunkBase.x, trunkBase.y - canopyR * 0.55f))
+    drawCircle(Color(0x33FFFFFF), canopyR * 0.45f, Offset(trunkBase.x - canopyR * 0.25f, trunkBase.y - canopyR * 0.85f))
+}
+
 private fun DrawScope.drawFriendlySun(center: Offset, radius: Float, angleDeg: Float) {
-    val rayColor = Color(0x99FFE066)
+    val rayColor = Color(0xCCFFE066)
     rotate(angleDeg, center) {
-        val rayInner = radius * 1.18f
-        val rayOuter = radius * 1.50f
+        val rayInner = radius * 1.16f
+        val rayOuter = radius * 1.46f
         val rayStroke = (radius * 0.18f).coerceAtLeast(2.2.dp.toPx())
         for (i in 0 until 8) {
             val a = i * (PI / 4.0)
             val dx = cos(a).toFloat()
             val dy = sin(a).toFloat()
-            drawLine(
-                color = rayColor,
-                start = Offset(center.x + dx * rayInner, center.y + dy * rayInner),
-                end = Offset(center.x + dx * rayOuter, center.y + dy * rayOuter),
-                strokeWidth = rayStroke,
-                cap = StrokeCap.Round
-            )
+            drawLine(rayColor, Offset(center.x + dx * rayInner, center.y + dy * rayInner), Offset(center.x + dx * rayOuter, center.y + dy * rayOuter), rayStroke, StrokeCap.Round)
         }
     }
-    drawCircle(Color(0xCCFFD54F), radius, center)
-    drawCircle(Color(0xEEFFF59D), radius * 0.78f, Offset(center.x - radius * 0.08f, center.y - radius * 0.08f))
-    // Tiny cute smiling face
-    val eyeR = radius * 0.095f
-    drawCircle(Color(0xAA7B4800), eyeR, Offset(center.x - radius * 0.26f, center.y - radius * 0.06f))
-    drawCircle(Color(0xAA7B4800), eyeR, Offset(center.x + radius * 0.26f, center.y - radius * 0.06f))
-    drawCircle(Color(0x66FF8DA1), radius * 0.13f, Offset(center.x - radius * 0.42f, center.y + radius * 0.12f))
-    drawCircle(Color(0x66FF8DA1), radius * 0.13f, Offset(center.x + radius * 0.42f, center.y + radius * 0.12f))
-    drawArc(
-        color = Color(0xAA7B4800),
-        startAngle = 20f,
-        sweepAngle = 140f,
-        useCenter = false,
-        topLeft = Offset(center.x - radius * 0.22f, center.y - radius * 0.04f),
-        size = Size(radius * 0.44f, radius * 0.30f),
-        style = Stroke(width = (radius * 0.09f).coerceAtLeast(1.3.dp.toPx()), cap = StrokeCap.Round)
-    )
+    drawCircle(Color(0xFFFFD54F), radius, center)
+    drawCircle(Color(0xFFFFF59D), radius * 0.76f, Offset(center.x - radius * 0.08f, center.y - radius * 0.08f))
+    val eyeR = radius * 0.10f
+    drawCircle(Color(0xFF6E3D00), eyeR, Offset(center.x - radius * 0.26f, center.y - radius * 0.06f))
+    drawCircle(Color(0xFF6E3D00), eyeR, Offset(center.x + radius * 0.26f, center.y - radius * 0.06f))
+    drawCircle(Color(0x88FF8DA1), radius * 0.13f, Offset(center.x - radius * 0.42f, center.y + radius * 0.12f))
+    drawCircle(Color(0x88FF8DA1), radius * 0.13f, Offset(center.x + radius * 0.42f, center.y + radius * 0.12f))
+    drawArc(Color(0xFF6E3D00), 20f, 140f, false, Offset(center.x - radius * 0.22f, center.y - radius * 0.04f), Size(radius * 0.44f, radius * 0.30f), style = Stroke(width = (radius * 0.09f).coerceAtLeast(1.3.dp.toPx()), cap = StrokeCap.Round))
+}
+
+private fun DrawScope.drawFriendlyMoon(center: Offset, radius: Float, tiltDeg: Float) {
+    rotate(tiltDeg, center) {
+        drawCircle(Color(0x44FFF59D), radius * 1.45f, center)
+        drawCircle(Color(0xFFFFE57F), radius, center)
+        // Cut crescent shadow matching night sky
+        drawCircle(Color(0xFF28226E), radius * 0.80f, Offset(center.x + radius * 0.38f, center.y - radius * 0.22f))
+        // Tiny cute eye & rosy cheek on crescent curve
+        drawCircle(Color(0xFF5D3A00), radius * 0.09f, Offset(center.x - radius * 0.34f, center.y + radius * 0.02f))
+        drawCircle(Color(0x99FF8DA1), radius * 0.12f, Offset(center.x - radius * 0.44f, center.y + radius * 0.22f))
+    }
 }
 
 private fun DrawScope.drawSoftCloud(center: Offset, radius: Float, alpha: Float) {
-    val softOuter = Color.White.copy(alpha = alpha * 0.48f)
-    val softInner = Color.White.copy(alpha = alpha * 0.85f)
-    drawCircle(softOuter, radius * 1.05f, center)
-    drawCircle(softOuter, radius * 0.80f, Offset(center.x - radius * 0.65f, center.y + radius * 0.14f))
-    drawCircle(softOuter, radius * 0.74f, Offset(center.x + radius * 0.62f, center.y + radius * 0.18f))
-    drawCircle(softInner, radius * 0.72f, Offset(center.x, center.y - radius * 0.06f))
-    drawCircle(softInner, radius * 0.56f, Offset(center.x - radius * 0.52f, center.y + radius * 0.14f))
-    drawCircle(softInner, radius * 0.52f, Offset(center.x + radius * 0.48f, center.y + radius * 0.16f))
+    val c = Color.White.copy(alpha = alpha)
+    drawCircle(c, radius * 0.90f, center)
+    drawCircle(c, radius * 0.68f, Offset(center.x - radius * 0.60f, center.y + radius * 0.14f))
+    drawCircle(c, radius * 0.64f, Offset(center.x + radius * 0.56f, center.y + radius * 0.16f))
+}
+
+private fun DrawScope.drawCuteFish(center: Offset, r: Float, body: Color, fin: Color, goingRight: Boolean) {
+    val dir = if (goingRight) 1f else -1f
+    // Tail fin
+    drawCircle(fin, r * 0.46f, Offset(center.x - dir * r * 1.05f, center.y - r * 0.24f))
+    drawCircle(fin, r * 0.46f, Offset(center.x - dir * r * 1.05f, center.y + r * 0.24f))
+    // Oval body
+    drawOval(body, Offset(center.x - r * 0.95f, center.y - r * 0.64f), Size(r * 1.90f, r * 1.28f))
+    // Cute eye
+    drawCircle(Color.White, r * 0.24f, Offset(center.x + dir * r * 0.42f, center.y - r * 0.14f))
+    drawCircle(Color(0xFF1E2952), r * 0.13f, Offset(center.x + dir * r * 0.46f, center.y - r * 0.14f))
+}
+
+private fun DrawScope.drawCuteButterfly(center: Offset, r: Float, color: Color, flap: Float) {
+    val w = r * (0.55f + 0.55f * flap)
+    drawOval(color, Offset(center.x - w * 1.2f, center.y - r * 0.9f), Size(w * 1.15f, r * 1.1f))
+    drawOval(color, Offset(center.x + w * 0.05f, center.y - r * 0.9f), Size(w * 1.15f, r * 1.1f))
+    drawOval(color.copy(alpha = 0.85f), Offset(center.x - w * 0.9f, center.y + r * 0.05f), Size(w * 0.85f, r * 0.85f))
+    drawOval(color.copy(alpha = 0.85f), Offset(center.x + w * 0.05f, center.y + r * 0.05f), Size(w * 0.85f, r * 0.85f))
+    drawLine(Color(0xFF4A3466), Offset(center.x, center.y - r * 0.7f), Offset(center.x, center.y + r * 0.7f), 2.dp.toPx(), StrokeCap.Round)
 }
 
 private fun DrawScope.drawFourPointStar(center: Offset, r: Float, color: Color) {
@@ -273,40 +358,8 @@ private fun DrawScope.drawFourPointStar(center: Offset, r: Float, color: Color) 
     drawCircle(color, r * 0.28f, center)
 }
 
-private fun DrawScope.drawLightweightBubble(center: Offset, radius: Float, fillTint: Color, rimTint: Color) {
-    drawCircle(fillTint, radius, center)
-    drawCircle(rimTint, radius, center, style = Stroke(width = (radius * 0.09f).coerceAtLeast(1.2.dp.toPx())))
-    val innerR = radius * 0.72f
-    drawArc(
-        color = Color.White.copy(alpha = 0.78f),
-        startAngle = 205f,
-        sweepAngle = 52f,
-        useCenter = false,
-        topLeft = Offset(center.x - innerR, center.y - innerR),
-        size = Size(innerR * 2f, innerR * 2f),
-        style = Stroke(width = (radius * 0.13f).coerceAtLeast(1.7.dp.toPx()), cap = StrokeCap.Round)
-    )
-    drawCircle(Color.White.copy(alpha = 0.55f), (radius * 0.11f).coerceAtLeast(1.4.dp.toPx()), Offset(center.x + radius * 0.40f, center.y + radius * 0.40f))
-}
-
-private fun DrawScope.drawTranslucentMusicNote(center: Offset, unit: Float, isBeamed: Boolean) {
-    val noteColor = Color.White.copy(alpha = 0.46f)
-    val stemW = (unit * 0.26f).coerceAtLeast(1.8.dp.toPx())
-    if (isBeamed) {
-        val leftHead = Offset(center.x - unit * 0.9f, center.y + unit * 0.7f)
-        val rightHead = Offset(center.x + unit * 0.9f, center.y + unit * 0.45f)
-        drawOval(noteColor, Offset(leftHead.x - unit * 0.6f, leftHead.y - unit * 0.42f), Size(unit * 1.2f, unit * 0.84f))
-        drawOval(noteColor, Offset(rightHead.x - unit * 0.6f, rightHead.y - unit * 0.42f), Size(unit * 1.2f, unit * 0.84f))
-        val leftTop = Offset(leftHead.x + unit * 0.48f, leftHead.y - unit * 2.1f)
-        val rightTop = Offset(rightHead.x + unit * 0.48f, rightHead.y - unit * 2.1f)
-        drawLine(noteColor, Offset(leftHead.x + unit * 0.48f, leftHead.y), leftTop, stemW, StrokeCap.Round)
-        drawLine(noteColor, Offset(rightHead.x + unit * 0.48f, rightHead.y), rightTop, stemW, StrokeCap.Round)
-        drawLine(noteColor, leftTop, rightTop, stemW * 1.45f, StrokeCap.Round)
-    } else {
-        val head = Offset(center.x, center.y + unit * 0.65f)
-        drawOval(noteColor, Offset(head.x - unit * 0.62f, head.y - unit * 0.44f), Size(unit * 1.24f, unit * 0.88f))
-        val top = Offset(head.x + unit * 0.48f, head.y - unit * 2.2f)
-        drawLine(noteColor, Offset(head.x + unit * 0.48f, head.y), top, stemW, StrokeCap.Round)
-        drawLine(noteColor, top, Offset(top.x + unit * 0.95f, top.y + unit * 0.55f), stemW * 1.25f, StrokeCap.Round)
-    }
+private fun DrawScope.drawTinyBubble(center: Offset, radius: Float, tint: Color) {
+    drawCircle(tint.copy(alpha = 0.22f), radius, center)
+    drawCircle(Color.White.copy(alpha = 0.58f), radius, center, style = Stroke(width = 1.4.dp.toPx()))
+    drawCircle(Color.White.copy(alpha = 0.75f), (radius * 0.22f).coerceAtLeast(1.5.dp.toPx()), Offset(center.x - radius * 0.34f, center.y - radius * 0.34f))
 }

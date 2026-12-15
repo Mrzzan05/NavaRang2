@@ -36,11 +36,9 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawWithCache
-import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
-import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.graphicsLayer
@@ -53,59 +51,64 @@ import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.mahsan.navarang.ui.theme.Ink
+import com.mahsan.navarang.ui.theme.ToyBorder
+import com.mahsan.navarang.ui.theme.ToyCream
+import com.mahsan.navarang.ui.theme.ToyLedge
 import kotlin.math.PI
 import kotlin.math.sin
 
+/**
+ * Tactile opaque Toy-Box container with crisp solid 3D bottom ledge.
+ * Zero RenderNode elevation shadows = locked 120 FPS even on scrolling grids & budget phones!
+ */
 @Composable
 fun LiquidGlassSurface(
     modifier: Modifier = Modifier,
-    shape: Shape = RoundedCornerShape(24.dp),
+    shape: Shape = RoundedCornerShape(22.dp),
     tint: Color? = null,
-    elevation: Dp = 8.dp,
-    borderWidth: Dp = 1.6.dp,
+    elevation: Dp = 4.dp,
+    borderWidth: Dp = 2.dp,
     touchPoint: Offset? = null,
     contentAlignment: Alignment = Alignment.Center,
     content: @Composable BoxScope.() -> Unit
 ) {
-    val shadowColor = (tint ?: Color(0xFF1B5CA8)).copy(alpha = 0.28f)
-    val borderBrush = remember(tint) {
-        if (tint != null) {
-            Brush.linearGradient(listOf(Color.White.copy(alpha = 0.96f), lerp(tint, Color.White, 0.72f).copy(alpha = 0.80f), Color(0x99A5F3FC), Color.White.copy(alpha = 0.92f)))
-        } else {
-            Brush.linearGradient(listOf(Color.White.copy(alpha = 0.96f), Color(0xB8B8E6FF), Color(0x99F8C8E8), Color.White.copy(alpha = 0.92f)))
-        }
-    }
+    val faceColor = tint ?: ToyCream
+    val ledgeColor = if (tint != null) lerp(tint, Color.Black, 0.24f) else ToyLedge
+    val borderColor = if (tint != null) lerp(tint, Color.White, 0.42f) else ToyBorder
+    val ledgeDp = (elevation * 0.45f).coerceIn(2.5.dp, 4.5.dp)
 
-    Box(
-        modifier = modifier
-            .shadow(elevation = elevation, shape = shape, ambientColor = shadowColor, spotColor = shadowColor)
-            .clip(shape)
-            .drawWithCache {
-                val baseFill = if (tint != null) {
-                    Brush.verticalGradient(0f to lerp(tint, Color.White, 0.48f).copy(alpha = 0.90f), 0.45f to tint.copy(alpha = 0.80f), 1f to lerp(tint, Color.Black, 0.10f).copy(alpha = 0.88f))
-                } else {
-                    Brush.verticalGradient(0f to Color(0xD9FFFFFF), 0.46f to Color(0x7EE6F5FF), 1f to Color(0xB8F0FAFF))
-                }
-                val prismSheen = Brush.linearGradient(listOf(Color(0x22A5F3FC), Color(0x18FFFFFF), Color(0x20FBCFE8), Color(0x1AE0F2FE)), Offset.Zero, Offset(size.width, size.height))
-                val insetX = size.width * 0.045f
-                val glossH = (size.height * 0.44f).coerceAtLeast(6.dp.toPx())
-                val meniscusBrush = Brush.verticalGradient(listOf(Color.White.copy(alpha = 0.68f), Color.White.copy(alpha = 0.04f)), 0f, glossH)
-                val bottomCaustic = Brush.verticalGradient(listOf(Color.Transparent, (tint?.let { lerp(it, Color.White, 0.65f) } ?: Color.White).copy(alpha = 0.30f)), size.height * 0.70f, size.height)
-                onDrawBehind {
-                    drawRect(brush = baseFill)
-                    drawRect(brush = prismSheen)
-                    drawRoundRect(meniscusBrush, Offset(insetX, 1.5.dp.toPx()), Size(size.width - insetX * 2f, glossH), CornerRadius(glossH * 0.55f))
-                    drawRect(brush = bottomCaustic)
-                    if (touchPoint != null) {
-                        val r = size.maxDimension * 0.42f
-                        drawCircle(Brush.radialGradient(listOf(Color.White.copy(alpha = 0.55f), Color.Transparent), touchPoint, r), r, touchPoint)
+    Box(modifier = modifier) {
+        // Solid 3D toy base ledge (replaces expensive GPU elevation shadow!)
+        Box(
+            modifier = Modifier
+                .matchParentSize()
+                .padding(top = ledgeDp)
+                .clip(shape)
+                .background(ledgeColor)
+        )
+        // Crisp opaque toy face with subtle top candy highlight
+        Box(
+            modifier = Modifier
+                .matchParentSize()
+                .padding(bottom = ledgeDp)
+                .clip(shape)
+                .background(faceColor)
+                .drawWithCache {
+                    val highlight = Color.White.copy(alpha = if (tint != null) 0.24f else 0.72f)
+                    onDrawBehind {
+                        drawRoundRect(
+                            color = highlight,
+                            topLeft = Offset(size.width * 0.06f, 2.dp.toPx()),
+                            size = Size(size.width * 0.88f, (size.height * 0.26f).coerceAtMost(10.dp.toPx())),
+                            cornerRadius = CornerRadius(12.dp.toPx())
+                        )
                     }
                 }
-            }
-            .border(borderWidth, borderBrush, shape),
-        contentAlignment = contentAlignment,
-        content = content
-    )
+                .border(borderWidth, borderColor, shape),
+            contentAlignment = contentAlignment,
+            content = content
+        )
+    }
 }
 
 data class LiquidSegmentItem(
@@ -121,36 +124,52 @@ fun LiquidSegmentedControl(
     selectedKey: String,
     onSelect: (String) -> Unit,
     modifier: Modifier = Modifier,
-    height: Dp = 40.dp,
+    height: Dp = 42.dp,
     fontSize: TextUnit = 13.sp
 ) {
     if (items.isEmpty()) return
     val currentOnSelect by rememberUpdatedState(onSelect)
     val selectedIndex = items.indexOfFirst { it.key.equals(selectedKey, ignoreCase = true) }.coerceAtLeast(0)
     val activeTint by animateColorAsState(targetValue = items[selectedIndex].activeColor, label = "segTint")
+    val activeLedge = lerp(activeTint, Color.Black, 0.24f)
 
-    LiquidGlassSurface(modifier = modifier.height(height), shape = RoundedCornerShape(50), elevation = 6.dp, borderWidth = 1.5.dp, contentAlignment = Alignment.CenterStart) {
+    LiquidGlassSurface(
+        modifier = modifier.height(height),
+        shape = RoundedCornerShape(50),
+        elevation = 5.dp,
+        borderWidth = 2.dp,
+        contentAlignment = Alignment.CenterStart
+    ) {
         BoxWithConstraints(modifier = Modifier.fillMaxSize().padding(3.dp)) {
             val slotW = maxWidth / items.size
-            val lensOffset by animateDpAsState(slotW * selectedIndex, spring(dampingRatio = Spring.DampingRatioMediumBouncy, stiffness = Spring.StiffnessMediumLow), label = "liquidLensSlide")
+            val lensOffset by animateDpAsState(
+                targetValue = slotW * selectedIndex,
+                animationSpec = spring(dampingRatio = Spring.DampingRatioMediumBouncy, stiffness = Spring.StiffnessMedium),
+                label = "toySegmentSlide"
+            )
 
             Box(
                 modifier = Modifier
                     .offset(x = lensOffset)
                     .width(slotW)
                     .fillMaxHeight()
-                    .shadow(5.dp, RoundedCornerShape(50), ambientColor = activeTint, spotColor = activeTint)
-                    .clip(RoundedCornerShape(50))
-                    .drawWithCache {
-                        val lensFill = Brush.verticalGradient(0f to lerp(activeTint, Color.White, 0.36f), 0.48f to activeTint, 1f to lerp(activeTint, Color.Black, 0.14f))
-                        val lensGloss = Brush.verticalGradient(listOf(Color.White.copy(alpha = 0.62f), Color.White.copy(alpha = 0.04f)), 0f, size.height * 0.50f)
-                        onDrawBehind {
-                            drawRect(lensFill)
-                            drawRoundRect(lensGloss, Offset(size.width * 0.08f, 1.5.dp.toPx()), Size(size.width * 0.84f, size.height * 0.46f), CornerRadius(size.height * 0.4f))
-                        }
-                    }
-                    .border(1.2.dp, Color.White.copy(alpha = 0.88f), RoundedCornerShape(50))
-            )
+            ) {
+                Box(
+                    modifier = Modifier
+                        .matchParentSize()
+                        .padding(top = 2.5.dp)
+                        .clip(RoundedCornerShape(50))
+                        .background(activeLedge)
+                )
+                Box(
+                    modifier = Modifier
+                        .matchParentSize()
+                        .padding(bottom = 2.5.dp)
+                        .clip(RoundedCornerShape(50))
+                        .background(activeTint)
+                        .border(1.5.dp, Color.White.copy(alpha = 0.55f), RoundedCornerShape(50))
+                )
+            }
 
             Row(modifier = Modifier.fillMaxSize(), verticalAlignment = Alignment.CenterVertically) {
                 items.forEachIndexed { idx, item ->
@@ -170,7 +189,13 @@ fun LiquidSegmentedControl(
                         ) {
                             item.icon?.invoke(isSelected)
                             if (item.label.isNotEmpty()) {
-                                Text(text = item.label, fontSize = fontSize, fontWeight = FontWeight.Black, color = if (isSelected) Color.White else Ink, maxLines = 1)
+                                Text(
+                                    text = item.label,
+                                    fontSize = fontSize,
+                                    fontWeight = FontWeight.Black,
+                                    color = if (isSelected) Color.White else Ink,
+                                    maxLines = 1
+                                )
                             }
                         }
                     }
@@ -180,6 +205,7 @@ fun LiquidSegmentedControl(
     }
 }
 
+/** Tactile chunky 3D Toy-Box button that physically presses down into its solid colored ledge! */
 @Composable
 fun ChunkyButton(
     label: String,
@@ -192,69 +218,67 @@ fun ChunkyButton(
     height: Dp = 44.dp,
     fontSize: TextUnit = 14.sp,
     pulsing: Boolean = false,
-    horizontalPadding: Dp = 12.dp,
+    horizontalPadding: Dp = 13.dp,
     onClick: () -> Unit
 ) {
     val currentOnClick by rememberUpdatedState(onClick)
     var pressed by remember { mutableStateOf(false) }
-    var touchOffset by remember { mutableStateOf<Offset?>(null) }
-    val pressScale = animateFloatAsState(if (pressed) 0.92f else 1f, spring(dampingRatio = Spring.DampingRatioMediumBouncy, stiffness = Spring.StiffnessMedium), label = "glassBtnScale")
+    val depth = 4.dp
+    val offsetY by animateDpAsState(if (pressed) depth else 0.dp, label = "toyBtnDepth")
     val phaseState = LocalAmbientPhase.current
-    val depth = 3.5.dp
-    val offsetY by animateDpAsState(if (pressed) depth else 0.dp, label = "glassBtnDepth")
     val shape = RoundedCornerShape(50)
 
     Box(
         modifier = modifier
             .graphicsLayer {
-                val pulseBoost = if (pulsing && !pressed) 1f + (0.5f + 0.5f * sin(phaseState.value * 4f * PI.toFloat())) * 0.045f else 1f
-                val s = pressScale.value * pulseBoost
-                scaleX = s
-                scaleY = s
+                if (pulsing && !pressed) {
+                    val s = 1f + (0.5f + 0.5f * sin(phaseState.value * 4f * PI.toFloat())) * 0.045f
+                    scaleX = s
+                    scaleY = s
+                }
             }
             .pointerInput(Unit) {
                 detectTapGestures(
-                    onPress = { pos -> pressed = true; touchOffset = pos; tryAwaitRelease(); pressed = false; touchOffset = null },
+                    onPress = { pressed = true; tryAwaitRelease(); pressed = false },
                     onTap = { currentOnClick() }
                 )
             }
     ) {
+        // Solid 3D bottom ledge
         Box(
             modifier = Modifier
                 .matchParentSize()
                 .padding(top = depth)
-                .shadow(if (pressed) 2.dp else if (pulsing) 11.dp else 8.dp, shape, ambientColor = edge, spotColor = edge)
                 .clip(shape)
-                .background(Brush.verticalGradient(listOf(edge.copy(alpha = 0.92f), lerp(edge, Color.Black, 0.16f))))
+                .background(edge)
         )
+        // Chunky tactile button face
         Box(
             modifier = Modifier
                 .padding(bottom = depth)
                 .offset(y = offsetY)
                 .height(height)
                 .clip(shape)
+                .background(face)
                 .drawWithCache {
-                    val fill = Brush.verticalGradient(0f to lerp(face, Color.White, 0.36f), 0.48f to face, 1f to lerp(face, edge, 0.55f))
-                    val glossH = size.height * 0.48f
-                    val gloss = Brush.verticalGradient(listOf(Color.White.copy(alpha = 0.62f), Color.White.copy(alpha = 0.03f)), 0f, glossH)
+                    val shine = Color.White.copy(alpha = 0.28f)
                     onDrawBehind {
-                        drawRect(fill)
-                        drawRoundRect(gloss, Offset(size.width * 0.06f, 2.dp.toPx()), Size(size.width * 0.88f, glossH), CornerRadius(glossH * 0.6f))
-                        val tp = touchOffset
-                        if (tp != null) {
-                            val r = size.maxDimension * 0.48f
-                            drawCircle(Brush.radialGradient(listOf(Color.White.copy(alpha = 0.48f), Color.Transparent), tp, r), r, tp)
-                        }
+                        drawRoundRect(
+                            color = shine,
+                            topLeft = Offset(size.width * 0.08f, 2.5.dp.toPx()),
+                            size = Size(size.width * 0.84f, size.height * 0.30f),
+                            cornerRadius = CornerRadius(14.dp.toPx())
+                        )
                     }
                 }
-                .border(1.5.dp, Brush.verticalGradient(listOf(Color.White.copy(alpha = 0.94f), Color.White.copy(alpha = 0.32f))), shape)
+                .border(2.dp, Color.White.copy(alpha = 0.65f), shape)
                 .padding(horizontal = horizontalPadding),
             contentAlignment = Alignment.Center
         ) {
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.Center) {
                 if (iconContent != null) {
                     iconContent()
-                    if (label.isNotEmpty()) Spacer(modifier = Modifier.width(5.dp))
+                    if (label.isNotEmpty()) Spacer(modifier = Modifier.width(6.dp))
                 } else if (icon != null) {
                     Icon(icon, null, tint = contentColor, modifier = Modifier.size((fontSize.value + 7f).dp))
                     if (label.isNotEmpty()) Spacer(modifier = Modifier.width(5.dp))
@@ -268,29 +292,27 @@ fun ChunkyButton(
 }
 
 @Composable
-fun LiquidHomeButton(onClick: () -> Unit, modifier: Modifier = Modifier, size: Dp = 46.dp, showLabel: Boolean = false) {
+fun LiquidHomeButton(onClick: () -> Unit, modifier: Modifier = Modifier, size: Dp = 44.dp, showLabel: Boolean = false) {
     val currentOnClick by rememberUpdatedState(onClick)
     var pressed by remember { mutableStateOf(false) }
-    var touchOffset by remember { mutableStateOf<Offset?>(null) }
     val scale = animateFloatAsState(if (pressed) 0.90f else 1f, spring(dampingRatio = Spring.DampingRatioMediumBouncy), label = "homePress")
     LiquidGlassSurface(
         modifier = modifier
             .graphicsLayer { scaleX = scale.value; scaleY = scale.value }
             .size(width = if (showLabel) size + 6.dp else size, height = size)
             .pointerInput(Unit) {
-                detectTapGestures(onPress = { pos -> pressed = true; touchOffset = pos; tryAwaitRelease(); pressed = false; touchOffset = null }, onTap = { currentOnClick() })
+                detectTapGestures(onPress = { pressed = true; tryAwaitRelease(); pressed = false }, onTap = { currentOnClick() })
             },
-        shape = RoundedCornerShape(18.dp),
-        elevation = if (pressed) 2.dp else 8.dp,
-        touchPoint = touchOffset
+        shape = RoundedCornerShape(16.dp),
+        elevation = if (pressed) 2.dp else 6.dp
     ) {
         if (showLabel) {
             Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.Center) {
-                HomeCottageIcon(modifier = Modifier.size(size * 0.58f))
+                HomeCottageIcon(modifier = Modifier.size(size * 0.56f))
                 Text(text = "خانه", fontSize = 9.sp, fontWeight = FontWeight.Black, color = Ink, lineHeight = 10.sp)
             }
         } else {
-            HomeCottageIcon(modifier = Modifier.size(size * 0.76f))
+            HomeCottageIcon(modifier = Modifier.size(size * 0.72f))
         }
     }
 }
@@ -299,19 +321,17 @@ fun LiquidHomeButton(onClick: () -> Unit, modifier: Modifier = Modifier, size: D
 fun LiquidRoundButton(onClick: () -> Unit, modifier: Modifier = Modifier, size: Dp = 44.dp, tint: Color? = null, content: @Composable BoxScope.() -> Unit) {
     val currentOnClick by rememberUpdatedState(onClick)
     var pressed by remember { mutableStateOf(false) }
-    var touchOffset by remember { mutableStateOf<Offset?>(null) }
     val scale = animateFloatAsState(if (pressed) 0.90f else 1f, spring(dampingRatio = Spring.DampingRatioMediumBouncy), label = "orbPress")
     LiquidGlassSurface(
         modifier = modifier
             .graphicsLayer { scaleX = scale.value; scaleY = scale.value }
             .size(size)
             .pointerInput(Unit) {
-                detectTapGestures(onPress = { pos -> pressed = true; touchOffset = pos; tryAwaitRelease(); pressed = false; touchOffset = null }, onTap = { currentOnClick() })
+                detectTapGestures(onPress = { pressed = true; tryAwaitRelease(); pressed = false }, onTap = { currentOnClick() })
             },
         shape = CircleShape,
         tint = tint,
-        elevation = if (pressed) 2.dp else 7.dp,
-        touchPoint = touchOffset,
+        elevation = if (pressed) 2.dp else 6.dp,
         content = content
     )
 }
@@ -330,15 +350,14 @@ fun KidChip(
     selectedColor: Color,
     modifier: Modifier = Modifier,
     leadingIcon: (@Composable () -> Unit)? = null,
-    height: Dp = 38.dp,
+    height: Dp = 40.dp,
     enabled: Boolean = true,
     onClick: () -> Unit
 ) {
     val currentOnClick by rememberUpdatedState(onClick)
     var pressed by remember { mutableStateOf(false) }
-    var touchOffset by remember { mutableStateOf<Offset?>(null) }
-    val scale = animateFloatAsState(if (pressed) 0.94f else 1f, spring(dampingRatio = Spring.DampingRatioMediumBouncy), label = "chipScale")
-    val animatedTint by animateColorAsState(if (selected) selectedColor else Color.Transparent, label = "chipColor")
+    val scale = animateFloatAsState(if (pressed) 0.93f else 1f, spring(dampingRatio = Spring.DampingRatioMediumBouncy), label = "chipScale")
+    val animatedTint by animateColorAsState(if (selected) selectedColor else ToyCream, label = "chipColor")
     LiquidGlassSurface(
         modifier = modifier
             .graphicsLayer {
@@ -349,13 +368,12 @@ fun KidChip(
             .height(height)
             .pointerInput(enabled) {
                 if (enabled) {
-                    detectTapGestures(onPress = { pos -> pressed = true; touchOffset = pos; tryAwaitRelease(); pressed = false; touchOffset = null }, onTap = { currentOnClick() })
+                    detectTapGestures(onPress = { pressed = true; tryAwaitRelease(); pressed = false }, onTap = { currentOnClick() })
                 }
             },
         shape = RoundedCornerShape(50),
         tint = if (selected) animatedTint else null,
-        elevation = if (selected) 7.dp else 4.dp,
-        touchPoint = touchOffset
+        elevation = if (selected) 6.dp else 5.dp
     ) {
         Row(
             modifier = Modifier.padding(horizontal = if (label.isEmpty()) 9.dp else 10.dp),

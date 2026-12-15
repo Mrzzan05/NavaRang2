@@ -28,6 +28,7 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Stop
+import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -40,11 +41,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.draw.drawWithCache
-import androidx.compose.ui.draw.shadow
-import androidx.compose.ui.geometry.CornerRadius
-import androidx.compose.ui.geometry.Offset
-import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
@@ -63,9 +59,11 @@ import com.mahsan.navarang.ui.components.ChunkyButton
 import com.mahsan.navarang.ui.components.CoachMood
 import com.mahsan.navarang.ui.components.ConcertCrownIcon
 import com.mahsan.navarang.ui.components.GlossyStarIcon
+import com.mahsan.navarang.ui.components.InstrumentSoundIcon
 import com.mahsan.navarang.ui.components.KidChip
 import com.mahsan.navarang.ui.components.LiquidGlassSurface
 import com.mahsan.navarang.ui.components.LiquidHomeButton
+import com.mahsan.navarang.ui.components.LiquidRoundButton
 import com.mahsan.navarang.ui.components.LiquidSegmentItem
 import com.mahsan.navarang.ui.components.LiquidSegmentedControl
 import com.mahsan.navarang.ui.components.ListeningHeadphoneMascot
@@ -87,7 +85,11 @@ import com.mahsan.navarang.ui.theme.Ocean
 import com.mahsan.navarang.ui.theme.Sun
 import com.mahsan.navarang.ui.theme.SunEdge
 import com.mahsan.navarang.ui.theme.WarmBrown
-import com.mahsan.navarang.ui.util.toFa
+import com.mahsan.navarang.ui.util.AppStrings
+import com.mahsan.navarang.ui.util.LocalAppLanguage
+import com.mahsan.navarang.ui.util.formatLocalized
+import com.mahsan.navarang.ui.util.localizedName
+import com.mahsan.navarang.ui.util.localizedSolfege
 import com.mahsan.navarang.viewmodel.NavaRangUiState
 import com.mahsan.navarang.viewmodel.PlaySpeed
 import kotlinx.coroutines.delay
@@ -105,9 +107,11 @@ fun PlayScreen(
     onExitPractice: () -> Unit,
     onSetSpeed: (PlaySpeed) -> Unit,
     onToggleOctave: () -> Unit,
+    onCycleInstrument: () -> Unit,
     onPreviewBar: (BellBar) -> Unit,
     onBarTap: (BellBar) -> Unit
 ) {
+    val lang = LocalAppLanguage.current
     val song = state.currentSong ?: return
     val step = song.steps.getOrNull(state.currentStepIndex)
     val notes = remember(song, state.currentStepIndex, state.isConcertMode) { state.activeSongNotes() }
@@ -118,7 +122,6 @@ fun PlayScreen(
 
     val expectedPracticePitch = if (state.practiceMode) notes.getOrNull(state.practiceNoteIndex)?.let { Pitch.fromSymbol(it.pitch) } else null
 
-    // Expressive temporary mood for the Star Coach mascot!
     var transientMood by remember { mutableStateOf<CoachMood?>(null) }
     LaunchedEffect(state.rightTapTick) {
         if (state.rightTapTick > 0) {
@@ -134,34 +137,30 @@ fun PlayScreen(
             transientMood = null
         }
     }
-    val coachMood = transientMood ?: when {
-        state.isPlayingDemo -> CoachMood.LISTENING
-        else -> CoachMood.IDLE
-    }
+    val coachMood = transientMood ?: if (state.isPlayingDemo) CoachMood.LISTENING else CoachMood.IDLE
 
-    // Visual-first icon-led notation selector (4–6yo understands Candy Dots vs Musical Note vs 5-line Staff immediately!)
     val notationSegments = remember {
         listOf(
-            LiquidSegmentItem(NotationMode.COLORS.id, "", Ocean) { sel -> NotationModeIcon(NotationMode.COLORS, sel, Modifier.size(22.dp)) },
-            LiquidSegmentItem(NotationMode.SOLFEGE.id, "", Grape) { sel -> NotationModeIcon(NotationMode.SOLFEGE, sel, Modifier.size(22.dp)) },
-            LiquidSegmentItem(NotationMode.STAFF.id, "", Mint) { sel -> NotationModeIcon(NotationMode.STAFF, sel, Modifier.size(22.dp)) }
+            LiquidSegmentItem(NotationMode.COLORS.id, "", Ocean) { sel -> NotationModeIcon(NotationMode.COLORS, sel, Modifier.size(21.dp)) },
+            LiquidSegmentItem(NotationMode.SOLFEGE.id, "", Grape) { sel -> NotationModeIcon(NotationMode.SOLFEGE, sel, Modifier.size(21.dp)) },
+            LiquidSegmentItem(NotationMode.STAFF.id, "", Mint) { sel -> NotationModeIcon(NotationMode.STAFF, sel, Modifier.size(21.dp)) }
         )
     }
 
     BoxWithConstraints(modifier = Modifier.fillMaxSize()) {
-        val compact = maxWidth < 680.dp
+        val compact = maxWidth < 700.dp
 
         Column(modifier = Modifier.fillMaxSize().padding(horizontal = 12.dp, vertical = 5.dp), verticalArrangement = Arrangement.spacedBy(5.dp)) {
-            // Row 1: Home + Song Mascot Pill + Step Stars + Listen + Practice!
+            // Row 1: Home + Song Title Pill + Step Stars + Listen + My Turn!
             Row(modifier = Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                 LiquidHomeButton(onClick = onBack, size = 42.dp, showLabel = false)
 
                 LiquidGlassSurface(modifier = Modifier.weight(1f).height(42.dp), shape = RoundedCornerShape(50), elevation = 6.dp, contentAlignment = Alignment.CenterStart) {
                     Row(modifier = Modifier.fillMaxSize().padding(horizontal = 7.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                        SongMascotIcon(songId = song.id, modifier = Modifier.size(34.dp), animated = true)
+                        SongMascotIcon(songId = song.id, modifier = Modifier.size(33.dp), animated = false)
                         Text(
-                            text = song.title,
-                            fontSize = if (compact) 13.5.sp else 14.5.sp,
+                            text = AppStrings.songTitle(song, lang),
+                            fontSize = if (compact) 13.sp else 14.5.sp,
                             fontWeight = FontWeight.Black,
                             color = Ink,
                             maxLines = 1,
@@ -169,7 +168,7 @@ fun PlayScreen(
                             modifier = Modifier.weight(1f, fill = false)
                         )
                         if (state.isConcertMode) {
-                            ConcertCrownIcon(animated = true, modifier = Modifier.size(22.dp))
+                            ConcertCrownIcon(modifier = Modifier.size(22.dp), animated = true)
                         }
                     }
                 }
@@ -188,13 +187,13 @@ fun PlayScreen(
 
                 if (state.isPlayingDemo) {
                     ChunkyButton(
-                        label = if (compact) "" else "وایسا",
+                        label = if (compact) "" else AppStrings.stop(lang),
                         face = Coral,
                         edge = CoralEdge,
                         iconContent = {
                             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
-                                AnimatedSoundWaveIcon(Color.White, active = true, modifier = Modifier.size(20.dp))
-                                androidx.compose.material3.Icon(Icons.Rounded.Stop, null, tint = Color.White, modifier = Modifier.size(18.dp))
+                                AnimatedSoundWaveIcon(Color.White, active = true, modifier = Modifier.size(19.dp))
+                                Icon(Icons.Rounded.Stop, null, tint = Color.White, modifier = Modifier.size(17.dp))
                             }
                         },
                         height = 40.dp,
@@ -204,23 +203,23 @@ fun PlayScreen(
                     )
                 } else {
                     ChunkyButton(
-                        label = if (compact) "بشنو" else "گوش بده",
+                        label = AppStrings.listen(lang, compact),
                         face = Mint,
                         edge = MintEdge,
-                        iconContent = { ListeningHeadphoneMascot(Modifier.size(26.dp), isPlaying = true) },
+                        iconContent = { ListeningHeadphoneMascot(Modifier.size(24.dp), isPlaying = true) },
                         height = 40.dp,
                         fontSize = 13.sp,
-                        horizontalPadding = if (compact) 10.dp else 12.dp,
+                        horizontalPadding = if (compact) 9.dp else 12.dp,
                         onClick = onToggleDemo
                     )
                 }
 
                 if (state.practiceMode) {
                     ChunkyButton(
-                        label = if (compact) "" else "پایان",
+                        label = if (compact) "" else AppStrings.finish(lang),
                         face = Coral,
                         edge = CoralEdge,
-                        iconContent = { RedFlagIcon(Modifier.size(23.dp)) },
+                        iconContent = { RedFlagIcon(Modifier.size(22.dp)) },
                         height = 40.dp,
                         fontSize = 13.sp,
                         horizontalPadding = if (compact) 10.dp else 12.dp,
@@ -228,21 +227,21 @@ fun PlayScreen(
                     )
                 } else {
                     ChunkyButton(
-                        label = if (compact) "بزن!" else "نوبت منه!",
+                        label = AppStrings.myTurn(lang, compact),
                         face = Sun,
                         edge = SunEdge,
-                        iconContent = { MalletTapIcon(Modifier.size(25.dp)) },
+                        iconContent = { MalletTapIcon(Modifier.size(24.dp)) },
                         contentColor = WarmBrown,
                         height = 40.dp,
                         fontSize = 13.sp,
                         pulsing = !state.isPlayingDemo,
-                        horizontalPadding = if (compact) 10.dp else 12.dp,
+                        horizontalPadding = if (compact) 9.dp else 12.dp,
                         onClick = onStartPractice
                     )
                 }
             }
 
-            // Row 2: Visual Note Strip + Icon Notation Mode + Speed Animals + Octave Size Toggle
+            // Row 2: Toy Note Trail + Visual Notation + Speed Animals + Octave Size + Instrument Switcher!
             val stripHeight = if (notationMode == NotationMode.STAFF) 56.dp else 44.dp
             Row(modifier = Modifier.fillMaxWidth().height(stripHeight), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                 val listState = rememberLazyListState()
@@ -251,23 +250,10 @@ fun PlayScreen(
                     if (idx != null) listState.animateScrollToItem((idx - 2).coerceAtLeast(0)) else listState.scrollToItem(0)
                 }
 
-                Box(
-                    modifier = Modifier
-                        .weight(1f)
-                        .fillMaxHeight()
-                        .shadow(6.dp, RoundedCornerShape(24.dp), ambientColor = Color(0x301B5FA8), spotColor = Color(0x301B5FA8))
-                        .clip(RoundedCornerShape(24.dp))
-                        .background(Brush.verticalGradient(0f to Color(0xD6FFFFFF), 0.28f to Color(0x78DCF1FF), 0.72f to Color(0x9AEFF8FF), 1f to Color(0xD6FFFFFF)))
-                        .drawWithCache {
-                            val glossBrush = Brush.verticalGradient(listOf(Color.White.copy(alpha = 0.82f), Color.Transparent))
-                            val ringColor = Color.White.copy(alpha = 0.72f)
-                            onDrawBehind {
-                                drawRoundRect(glossBrush, Offset(10.dp.toPx(), 2.dp.toPx()), Size(size.width - 20.dp.toPx(), size.height * 0.26f), CornerRadius(12.dp.toPx()))
-                                drawLine(ringColor, Offset(7.dp.toPx(), 4.dp.toPx()), Offset(7.dp.toPx(), size.height - 4.dp.toPx()), 2.dp.toPx())
-                                drawLine(ringColor, Offset(size.width - 7.dp.toPx(), 4.dp.toPx()), Offset(size.width - 7.dp.toPx(), size.height - 4.dp.toPx()), 2.dp.toPx())
-                            }
-                        }
-                        .border(1.5.dp, Brush.verticalGradient(listOf(Color.White, Color(0x99A8D4FF), Color.White)), RoundedCornerShape(24.dp)),
+                LiquidGlassSurface(
+                    modifier = Modifier.weight(1f).fillMaxHeight(),
+                    shape = RoundedCornerShape(22.dp),
+                    elevation = 5.dp,
                     contentAlignment = Alignment.CenterStart
                 ) {
                     if (notationMode == NotationMode.STAFF) {
@@ -276,7 +262,7 @@ fun PlayScreen(
                         LazyRow(
                             state = listState,
                             modifier = Modifier.fillMaxWidth(),
-                            contentPadding = PaddingValues(horizontal = 12.dp),
+                            contentPadding = PaddingValues(horizontal = 10.dp),
                             horizontalArrangement = Arrangement.spacedBy(6.dp),
                             verticalAlignment = Alignment.CenterVertically
                         ) {
@@ -285,8 +271,8 @@ fun PlayScreen(
                                 val pitch = bar?.pitch ?: Pitch.fromSymbol(songNote.pitch) ?: Pitch.C
                                 val style = profile.styleFor(pitch)
                                 val beadLabel = if (notationMode == NotationMode.SOLFEGE) {
-                                    if (state.prefs.useSolfegeNames) pitch.solfegeFa else pitch.symbol
-                                } else (idx + 1).toFa()
+                                    if (state.prefs.useSolfegeNames) pitch.localizedSolfege(lang) else pitch.symbol
+                                } else (idx + 1).formatLocalized(lang)
                                 val isHighRow = (bar?.octave ?: songNote.octave) >= 2
                                 TrailNoteBead(
                                     label = beadLabel,
@@ -308,7 +294,7 @@ fun PlayScreen(
                     items = notationSegments,
                     selectedKey = notationMode.id,
                     onSelect = { onSetNotationMode(NotationMode.fromId(it)) },
-                    modifier = Modifier.width(114.dp),
+                    modifier = Modifier.width(108.dp),
                     height = 38.dp
                 )
 
@@ -316,23 +302,26 @@ fun PlayScreen(
                     PlaySpeed.entries.forEach { sp -> SpeedAnimalToggle(sp, state.speed == sp) { onSetSpeed(sp) } }
                     if (canShiftOctave || state.octaveShift != 0) {
                         KidChip(
-                            label = if (compact) "" else if (state.octaveShift == 0) "بزرگ" else "کوچیک",
+                            label = if (compact) "" else if (state.octaveShift == 0) AppStrings.bigBars(lang) else AppStrings.smallBars(lang),
                             selected = state.octaveShift != 0,
                             selectedColor = Ocean,
                             height = 38.dp,
-                            leadingIcon = { OctaveSizeBarsIcon(state.octaveShift != 0, Modifier.size(21.dp)) },
+                            leadingIcon = { OctaveSizeBarsIcon(state.octaveShift != 0, Modifier.size(20.dp)) },
                             onClick = onToggleOctave
                         )
+                    }
+                    LiquidRoundButton(onClick = onCycleInstrument, size = 38.dp) {
+                        InstrumentSoundIcon(state.prefs.instrumentSound, Modifier.size(23.dp))
                     }
                 }
             }
 
-            // Row 3: Visual-First Animated Star Coach & Target Color / Progress Bar!
+            // Row 3: Animated Star Coach + Target Color Candy Pill + Visual Progress
             LiquidGlassSurface(
-                modifier = Modifier.fillMaxWidth().height(34.dp),
+                modifier = Modifier.fillMaxWidth().height(36.dp),
                 shape = RoundedCornerShape(50),
-                tint = if (state.practiceMode) Color(0xFFFFD55E) else null,
-                elevation = if (state.practiceMode) 7.dp else 4.dp
+                tint = if (state.practiceMode) Sun else null,
+                elevation = 5.dp
             ) {
                 Row(
                     modifier = Modifier.fillMaxSize().padding(horizontal = 12.dp),
@@ -340,25 +329,23 @@ fun PlayScreen(
                     horizontalArrangement = Arrangement.SpaceBetween
                 ) {
                     Row(modifier = Modifier.weight(1f), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(7.dp)) {
-                        MusicalStarCoachMascot(mood = coachMood, modifier = Modifier.size(26.dp))
+                        MusicalStarCoachMascot(mood = coachMood, modifier = Modifier.size(25.dp))
                         if (state.practiceMode && expectedPracticePitch != null) {
                             val cStyle = profile.styleFor(expectedPracticePitch)
-                            // Big joyful target color pill — kids instantly match the exact color!
                             Box(
                                 modifier = Modifier
-                                    .shadow(4.dp, RoundedCornerShape(50), ambientColor = cStyle.border, spotColor = cStyle.border)
                                     .clip(RoundedCornerShape(50))
-                                    .background(Brush.verticalGradient(listOf(lerp(cStyle.fill, Color.White, 0.25f), cStyle.fill, cStyle.border)))
-                                    .border(1.4.dp, Color.White.copy(alpha = 0.92f), RoundedCornerShape(50))
-                                    .padding(horizontal = 11.dp, vertical = 2.dp)
+                                    .background(cStyle.fill)
+                                    .border(1.5.dp, Color.White, RoundedCornerShape(50))
+                                    .padding(horizontal = 10.dp, vertical = 2.dp)
                             ) {
                                 val badgeLabel = if (notationMode != NotationMode.COLORS) {
-                                    "${cStyle.nameFa} · ${if (state.prefs.useSolfegeNames) expectedPracticePitch.solfegeFa else expectedPracticePitch.symbol}"
-                                } else cStyle.nameFa
-                                Text(badgeLabel, color = cStyle.content, fontSize = 12.sp, fontWeight = FontWeight.Black)
+                                    "${cStyle.localizedName(lang)} · ${if (state.prefs.useSolfegeNames) expectedPracticePitch.localizedSolfege(lang) else expectedPracticePitch.symbol}"
+                                } else cStyle.localizedName(lang)
+                                Text(badgeLabel, color = cStyle.content, fontSize = 11.5.sp, fontWeight = FontWeight.Black)
                             }
                             Text(
-                                text = state.practiceFeedback ?: "روی تیغه‌ی درخشان بزن!",
+                                text = state.practiceFeedback ?: AppStrings.tapGlowingBar(lang),
                                 fontSize = 12.5.sp,
                                 fontWeight = FontWeight.ExtraBold,
                                 color = WarmBrown,
@@ -366,9 +353,9 @@ fun PlayScreen(
                                 overflow = TextOverflow.Ellipsis
                             )
                         } else if (state.isConcertMode) {
-                            ConcertCrownIcon(animated = true, modifier = Modifier.size(19.dp))
+                            ConcertCrownIcon(modifier = Modifier.size(18.dp), animated = true)
                             Text(
-                                text = "کنسرت کامل · ${notes.size.toFa()} نت",
+                                text = AppStrings.concertInfo(notes.size, lang),
                                 fontSize = 12.5.sp,
                                 fontWeight = FontWeight.ExtraBold,
                                 color = Ink,
@@ -376,35 +363,44 @@ fun PlayScreen(
                                 overflow = TextOverflow.Ellipsis
                             )
                         } else if (step != null) {
-                            // Dynamic color-dot preview (always matches active ColorProfile & readable by 4–6yo kids!)
                             Row(horizontalArrangement = Arrangement.spacedBy(3.dp), verticalAlignment = Alignment.CenterVertically) {
-                                notes.take(7).forEach { n ->
+                                notes.take(8).forEach { n ->
                                     val p = Pitch.fromSymbol(n.pitch) ?: Pitch.C
                                     val c = profile.styleFor(p).fill
-                                    Box(modifier = Modifier.size(10.dp).clip(CircleShape).background(c).border(0.9.dp, Color.White, CircleShape))
+                                    Box(modifier = Modifier.size(10.dp).clip(CircleShape).background(c).border(1.dp, Color.White, CircleShape))
                                 }
                             }
-                            Text(
-                                text = step.title,
-                                fontSize = 12.5.sp,
-                                fontWeight = FontWeight.ExtraBold,
-                                color = Ink,
-                                maxLines = 1,
-                                overflow = TextOverflow.Ellipsis
-                            )
+                            if (lang.isPersian) {
+                                Text(
+                                    text = step.title,
+                                    fontSize = 12.5.sp,
+                                    fontWeight = FontWeight.ExtraBold,
+                                    color = Ink,
+                                    maxLines = 1,
+                                    overflow = TextOverflow.Ellipsis
+                                )
+                            } else {
+                                Text(
+                                    text = "Part ${step.id} · ${notes.size} notes",
+                                    fontSize = 12.5.sp,
+                                    fontWeight = FontWeight.ExtraBold,
+                                    color = Ink,
+                                    maxLines = 1,
+                                    overflow = TextOverflow.Ellipsis
+                                )
+                            }
                         }
                     }
                     if (state.practiceMode && notes.isNotEmpty()) {
                         Spacer(modifier = Modifier.width(8.dp))
-                        // Visual filling progress bar + count
                         val progressFraction = (state.practiceNoteIndex.toFloat() / notes.size.toFloat()).coerceIn(0f, 1f)
                         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                             Box(
                                 modifier = Modifier
-                                    .width(if (compact) 54.dp else 76.dp)
+                                    .width(if (compact) 54.dp else 78.dp)
                                     .height(10.dp)
                                     .clip(RoundedCornerShape(50))
-                                    .background(Color.White.copy(alpha = 0.65f))
+                                    .background(Color.White.copy(alpha = 0.72f))
                                     .border(1.dp, Color.White, RoundedCornerShape(50))
                             ) {
                                 Box(
@@ -416,7 +412,7 @@ fun PlayScreen(
                                 )
                             }
                             Text(
-                                text = "${(state.practiceNoteIndex + 1).toFa()}/${notes.size.toFa()}",
+                                text = "${(state.practiceNoteIndex + 1).formatLocalized(lang)}/${notes.size.formatLocalized(lang)}",
                                 fontSize = 12.sp,
                                 fontWeight = FontWeight.Black,
                                 color = WarmBrown
@@ -432,6 +428,7 @@ fun PlayScreen(
                 activeBarIds = activeBarIds,
                 showNoteLetters = state.prefs.showNoteLetters || notationMode != NotationMode.COLORS,
                 useSolfegeLetters = state.prefs.useSolfegeNames,
+                instrumentSound = state.prefs.instrumentSound,
                 showPointer = state.practiceMode,
                 hitTick = state.noteTick,
                 onBarTap = onBarTap,
@@ -445,23 +442,24 @@ fun PlayScreen(
 
 @Composable
 private fun StepStarBubble(number: Int, selected: Boolean, done: Boolean, onClick: () -> Unit) {
+    val lang = LocalAppLanguage.current
     val currentOnClick by rememberUpdatedState(onClick)
     val scale = animateFloatAsState(if (selected) 1.07f else 1f, spring(dampingRatio = Spring.DampingRatioMediumBouncy), label = "stepScale")
     if (selected) {
         Box(
             modifier = Modifier
-                .size(42.dp)
+                .size(41.dp)
                 .graphicsLayer { scaleX = scale.value; scaleY = scale.value }
                 .pointerInput(Unit) { detectTapGestures(onTap = { currentOnClick() }) },
             contentAlignment = Alignment.Center
         ) {
             GlossyStarIcon(filled = true, animated = true, modifier = Modifier.fillMaxSize())
-            Text(text = number.toFa(), fontSize = 14.sp, fontWeight = FontWeight.Black, color = WarmBrown, modifier = Modifier.offset(y = 1.dp))
+            Text(text = number.formatLocalized(lang), fontSize = 14.sp, fontWeight = FontWeight.Black, color = WarmBrown, modifier = Modifier.offset(y = 1.dp))
         }
     } else {
-        Box(modifier = Modifier.size(33.dp).pointerInput(Unit) { detectTapGestures(onTap = { currentOnClick() }) }) {
-            LiquidGlassSurface(modifier = Modifier.fillMaxSize(), shape = CircleShape, elevation = 4.dp) {
-                Text(number.toFa(), fontSize = 12.5.sp, fontWeight = FontWeight.Black, color = Ink)
+        Box(modifier = Modifier.size(34.dp).pointerInput(Unit) { detectTapGestures(onTap = { currentOnClick() }) }) {
+            LiquidGlassSurface(modifier = Modifier.fillMaxSize(), shape = CircleShape, elevation = 5.dp) {
+                Text(number.formatLocalized(lang), fontSize = 12.5.sp, fontWeight = FontWeight.Black, color = Ink)
             }
             if (done) GlossyStarIcon(filled = true, modifier = Modifier.size(14.dp).align(Alignment.TopEnd).offset(x = 3.dp, y = (-3).dp))
         }
@@ -474,7 +472,7 @@ private fun ConcertStageBubble(selected: Boolean, done: Boolean, onClick: () -> 
     val scale = animateFloatAsState(if (selected) 1.08f else 1f, spring(dampingRatio = Spring.DampingRatioMediumBouncy), label = "concertScale")
     Box(
         modifier = Modifier
-            .size(if (selected) 41.dp else 35.dp)
+            .size(if (selected) 40.dp else 35.dp)
             .graphicsLayer { scaleX = scale.value; scaleY = scale.value }
             .pointerInput(Unit) { detectTapGestures(onTap = { currentOnClick() }) }
     ) {
@@ -482,9 +480,9 @@ private fun ConcertStageBubble(selected: Boolean, done: Boolean, onClick: () -> 
             modifier = Modifier.fillMaxSize(),
             shape = CircleShape,
             tint = if (selected) Sun else if (done) Color(0xFFFFE58F) else null,
-            elevation = if (selected) 8.dp else 4.dp
+            elevation = if (selected) 7.dp else 5.dp
         ) {
-            ConcertCrownIcon(animated = selected, modifier = Modifier.size(if (selected) 27.dp else 22.dp))
+            ConcertCrownIcon(modifier = Modifier.size(if (selected) 26.dp else 21.dp), animated = selected)
         }
     }
 }
@@ -492,7 +490,7 @@ private fun ConcertStageBubble(selected: Boolean, done: Boolean, onClick: () -> 
 @Composable
 private fun SpeedAnimalToggle(speed: PlaySpeed, selected: Boolean, onClick: () -> Unit) {
     val currentOnClick by rememberUpdatedState(onClick)
-    val scale = animateFloatAsState(if (selected) 1.07f else 1f, spring(dampingRatio = Spring.DampingRatioMediumBouncy), label = "speedScale")
+    val scale = animateFloatAsState(if (selected) 1.06f else 1f, spring(dampingRatio = Spring.DampingRatioMediumBouncy), label = "speedScale")
     LiquidGlassSurface(
         modifier = Modifier
             .graphicsLayer { scaleX = scale.value; scaleY = scale.value }
@@ -500,9 +498,9 @@ private fun SpeedAnimalToggle(speed: PlaySpeed, selected: Boolean, onClick: () -
             .pointerInput(Unit) { detectTapGestures(onTap = { currentOnClick() }) },
         shape = RoundedCornerShape(12.dp),
         tint = if (selected) Sun else null,
-        elevation = if (selected) 7.dp else 4.dp
+        elevation = if (selected) 6.dp else 4.dp
     ) {
-        SpeedAnimalIcon(speed = speed, animated = selected, modifier = Modifier.size(28.dp))
+        SpeedAnimalIcon(speed = speed, animated = selected, modifier = Modifier.size(27.dp))
     }
 }
 
@@ -519,28 +517,22 @@ private fun TrailNoteBead(
     onClick: () -> Unit
 ) {
     val currentOnClick by rememberUpdatedState(onClick)
-    val scale = animateFloatAsState(if (isActive) 1.13f else 1f, spring(dampingRatio = Spring.DampingRatioMediumBouncy), label = "trailBeadScale")
+    val scale = animateFloatAsState(if (isActive) 1.12f else 1f, spring(dampingRatio = Spring.DampingRatioMediumBouncy), label = "trailBeadScale")
     val shape = RoundedCornerShape(50)
     Box(
         modifier = Modifier
-            .width(if (isLong) 62.dp else 38.dp)
-            .height(33.dp)
+            .width(if (isLong) 58.dp else 36.dp)
+            .height(31.dp)
             .graphicsLayer { scaleX = scale.value; scaleY = scale.value }
             .alpha(if (isDone) 0.36f else 1f)
-            .shadow(if (isActive) 8.dp else 3.dp, shape, ambientColor = if (isActive) Color(0xFFFFD54F) else border, spotColor = if (isActive) Color(0xFFFFB300) else border)
             .clip(shape)
-            .background(Brush.verticalGradient(0f to lerp(fill, Color.White, 0.44f), 0.45f to fill, 1f to lerp(fill, Color.Black, 0.16f)))
-            .drawWithCache {
-                onDrawBehind {
-                    drawOval(Color.White.copy(alpha = 0.50f), Offset(size.width * 0.22f, 3.dp.toPx()), Size(size.width * 0.56f, size.height * 0.28f))
-                }
-            }
-            .border(if (isActive) 2.8.dp else 1.4.dp, if (isActive) Color(0xFFFFF59D) else Color.White.copy(alpha = 0.82f), shape)
+            .background(if (isActive) lerp(fill, Color.White, 0.12f) else fill)
+            .border(if (isActive) 2.8.dp else 1.5.dp, if (isActive) Color(0xFFFFE57F) else border, shape)
             .pointerInput(Unit) { detectTapGestures(onTap = { currentOnClick() }) },
         contentAlignment = Alignment.Center
     ) {
         Text(
-            text = if (isDone) "✓" else if (isLong) "$label ••" else label,
+            text = if (isDone) "✓" else label,
             color = content,
             fontSize = 12.5.sp,
             fontWeight = FontWeight.Black,

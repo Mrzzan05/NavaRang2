@@ -54,7 +54,10 @@ import com.mahsan.navarang.ui.theme.Ocean
 import com.mahsan.navarang.ui.theme.OceanEdge
 import com.mahsan.navarang.ui.theme.Sun
 import com.mahsan.navarang.ui.theme.SunEdge
+import com.mahsan.navarang.ui.theme.ToyCream
 import com.mahsan.navarang.ui.theme.WarmBrown
+import com.mahsan.navarang.ui.util.AppStrings
+import com.mahsan.navarang.ui.util.LocalAppLanguage
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlin.math.sin
@@ -66,13 +69,15 @@ fun CelebrationOverlay(
     message: String,
     hasNext: Boolean,
     isConcert: Boolean = false,
+    isStarRain: Boolean = false,
     songId: String? = null,
     onNext: () -> Unit,
     onRepeat: () -> Unit
 ) {
+    val lang = LocalAppLanguage.current
     val confetti = remember {
         val palette = listOf(Color(0xFFFF6464), Color(0xFFFFCA3A), Color(0xFF28D59C), Color(0xFF33A6FF), Color(0xFF8B63F8), Color(0xFFFF8FD1))
-        List(48) { i ->
+        List(44) { i ->
             Confetti(
                 xFraction = ((i * 53) % 100) / 100f,
                 speed = 1 + (i % 3),
@@ -127,13 +132,13 @@ fun CelebrationOverlay(
                 .padding(horizontal = 18.dp, vertical = 12.dp)
                 .graphicsLayer { scaleX = cardScale.value; scaleY = cardScale.value }
                 .widthIn(max = 460.dp),
-            shape = RoundedCornerShape(34.dp),
-            elevation = 18.dp,
-            borderWidth = 2.dp
+            shape = RoundedCornerShape(32.dp),
+            elevation = 10.dp,
+            borderWidth = 2.5.dp
         ) {
             Column(
                 modifier = Modifier
-                    .background(Color.White.copy(alpha = 0.72f))
+                    .background(ToyCream)
                     .verticalScroll(rememberScrollState())
                     .padding(horizontal = 24.dp, vertical = 18.dp),
                 horizontalAlignment = Alignment.CenterHorizontally
@@ -141,7 +146,9 @@ fun CelebrationOverlay(
                 Row(horizontalArrangement = Arrangement.spacedBy(10.dp), verticalAlignment = Alignment.Bottom) {
                     GlossyStarIcon(true, animated = true, modifier = Modifier.size(46.dp).graphicsLayer { scaleX = star1.value; scaleY = star1.value })
                     Box(contentAlignment = Alignment.Center, modifier = Modifier.graphicsLayer { scaleX = star2.value; scaleY = star2.value }) {
-                        if (songId != null) {
+                        if (isStarRain) {
+                            StarRainArcadeIcon(animated = true, modifier = Modifier.size(72.dp))
+                        } else if (songId != null) {
                             SongMascotIcon(songId = songId, modifier = Modifier.size(72.dp), animated = true)
                             if (isConcert) {
                                 ConcertCrownIcon(modifier = Modifier.size(34.dp).align(Alignment.TopCenter).offset(y = (-16).dp), animated = true)
@@ -160,11 +167,12 @@ fun CelebrationOverlay(
                 Text(text = message, color = Ink, fontSize = 18.sp, fontWeight = FontWeight.Black, textAlign = TextAlign.Center)
                 Spacer(modifier = Modifier.height(14.dp))
                 Row(horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically) {
-                    ChunkyButton("دوباره", Ocean, OceanEdge, icon = Icons.Rounded.Replay, height = 46.dp, fontSize = 14.sp, onClick = onRepeat)
+                    ChunkyButton(AppStrings.repeat(lang), Ocean, OceanEdge, icon = Icons.Rounded.Replay, height = 46.dp, fontSize = 14.sp, onClick = onRepeat)
                     when {
-                        hasNext -> ChunkyButton("بعدی!", Mint, MintEdge, icon = Icons.AutoMirrored.Rounded.ArrowForward, height = 46.dp, fontSize = 14.5.sp, pulsing = true, onClick = onNext)
-                        !isConcert -> ChunkyButton("کنسرت!", Sun, SunEdge, iconContent = { ConcertCrownIcon(modifier = Modifier.size(24.dp), animated = true) }, contentColor = WarmBrown, height = 46.dp, fontSize = 14.5.sp, pulsing = true, onClick = onNext)
-                        else -> ChunkyButton("آهنگ‌ها", Mint, MintEdge, icon = Icons.Rounded.Home, height = 46.dp, fontSize = 14.5.sp, pulsing = true, onClick = onNext)
+                        isStarRain -> ChunkyButton(AppStrings.songsBtn(lang), Mint, MintEdge, icon = Icons.Rounded.Home, height = 46.dp, fontSize = 14.5.sp, pulsing = true, onClick = onNext)
+                        hasNext -> ChunkyButton(AppStrings.next(lang), Mint, MintEdge, icon = Icons.AutoMirrored.Rounded.ArrowForward, height = 46.dp, fontSize = 14.5.sp, pulsing = true, onClick = onNext)
+                        !isConcert -> ChunkyButton(AppStrings.concertBtn(lang), Sun, SunEdge, iconContent = { ConcertCrownIcon(modifier = Modifier.size(24.dp), animated = true) }, contentColor = WarmBrown, height = 46.dp, fontSize = 14.5.sp, pulsing = true, onClick = onNext)
+                        else -> ChunkyButton(AppStrings.songsBtn(lang), Mint, MintEdge, icon = Icons.Rounded.Home, height = 46.dp, fontSize = 14.5.sp, pulsing = true, onClick = onNext)
                     }
                 }
             }
