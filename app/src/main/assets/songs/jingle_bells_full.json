@@ -1,0 +1,126 @@
+{
+  "id": "jingle_bells_full",
+  "title": "جینگل بلز بزرگ‌ها (۲ ردیف)",
+  "subtitle": "بند اول برف‌بازی با هر دو ردیف بلز!",
+  "category": "کریسمس",
+  "difficulty": "hard",
+  "defaultBpm": 116,
+  "defaultOctave": 1,
+  "emoji": "⛄",
+  "steps": [
+    {
+      "id": 1,
+      "title": "می‌دویم روی برف‌ها!",
+      "hint": "از زرد ردیف اول می‌پریم روی قرمز و بنفش و آبی ردیف دوم!",
+      "notes": [
+        {
+          "pitch": "G",
+          "octave": 1,
+          "beats": 1.0
+        },
+        {
+          "pitch": "E",
+          "octave": 2,
+          "beats": 1.0
+        },
+        {
+          "pitch": "D",
+          "octave": 2,
+          "beats": 1.0
+        },
+        {
+          "pitch": "C",
+          "octave": 2,
+          "beats": 1.0
+        },
+        {
+          "pitch": "G",
+          "octave": 1,
+          "beats": 3.0
+        },
+        {
+          "pitch": "G",
+          "octave": 1,
+          "beats": 1.0
+        },
+        {
+          "pitch": "E",
+          "octave": 2,
+          "beats": 1.0
+        },
+        {
+          "pitch": "D",
+          "octave": 2,
+          "beats": 1.0
+        },
+        {
+          "pitch": "C",
+          "octave": 2,
+          "beats": 1.0
+        },
+        {
+          "pitch": "A",
+          "octave": 1,
+          "beats": 3.0
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "title": "خنده و شادی در راه!",
+      "hint": "سبز روشن و نارنجی ردیف دوم، بعد برگرد به زرد ردیف دوم",
+      "notes": [
+        {
+          "pitch": "A",
+          "octave": 1,
+          "beats": 1.0
+        },
+        {
+          "pitch": "F",
+          "octave": 2,
+          "beats": 1.0
+        },
+        {
+          "pitch": "E",
+          "octave": 2,
+          "beats": 1.0
+        },
+        {
+          "pitch": "D",
+          "octave": 2,
+          "beats": 1.0
+        },
+        {
+          "pitch": "B",
+          "octave": 1,
+          "beats": 3.0
+        },
+        {
+          "pitch": "G",
+          "octave": 2,
+          "beats": 1.0
+        },
+        {
+          "pitch": "G",
+          "octave": 2,
+          "beats": 1.0
+        },
+        {
+          "pitch": "F",
+          "octave": 2,
+          "beats": 1.0
+        },
+        {
+          "pitch": "D",
+          "octave": 2,
+          "beats": 1.0
+        },
+        {
+          "pitch": "E",
+          "octave": 2,
+          "beats": 3.0
+        }
+      ]
+    }
+  ]
+}

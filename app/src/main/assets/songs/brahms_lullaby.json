@@ -1,0 +1,247 @@
+{
+  "id": "brahms_lullaby",
+  "title": "لالایی برامس",
+  "subtitle": "ملودی آرام و رویایی با هر دو اکتاو بلز",
+  "category": "کلاسیک",
+  "difficulty": "hard",
+  "defaultBpm": 92,
+  "defaultOctave": 1,
+  "emoji": "🌙",
+  "steps": [
+    {
+      "id": 1,
+      "title": "شب بخیر ستاره‌ها",
+      "hint": "قرمز، قرمز، زرد — بعد تا آبی ردیف دوم بالا برو!",
+      "notes": [
+        {
+          "pitch": "E",
+          "octave": 1,
+          "beats": 0.5
+        },
+        {
+          "pitch": "E",
+          "octave": 1,
+          "beats": 0.5
+        },
+        {
+          "pitch": "G",
+          "octave": 1,
+          "beats": 2.0
+        },
+        {
+          "pitch": "E",
+          "octave": 1,
+          "beats": 0.5
+        },
+        {
+          "pitch": "E",
+          "octave": 1,
+          "beats": 0.5
+        },
+        {
+          "pitch": "G",
+          "octave": 1,
+          "beats": 2.0
+        },
+        {
+          "pitch": "E",
+          "octave": 1,
+          "beats": 0.5
+        },
+        {
+          "pitch": "G",
+          "octave": 1,
+          "beats": 0.5
+        },
+        {
+          "pitch": "C",
+          "octave": 2,
+          "beats": 1.0
+        },
+        {
+          "pitch": "B",
+          "octave": 1,
+          "beats": 1.5
+        },
+        {
+          "pitch": "A",
+          "octave": 1,
+          "beats": 0.5
+        },
+        {
+          "pitch": "A",
+          "octave": 1,
+          "beats": 1.0
+        },
+        {
+          "pitch": "G",
+          "octave": 1,
+          "beats": 2.0
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "title": "خواب‌های رنگارنگ ببینی",
+      "hint": "بنفش، قرمز، نارنجی و پرش لطیف تا سبز تیره!",
+      "notes": [
+        {
+          "pitch": "D",
+          "octave": 1,
+          "beats": 0.5
+        },
+        {
+          "pitch": "E",
+          "octave": 1,
+          "beats": 0.5
+        },
+        {
+          "pitch": "F",
+          "octave": 1,
+          "beats": 1.0
+        },
+        {
+          "pitch": "D",
+          "octave": 1,
+          "beats": 1.0
+        },
+        {
+          "pitch": "D",
+          "octave": 1,
+          "beats": 0.5
+        },
+        {
+          "pitch": "E",
+          "octave": 1,
+          "beats": 0.5
+        },
+        {
+          "pitch": "F",
+          "octave": 1,
+          "beats": 2.0
+        },
+        {
+          "pitch": "D",
+          "octave": 1,
+          "beats": 0.5
+        },
+        {
+          "pitch": "F",
+          "octave": 1,
+          "beats": 0.5
+        },
+        {
+          "pitch": "B",
+          "octave": 1,
+          "beats": 0.5
+        },
+        {
+          "pitch": "A",
+          "octave": 1,
+          "beats": 0.5
+        },
+        {
+          "pitch": "G",
+          "octave": 1,
+          "beats": 1.0
+        },
+        {
+          "pitch": "B",
+          "octave": 1,
+          "beats": 1.0
+        },
+        {
+          "pitch": "C",
+          "octave": 2,
+          "beats": 2.0
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "title": "آسمان مهتابی",
+      "hint": "از آبی اول بپر به آبی دوم و آروم برگرد!",
+      "notes": [
+        {
+          "pitch": "C",
+          "octave": 1,
+          "beats": 0.5
+        },
+        {
+          "pitch": "C",
+          "octave": 1,
+          "beats": 0.5
+        },
+        {
+          "pitch": "C",
+          "octave": 2,
+          "beats": 2.0
+        },
+        {
+          "pitch": "A",
+          "octave": 1,
+          "beats": 0.5
+        },
+        {
+          "pitch": "F",
+          "octave": 1,
+          "beats": 0.5
+        },
+        {
+          "pitch": "G",
+          "octave": 1,
+          "beats": 2.0
+        },
+        {
+          "pitch": "E",
+          "octave": 1,
+          "beats": 0.5
+        },
+        {
+          "pitch": "C",
+          "octave": 1,
+          "beats": 0.5
+        },
+        {
+          "pitch": "F",
+          "octave": 1,
+          "beats": 1.0
+        },
+        {
+          "pitch": "G",
+          "octave": 1,
+          "beats": 1.0
+        },
+        {
+          "pitch": "A",
+          "octave": 1,
+          "beats": 1.0
+        },
+        {
+          "pitch": "G",
+          "octave": 1,
+          "beats": 2.0
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "title": "لالا لالا شب آروم",
+      "hint": "از آبی بپر روی آبی بالا و آروم تا آبی اول برگرد!",
+      "notes": [
+        { "pitch": "C", "octave": 1, "beats": 0.5 },
+        { "pitch": "C", "octave": 1, "beats": 0.5 },
+        { "pitch": "C", "octave": 2, "beats": 2.0 },
+        { "pitch": "A", "octave": 1, "beats": 0.5 },
+        { "pitch": "F", "octave": 1, "beats": 0.5 },
+        { "pitch": "G", "octave": 1, "beats": 2.0 },
+        { "pitch": "E", "octave": 1, "beats": 0.5 },
+        { "pitch": "C", "octave": 1, "beats": 0.5 },
+        { "pitch": "F", "octave": 1, "beats": 1.0 },
+        { "pitch": "E", "octave": 1, "beats": 1.0 },
+        { "pitch": "D", "octave": 1, "beats": 1.0 },
+        { "pitch": "C", "octave": 1, "beats": 2.5 }
+      ]
+    }
+  ]
+}

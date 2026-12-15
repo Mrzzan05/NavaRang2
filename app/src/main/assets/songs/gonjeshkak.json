@@ -1,0 +1,121 @@
+{
+  "id": "gonjeshkak",
+  "title": "گنجشکک اشی‌مشی",
+  "subtitle": "آهنگ خاطره‌انگیز ایرانی با ۶ رنگ",
+  "category": "ایرانی",
+  "difficulty": "medium",
+  "defaultBpm": 106,
+  "defaultOctave": 1,
+  "emoji": "🐦",
+  "steps": [
+    {
+      "id": 1,
+      "title": "گنجشکک اشی‌مشی، لب بوم ما نشین",
+      "hint": "از سبز روشن و زرد شروع کن و نرم بیا پایین",
+      "notes": [
+        {
+          "pitch": "A",
+          "octave": 1,
+          "beats": 1.0
+        },
+        {
+          "pitch": "G",
+          "octave": 1,
+          "beats": 1.0
+        },
+        {
+          "pitch": "A",
+          "octave": 1,
+          "beats": 1.0
+        },
+        {
+          "pitch": "G",
+          "octave": 1,
+          "beats": 1.0
+        },
+        {
+          "pitch": "F",
+          "octave": 1,
+          "beats": 1.0
+        },
+        {
+          "pitch": "E",
+          "octave": 1,
+          "beats": 2.0
+        },
+        {
+          "pitch": "G",
+          "octave": 1,
+          "beats": 1.0
+        },
+        {
+          "pitch": "F",
+          "octave": 1,
+          "beats": 1.0
+        },
+        {
+          "pitch": "E",
+          "octave": 1,
+          "beats": 1.0
+        },
+        {
+          "pitch": "D",
+          "octave": 1,
+          "beats": 2.0
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "title": "بارون میاد خیس میشی، برف میاد گوله میشی",
+      "hint": "نارنجی و قرمز و بنفش، آخرش روی آبی!",
+      "notes": [
+        {
+          "pitch": "F",
+          "octave": 1,
+          "beats": 1.0
+        },
+        {
+          "pitch": "E",
+          "octave": 1,
+          "beats": 1.0
+        },
+        {
+          "pitch": "F",
+          "octave": 1,
+          "beats": 1.0
+        },
+        {
+          "pitch": "E",
+          "octave": 1,
+          "beats": 1.0
+        },
+        {
+          "pitch": "D",
+          "octave": 1,
+          "beats": 1.0
+        },
+        {
+          "pitch": "C",
+          "octave": 1,
+          "beats": 2.0
+        },
+        {
+          "pitch": "E",
+          "octave": 1,
+          "beats": 1.0
+        },
+        {
+          "pitch": "D",
+          "octave": 1,
+          "beats": 1.0
+        },
+        {
+          "pitch": "C",
+          "octave": 1,
+          "beats": 2.5
+        }
+      ]
+    }
+  ]
+}

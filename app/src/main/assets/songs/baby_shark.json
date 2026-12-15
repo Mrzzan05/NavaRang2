@@ -1,0 +1,168 @@
+{
+  "id": "baby_shark",
+  "title": "بیبی شارک",
+  "subtitle": "آهنگ پرانرژی و محبوب بچه‌ها در اقیانوس!",
+  "category": "کودکانه",
+  "difficulty": "medium",
+  "defaultBpm": 120,
+  "defaultOctave": 1,
+  "emoji": "🦈",
+  "steps": [
+    {
+      "id": 1,
+      "title": "بیبی شارک دو دو دو دو!",
+      "hint": "آبی، بنفش، و شش بار نارنجی تندتند!",
+      "notes": [
+        {
+          "pitch": "C",
+          "octave": 1,
+          "beats": 1.0
+        },
+        {
+          "pitch": "D",
+          "octave": 1,
+          "beats": 1.0
+        },
+        {
+          "pitch": "F",
+          "octave": 1,
+          "beats": 0.5
+        },
+        {
+          "pitch": "F",
+          "octave": 1,
+          "beats": 0.5
+        },
+        {
+          "pitch": "F",
+          "octave": 1,
+          "beats": 0.5
+        },
+        {
+          "pitch": "F",
+          "octave": 1,
+          "beats": 0.5
+        },
+        {
+          "pitch": "F",
+          "octave": 1,
+          "beats": 0.5
+        },
+        {
+          "pitch": "F",
+          "octave": 1,
+          "beats": 1.0
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "title": "مامان شارک دو دو دو دو!",
+      "hint": "دوباره همون ریتم شاد رو تکرار کن!",
+      "notes": [
+        {
+          "pitch": "C",
+          "octave": 1,
+          "beats": 1.0
+        },
+        {
+          "pitch": "D",
+          "octave": 1,
+          "beats": 1.0
+        },
+        {
+          "pitch": "F",
+          "octave": 1,
+          "beats": 0.5
+        },
+        {
+          "pitch": "F",
+          "octave": 1,
+          "beats": 0.5
+        },
+        {
+          "pitch": "F",
+          "octave": 1,
+          "beats": 0.5
+        },
+        {
+          "pitch": "F",
+          "octave": 1,
+          "beats": 0.5
+        },
+        {
+          "pitch": "F",
+          "octave": 1,
+          "beats": 0.5
+        },
+        {
+          "pitch": "F",
+          "octave": 1,
+          "beats": 1.0
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "title": "بیبی شارک پایان شاد!",
+      "hint": "آبی، بنفش، نارنجی‌ها و آخرش دو نارنجی و قرمز!",
+      "notes": [
+        {
+          "pitch": "C",
+          "octave": 1,
+          "beats": 1.0
+        },
+        {
+          "pitch": "D",
+          "octave": 1,
+          "beats": 1.0
+        },
+        {
+          "pitch": "F",
+          "octave": 1,
+          "beats": 0.5
+        },
+        {
+          "pitch": "F",
+          "octave": 1,
+          "beats": 0.5
+        },
+        {
+          "pitch": "F",
+          "octave": 1,
+          "beats": 0.5
+        },
+        {
+          "pitch": "F",
+          "octave": 1,
+          "beats": 0.5
+        },
+        {
+          "pitch": "F",
+          "octave": 1,
+          "beats": 0.5
+        },
+        {
+          "pitch": "F",
+          "octave": 1,
+          "beats": 1.0
+        },
+        {
+          "pitch": "F",
+          "octave": 1,
+          "beats": 1.0
+        },
+        {
+          "pitch": "F",
+          "octave": 1,
+          "beats": 1.0
+        },
+        {
+          "pitch": "E",
+          "octave": 1,
+          "beats": 2.0
+        }
+      ]
+    }
+  ]
+}

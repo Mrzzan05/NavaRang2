@@ -1,0 +1,49 @@
+{
+  "id": "tab_tab_abbasi",
+  "title": "تاب تاب عباسی",
+  "subtitle": "شعر شاد تاب‌بازی ایرانی با ۵ رنگ آسون!",
+  "category": "ایرانی",
+  "difficulty": "easy",
+  "defaultBpm": 110,
+  "defaultOctave": 1,
+  "emoji": "🎪",
+  "steps": [
+    {
+      "id": 1,
+      "title": "تاب تاب عباسی، خدا منو نندازی",
+      "hint": "بین زرد و قرمز و سبز روشن تاب بخور!",
+      "notes": [
+        { "pitch": "G", "octave": 1, "beats": 1.0 },
+        { "pitch": "E", "octave": 1, "beats": 1.0 },
+        { "pitch": "A", "octave": 1, "beats": 1.0 },
+        { "pitch": "G", "octave": 1, "beats": 1.0 },
+        { "pitch": "E", "octave": 1, "beats": 2.0 },
+        { "pitch": "G", "octave": 1, "beats": 1.0 },
+        { "pitch": "G", "octave": 1, "beats": 1.0 },
+        { "pitch": "A", "octave": 1, "beats": 1.0 },
+        { "pitch": "G", "octave": 1, "beats": 1.0 },
+        { "pitch": "F", "octave": 1, "beats": 1.0 },
+        { "pitch": "E", "octave": 1, "beats": 2.0 }
+      ]
+    },
+    {
+      "id": 2,
+      "title": "اگه منو بندازی، تو بغل مامان بندازی!",
+      "hint": "پله‌پله از نارنجی و قرمز برگرد روی آبی!",
+      "notes": [
+        { "pitch": "F", "octave": 1, "beats": 1.0 },
+        { "pitch": "F", "octave": 1, "beats": 1.0 },
+        { "pitch": "G", "octave": 1, "beats": 1.0 },
+        { "pitch": "F", "octave": 1, "beats": 1.0 },
+        { "pitch": "E", "octave": 1, "beats": 1.0 },
+        { "pitch": "D", "octave": 1, "beats": 2.0 },
+        { "pitch": "E", "octave": 1, "beats": 1.0 },
+        { "pitch": "F", "octave": 1, "beats": 1.0 },
+        { "pitch": "G", "octave": 1, "beats": 1.0 },
+        { "pitch": "E", "octave": 1, "beats": 1.0 },
+        { "pitch": "D", "octave": 1, "beats": 1.0 },
+        { "pitch": "C", "octave": 1, "beats": 2.5 }
+      ]
+    }
+  ]
+}

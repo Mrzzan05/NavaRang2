@@ -1,0 +1,158 @@
+{
+  "id": "gol_e_gandom",
+  "title": "گل گندم",
+  "subtitle": "ملودی شاد و بهاری ایرانی در دو اکتاو!",
+  "category": "ایرانی",
+  "difficulty": "hard",
+  "defaultBpm": 122,
+  "defaultOctave": 1,
+  "emoji": "🌾",
+  "steps": [
+    {
+      "id": 1,
+      "title": "دشت طلایی گندم",
+      "hint": "از آبی ردیف دوم با قرمز و بنفش ریتمیک پایین بیا!",
+      "notes": [
+        {
+          "pitch": "C",
+          "octave": 2,
+          "beats": 1.0
+        },
+        {
+          "pitch": "D",
+          "octave": 2,
+          "beats": 1.0
+        },
+        {
+          "pitch": "E",
+          "octave": 2,
+          "beats": 1.0
+        },
+        {
+          "pitch": "D",
+          "octave": 2,
+          "beats": 0.5
+        },
+        {
+          "pitch": "C",
+          "octave": 2,
+          "beats": 0.5
+        },
+        {
+          "pitch": "B",
+          "octave": 1,
+          "beats": 1.0
+        },
+        {
+          "pitch": "A",
+          "octave": 1,
+          "beats": 1.0
+        },
+        {
+          "pitch": "G",
+          "octave": 1,
+          "beats": 2.0
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "title": "رقص شقایق‌های قرمز",
+      "hint": "سبز روشن، آبی دوم، سبز تیره و زرد!",
+      "notes": [
+        {
+          "pitch": "A",
+          "octave": 1,
+          "beats": 1.0
+        },
+        {
+          "pitch": "B",
+          "octave": 1,
+          "beats": 1.0
+        },
+        {
+          "pitch": "C",
+          "octave": 2,
+          "beats": 1.0
+        },
+        {
+          "pitch": "B",
+          "octave": 1,
+          "beats": 0.5
+        },
+        {
+          "pitch": "A",
+          "octave": 1,
+          "beats": 0.5
+        },
+        {
+          "pitch": "G",
+          "octave": 1,
+          "beats": 1.0
+        },
+        {
+          "pitch": "F",
+          "octave": 1,
+          "beats": 1.0
+        },
+        {
+          "pitch": "E",
+          "octave": 1,
+          "beats": 2.0
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "title": "بهار اومده به دشت ما!",
+      "hint": "پله‌ای از زرد تا آبی بالا برو و برگرد روی آبی اول!",
+      "notes": [
+        {
+          "pitch": "G",
+          "octave": 1,
+          "beats": 0.5
+        },
+        {
+          "pitch": "A",
+          "octave": 1,
+          "beats": 0.5
+        },
+        {
+          "pitch": "B",
+          "octave": 1,
+          "beats": 0.5
+        },
+        {
+          "pitch": "C",
+          "octave": 2,
+          "beats": 0.5
+        },
+        {
+          "pitch": "D",
+          "octave": 2,
+          "beats": 1.0
+        },
+        {
+          "pitch": "C",
+          "octave": 2,
+          "beats": 1.0
+        },
+        {
+          "pitch": "G",
+          "octave": 1,
+          "beats": 1.0
+        },
+        {
+          "pitch": "E",
+          "octave": 1,
+          "beats": 1.0
+        },
+        {
+          "pitch": "C",
+          "octave": 1,
+          "beats": 2.0
+        }
+      ]
+    }
+  ]
+}

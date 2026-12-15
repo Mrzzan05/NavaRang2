@@ -1,0 +1,82 @@
+{
+  "id": "twinkle_star",
+  "title": "چشمک بزن ستاره",
+  "subtitle": "ملودی آرام و معروف کودکانه",
+  "category": "کودکانه",
+  "difficulty": "easy",
+  "defaultBpm": 100,
+  "defaultOctave": 1,
+  "emoji": "⭐",
+  "steps": [
+    {
+      "id": 1,
+      "title": "چشمک بزن ستاره کوچولو",
+      "hint": "دو تا آبی، دو تا زرد، دو تا سبز روشن، یه زرد کشیده",
+      "notes": [
+        { "pitch": "C", "octave": 1, "beats": 1.0 },
+        { "pitch": "C", "octave": 1, "beats": 1.0 },
+        { "pitch": "G", "octave": 1, "beats": 1.0 },
+        { "pitch": "G", "octave": 1, "beats": 1.0 },
+        { "pitch": "A", "octave": 1, "beats": 1.0 },
+        { "pitch": "A", "octave": 1, "beats": 1.0 },
+        { "pitch": "G", "octave": 1, "beats": 2.0 }
+      ]
+    },
+    {
+      "id": 2,
+      "title": "مثل الماس توی آسمون",
+      "hint": "پله‌پله برگرد عقب: نارنجی، قرمز، بنفش، آبی!",
+      "notes": [
+        { "pitch": "F", "octave": 1, "beats": 1.0 },
+        { "pitch": "F", "octave": 1, "beats": 1.0 },
+        { "pitch": "E", "octave": 1, "beats": 1.0 },
+        { "pitch": "E", "octave": 1, "beats": 1.0 },
+        { "pitch": "D", "octave": 1, "beats": 1.0 },
+        { "pitch": "D", "octave": 1, "beats": 1.0 },
+        { "pitch": "C", "octave": 1, "beats": 2.0 }
+      ]
+    },
+    {
+      "id": 3,
+      "title": "بالا بالای آسمون",
+      "hint": "از زرد پله‌پله بیا پایین تا بنفش — دو بار!",
+      "notes": [
+        { "pitch": "G", "octave": 1, "beats": 1.0 },
+        { "pitch": "G", "octave": 1, "beats": 1.0 },
+        { "pitch": "F", "octave": 1, "beats": 1.0 },
+        { "pitch": "F", "octave": 1, "beats": 1.0 },
+        { "pitch": "E", "octave": 1, "beats": 1.0 },
+        { "pitch": "E", "octave": 1, "beats": 1.0 },
+        { "pitch": "D", "octave": 1, "beats": 2.0 },
+        { "pitch": "G", "octave": 1, "beats": 1.0 },
+        { "pitch": "G", "octave": 1, "beats": 1.0 },
+        { "pitch": "F", "octave": 1, "beats": 1.0 },
+        { "pitch": "F", "octave": 1, "beats": 1.0 },
+        { "pitch": "E", "octave": 1, "beats": 1.0 },
+        { "pitch": "E", "octave": 1, "beats": 1.0 },
+        { "pitch": "D", "octave": 1, "beats": 2.0 }
+      ]
+    },
+    {
+      "id": 4,
+      "title": "شب بخیر ستاره قشنگ!",
+      "hint": "دقیقاً مثل مرحله ۱ و ۲ تا آبی تموم میشه!",
+      "notes": [
+        { "pitch": "C", "octave": 1, "beats": 1.0 },
+        { "pitch": "C", "octave": 1, "beats": 1.0 },
+        { "pitch": "G", "octave": 1, "beats": 1.0 },
+        { "pitch": "G", "octave": 1, "beats": 1.0 },
+        { "pitch": "A", "octave": 1, "beats": 1.0 },
+        { "pitch": "A", "octave": 1, "beats": 1.0 },
+        { "pitch": "G", "octave": 1, "beats": 2.0 },
+        { "pitch": "F", "octave": 1, "beats": 1.0 },
+        { "pitch": "F", "octave": 1, "beats": 1.0 },
+        { "pitch": "E", "octave": 1, "beats": 1.0 },
+        { "pitch": "E", "octave": 1, "beats": 1.0 },
+        { "pitch": "D", "octave": 1, "beats": 1.0 },
+        { "pitch": "D", "octave": 1, "beats": 1.0 },
+        { "pitch": "C", "octave": 1, "beats": 2.5 }
+      ]
+    }
+  ]
+}

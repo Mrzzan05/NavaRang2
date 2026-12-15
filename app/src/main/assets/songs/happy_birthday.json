@@ -1,0 +1,65 @@
+{
+  "id": "happy_birthday",
+  "title": "تولدت مبارک",
+  "subtitle": "برای جشن تولد مامان و بابا و دوستات!",
+  "category": "جشن",
+  "difficulty": "medium",
+  "defaultBpm": 106,
+  "defaultOctave": 1,
+  "emoji": "🎂",
+  "steps": [
+    {
+      "id": 1,
+      "title": "تولد، تولد، تولدت مبارک!",
+      "hint": "دو تا زرد، سبز روشن، زرد، آبی بالا، سبز تیره",
+      "notes": [
+        { "pitch": "G", "octave": 1, "beats": 0.75 },
+        { "pitch": "G", "octave": 1, "beats": 0.5 },
+        { "pitch": "A", "octave": 1, "beats": 1.0 },
+        { "pitch": "G", "octave": 1, "beats": 1.0 },
+        { "pitch": "C", "octave": 2, "beats": 1.0 },
+        { "pitch": "B", "octave": 1, "beats": 2.0 }
+      ]
+    },
+    {
+      "id": 2,
+      "title": "مبارک، مبارک، تولدت مبارک!",
+      "hint": "دو تا زرد، سبز روشن، زرد، بنفش بالا، آبی بالا",
+      "notes": [
+        { "pitch": "G", "octave": 1, "beats": 0.75 },
+        { "pitch": "G", "octave": 1, "beats": 0.5 },
+        { "pitch": "A", "octave": 1, "beats": 1.0 },
+        { "pitch": "G", "octave": 1, "beats": 1.0 },
+        { "pitch": "D", "octave": 2, "beats": 1.0 },
+        { "pitch": "C", "octave": 2, "beats": 2.0 }
+      ]
+    },
+    {
+      "id": 3,
+      "title": "بیا شمع‌ها رو فوت کن!",
+      "hint": "از زرد اول می‌پریم روی زرد بالا و پله‌پله برمی‌گردیم!",
+      "notes": [
+        { "pitch": "G", "octave": 1, "beats": 0.75 },
+        { "pitch": "G", "octave": 1, "beats": 0.5 },
+        { "pitch": "G", "octave": 2, "beats": 1.0 },
+        { "pitch": "E", "octave": 2, "beats": 1.0 },
+        { "pitch": "C", "octave": 2, "beats": 1.0 },
+        { "pitch": "B", "octave": 1, "beats": 1.0 },
+        { "pitch": "A", "octave": 1, "beats": 2.0 }
+      ]
+    },
+    {
+      "id": 4,
+      "title": "که صد سال زنده باشی!",
+      "hint": "دو تا نارنجی بالا، قرمز، آبی، بنفش، آبی!",
+      "notes": [
+        { "pitch": "F", "octave": 2, "beats": 0.75 },
+        { "pitch": "F", "octave": 2, "beats": 0.5 },
+        { "pitch": "E", "octave": 2, "beats": 1.0 },
+        { "pitch": "C", "octave": 2, "beats": 1.0 },
+        { "pitch": "D", "octave": 2, "beats": 1.0 },
+        { "pitch": "C", "octave": 2, "beats": 2.5 }
+      ]
+    }
+  ]
+}

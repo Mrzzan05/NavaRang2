@@ -1,0 +1,143 @@
+{
+  "id": "ye_toop_daram",
+  "title": "یه توپ دارم قلقلیه",
+  "subtitle": "شعر شاد ایرانی با ۵ رنگ آسون!",
+  "category": "ایرانی",
+  "difficulty": "easy",
+  "defaultBpm": 112,
+  "defaultOctave": 1,
+  "emoji": "⚽",
+  "steps": [
+    {
+      "id": 1,
+      "title": "یه توپ دارم قلقلیه",
+      "hint": "قرمز و زرد و نارنجی و قرمز!",
+      "notes": [
+        {
+          "pitch": "E",
+          "octave": 1,
+          "beats": 1.0
+        },
+        {
+          "pitch": "E",
+          "octave": 1,
+          "beats": 1.0
+        },
+        {
+          "pitch": "G",
+          "octave": 1,
+          "beats": 1.0
+        },
+        {
+          "pitch": "G",
+          "octave": 1,
+          "beats": 1.0
+        },
+        {
+          "pitch": "F",
+          "octave": 1,
+          "beats": 1.0
+        },
+        {
+          "pitch": "E",
+          "octave": 1,
+          "beats": 1.0
+        },
+        {
+          "pitch": "D",
+          "octave": 1,
+          "beats": 2.0
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "title": "سرخ و سفید و آبیه",
+      "hint": "بنفش، قرمز، نارنجی و آبی!",
+      "notes": [
+        {
+          "pitch": "D",
+          "octave": 1,
+          "beats": 1.0
+        },
+        {
+          "pitch": "D",
+          "octave": 1,
+          "beats": 1.0
+        },
+        {
+          "pitch": "F",
+          "octave": 1,
+          "beats": 1.0
+        },
+        {
+          "pitch": "F",
+          "octave": 1,
+          "beats": 1.0
+        },
+        {
+          "pitch": "E",
+          "octave": 1,
+          "beats": 1.0
+        },
+        {
+          "pitch": "D",
+          "octave": 1,
+          "beats": 1.0
+        },
+        {
+          "pitch": "C",
+          "octave": 1,
+          "beats": 2.0
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "title": "می‌زنم زمین هوا می‌ره",
+      "hint": "از آبی می‌ریم بالا تا زرد و برمی‌گردیم آبی!",
+      "notes": [
+        {
+          "pitch": "C",
+          "octave": 1,
+          "beats": 1.0
+        },
+        {
+          "pitch": "D",
+          "octave": 1,
+          "beats": 1.0
+        },
+        {
+          "pitch": "E",
+          "octave": 1,
+          "beats": 1.0
+        },
+        {
+          "pitch": "F",
+          "octave": 1,
+          "beats": 1.0
+        },
+        {
+          "pitch": "G",
+          "octave": 1,
+          "beats": 1.0
+        },
+        {
+          "pitch": "E",
+          "octave": 1,
+          "beats": 1.0
+        },
+        {
+          "pitch": "D",
+          "octave": 1,
+          "beats": 1.0
+        },
+        {
+          "pitch": "C",
+          "octave": 1,
+          "beats": 2.0
+        }
+      ]
+    }
+  ]
+}

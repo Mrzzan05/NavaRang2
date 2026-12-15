@@ -1,0 +1,163 @@
+{
+  "id": "fur_elise",
+  "title": "فور الیزه (بتهوون)",
+  "subtitle": "نسخه کودکانه شاهکار پیانوی بتهوون در ۲ اکتاو",
+  "category": "کلاسیک",
+  "difficulty": "hard",
+  "defaultBpm": 108,
+  "defaultOctave": 1,
+  "emoji": "🎹",
+  "steps": [
+    {
+      "id": 1,
+      "title": "شروع معروف بتهوون",
+      "hint": "قرمز و بنفش ردیف دوم پشت‌سرهم، بعد سبز تیره و سبز روشن!",
+      "notes": [
+        {
+          "pitch": "E",
+          "octave": 2,
+          "beats": 0.5
+        },
+        {
+          "pitch": "D",
+          "octave": 2,
+          "beats": 0.5
+        },
+        {
+          "pitch": "E",
+          "octave": 2,
+          "beats": 0.5
+        },
+        {
+          "pitch": "D",
+          "octave": 2,
+          "beats": 0.5
+        },
+        {
+          "pitch": "E",
+          "octave": 2,
+          "beats": 0.5
+        },
+        {
+          "pitch": "B",
+          "octave": 1,
+          "beats": 0.5
+        },
+        {
+          "pitch": "D",
+          "octave": 2,
+          "beats": 0.5
+        },
+        {
+          "pitch": "C",
+          "octave": 2,
+          "beats": 0.5
+        },
+        {
+          "pitch": "A",
+          "octave": 1,
+          "beats": 2.0
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "title": "پاسخ آرام ملودی",
+      "hint": "آبی اول، قرمز اول، سبز روشن و سبز تیره!",
+      "notes": [
+        {
+          "pitch": "C",
+          "octave": 1,
+          "beats": 0.5
+        },
+        {
+          "pitch": "E",
+          "octave": 1,
+          "beats": 0.5
+        },
+        {
+          "pitch": "A",
+          "octave": 1,
+          "beats": 0.5
+        },
+        {
+          "pitch": "B",
+          "octave": 1,
+          "beats": 1.5
+        },
+        {
+          "pitch": "E",
+          "octave": 1,
+          "beats": 0.5
+        },
+        {
+          "pitch": "G",
+          "octave": 1,
+          "beats": 0.5
+        },
+        {
+          "pitch": "B",
+          "octave": 1,
+          "beats": 0.5
+        },
+        {
+          "pitch": "C",
+          "octave": 2,
+          "beats": 2.0
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "title": "فرود باوقار کلاسیک",
+      "hint": "دوباره قرمز و بنفش ردیف دوم و فرود روی سبز روشن!",
+      "notes": [
+        {
+          "pitch": "E",
+          "octave": 2,
+          "beats": 0.5
+        },
+        {
+          "pitch": "D",
+          "octave": 2,
+          "beats": 0.5
+        },
+        {
+          "pitch": "E",
+          "octave": 2,
+          "beats": 0.5
+        },
+        {
+          "pitch": "D",
+          "octave": 2,
+          "beats": 0.5
+        },
+        {
+          "pitch": "E",
+          "octave": 2,
+          "beats": 0.5
+        },
+        {
+          "pitch": "B",
+          "octave": 1,
+          "beats": 0.5
+        },
+        {
+          "pitch": "D",
+          "octave": 2,
+          "beats": 0.5
+        },
+        {
+          "pitch": "C",
+          "octave": 2,
+          "beats": 0.5
+        },
+        {
+          "pitch": "A",
+          "octave": 1,
+          "beats": 2.0
+        }
+      ]
+    }
+  ]
+}

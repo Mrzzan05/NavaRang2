@@ -1,0 +1,148 @@
+{
+  "id": "row_your_boat",
+  "title": "قایق‌سواری",
+  "subtitle": "ملودی روان قایق روی آب با ۲ اکتاو ساده",
+  "category": "کودکانه",
+  "difficulty": "easy",
+  "defaultBpm": 114,
+  "defaultOctave": 1,
+  "emoji": "⛵",
+  "steps": [
+    {
+      "id": 1,
+      "title": "قایقو آروم پارو بزن",
+      "hint": "سه بار آبی، بعد بنفش و قرمز!",
+      "notes": [
+        {
+          "pitch": "C",
+          "octave": 1,
+          "beats": 1.5
+        },
+        {
+          "pitch": "C",
+          "octave": 1,
+          "beats": 1.5
+        },
+        {
+          "pitch": "C",
+          "octave": 1,
+          "beats": 1.0
+        },
+        {
+          "pitch": "D",
+          "octave": 1,
+          "beats": 0.5
+        },
+        {
+          "pitch": "E",
+          "octave": 1,
+          "beats": 1.5
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "title": "روی آب‌های آبی و زلال",
+      "hint": "قرمز، بنفش، قرمز، نارنجی، زرد!",
+      "notes": [
+        {
+          "pitch": "E",
+          "octave": 1,
+          "beats": 1.0
+        },
+        {
+          "pitch": "D",
+          "octave": 1,
+          "beats": 0.5
+        },
+        {
+          "pitch": "E",
+          "octave": 1,
+          "beats": 1.0
+        },
+        {
+          "pitch": "F",
+          "octave": 1,
+          "beats": 0.5
+        },
+        {
+          "pitch": "G",
+          "octave": 1,
+          "beats": 2.5
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "title": "شاد و خندان تا ساحل",
+      "hint": "آبی بالا، زرد، قرمز، آبی، بعد از زرد برگرد آبی!",
+      "notes": [
+        {
+          "pitch": "C",
+          "octave": 2,
+          "beats": 0.5
+        },
+        {
+          "pitch": "C",
+          "octave": 2,
+          "beats": 0.5
+        },
+        {
+          "pitch": "G",
+          "octave": 1,
+          "beats": 0.5
+        },
+        {
+          "pitch": "G",
+          "octave": 1,
+          "beats": 0.5
+        },
+        {
+          "pitch": "E",
+          "octave": 1,
+          "beats": 0.5
+        },
+        {
+          "pitch": "E",
+          "octave": 1,
+          "beats": 0.5
+        },
+        {
+          "pitch": "C",
+          "octave": 1,
+          "beats": 0.5
+        },
+        {
+          "pitch": "C",
+          "octave": 1,
+          "beats": 0.5
+        },
+        {
+          "pitch": "G",
+          "octave": 1,
+          "beats": 1.0
+        },
+        {
+          "pitch": "F",
+          "octave": 1,
+          "beats": 0.5
+        },
+        {
+          "pitch": "E",
+          "octave": 1,
+          "beats": 1.0
+        },
+        {
+          "pitch": "D",
+          "octave": 1,
+          "beats": 0.5
+        },
+        {
+          "pitch": "C",
+          "octave": 1,
+          "beats": 2.0
+        }
+      ]
+    }
+  ]
+}

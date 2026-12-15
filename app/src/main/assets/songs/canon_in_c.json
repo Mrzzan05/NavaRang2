@@ -1,0 +1,66 @@
+{
+  "id": "canon_in_c",
+  "title": "کانن پاخلبل (کلاسیک)",
+  "subtitle": "ملودی رویایی و جادویی کلاسیک در ۲ اکتاو!",
+  "category": "کلاسیک",
+  "difficulty": "hard",
+  "defaultBpm": 96,
+  "defaultOctave": 1,
+  "emoji": "🏰",
+  "steps": [
+    {
+      "id": 1,
+      "title": "پله‌های آرام قلعه موسیقی",
+      "hint": "پله‌پله و آروم از قرمز بالا بیا پایین تا زرد!",
+      "notes": [
+        { "pitch": "E", "octave": 2, "beats": 2.0 },
+        { "pitch": "D", "octave": 2, "beats": 2.0 },
+        { "pitch": "C", "octave": 2, "beats": 2.0 },
+        { "pitch": "B", "octave": 1, "beats": 2.0 },
+        { "pitch": "A", "octave": 1, "beats": 2.0 },
+        { "pitch": "G", "octave": 1, "beats": 2.0 },
+        { "pitch": "A", "octave": 1, "beats": 2.0 },
+        { "pitch": "B", "octave": 1, "beats": 2.0 }
+      ]
+    },
+    {
+      "id": 2,
+      "title": "آبشار نت‌های طلایی",
+      "hint": "دوباره پله‌ای و روان از آبی بالا تا بنفش!",
+      "notes": [
+        { "pitch": "C", "octave": 2, "beats": 2.0 },
+        { "pitch": "B", "octave": 1, "beats": 2.0 },
+        { "pitch": "A", "octave": 1, "beats": 2.0 },
+        { "pitch": "G", "octave": 1, "beats": 2.0 },
+        { "pitch": "F", "octave": 1, "beats": 2.0 },
+        { "pitch": "E", "octave": 1, "beats": 2.0 },
+        { "pitch": "F", "octave": 1, "beats": 2.0 },
+        { "pitch": "D", "octave": 1, "beats": 2.0 }
+      ]
+    },
+    {
+      "id": 3,
+      "title": "اوج درخشان در ۲ اکتاو!",
+      "hint": "از آبی اول بالا برو تا آبی بالا و باشکوه تموم کن!",
+      "notes": [
+        { "pitch": "C", "octave": 1, "beats": 1.0 },
+        { "pitch": "E", "octave": 1, "beats": 1.0 },
+        { "pitch": "G", "octave": 1, "beats": 1.0 },
+        { "pitch": "F", "octave": 1, "beats": 1.0 },
+        { "pitch": "E", "octave": 1, "beats": 1.0 },
+        { "pitch": "C", "octave": 1, "beats": 1.0 },
+        { "pitch": "E", "octave": 1, "beats": 1.0 },
+        { "pitch": "D", "octave": 1, "beats": 1.0 },
+        { "pitch": "C", "octave": 1, "beats": 1.0 },
+        { "pitch": "A", "octave": 1, "beats": 1.0 },
+        { "pitch": "C", "octave": 2, "beats": 1.0 },
+        { "pitch": "B", "octave": 1, "beats": 1.0 },
+        { "pitch": "A", "octave": 1, "beats": 1.0 },
+        { "pitch": "G", "octave": 1, "beats": 1.0 },
+        { "pitch": "F", "octave": 1, "beats": 1.0 },
+        { "pitch": "G", "octave": 1, "beats": 1.0 },
+        { "pitch": "C", "octave": 2, "beats": 3.0 }
+      ]
+    }
+  ]
+}

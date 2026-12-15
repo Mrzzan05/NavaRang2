@@ -1,0 +1,183 @@
+{
+  "id": "if_youre_happy",
+  "title": "اگه خوشحالی دست بزن",
+  "subtitle": "ملودی پرانرژی برای دست زدن و شادی!",
+  "category": "کودکانه",
+  "difficulty": "medium",
+  "defaultBpm": 118,
+  "defaultOctave": 1,
+  "emoji": "👏",
+  "steps": [
+    {
+      "id": 1,
+      "title": "اگه خوشحالی دست بزن!",
+      "hint": "دو بار آبی، پنج بار نارنجی، قرمز، نارنجی، زرد!",
+      "notes": [
+        {
+          "pitch": "C",
+          "octave": 1,
+          "beats": 0.5
+        },
+        {
+          "pitch": "C",
+          "octave": 1,
+          "beats": 0.5
+        },
+        {
+          "pitch": "F",
+          "octave": 1,
+          "beats": 1.0
+        },
+        {
+          "pitch": "F",
+          "octave": 1,
+          "beats": 1.0
+        },
+        {
+          "pitch": "F",
+          "octave": 1,
+          "beats": 1.0
+        },
+        {
+          "pitch": "F",
+          "octave": 1,
+          "beats": 1.0
+        },
+        {
+          "pitch": "F",
+          "octave": 1,
+          "beats": 1.0
+        },
+        {
+          "pitch": "E",
+          "octave": 1,
+          "beats": 1.0
+        },
+        {
+          "pitch": "F",
+          "octave": 1,
+          "beats": 1.0
+        },
+        {
+          "pitch": "G",
+          "octave": 1,
+          "beats": 2.0
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "title": "دوباره دست بزن!",
+      "hint": "دو بار آبی، پنج بار زرد، نارنجی، زرد، سبز روشن!",
+      "notes": [
+        {
+          "pitch": "C",
+          "octave": 1,
+          "beats": 0.5
+        },
+        {
+          "pitch": "C",
+          "octave": 1,
+          "beats": 0.5
+        },
+        {
+          "pitch": "G",
+          "octave": 1,
+          "beats": 1.0
+        },
+        {
+          "pitch": "G",
+          "octave": 1,
+          "beats": 1.0
+        },
+        {
+          "pitch": "G",
+          "octave": 1,
+          "beats": 1.0
+        },
+        {
+          "pitch": "G",
+          "octave": 1,
+          "beats": 1.0
+        },
+        {
+          "pitch": "G",
+          "octave": 1,
+          "beats": 1.0
+        },
+        {
+          "pitch": "F",
+          "octave": 1,
+          "beats": 1.0
+        },
+        {
+          "pitch": "G",
+          "octave": 1,
+          "beats": 1.0
+        },
+        {
+          "pitch": "A",
+          "octave": 1,
+          "beats": 2.0
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "title": "خنده روی لبت بیار!",
+      "hint": "سبز روشن، آبی بالا، زرد و برگشت تا نارنجی!",
+      "notes": [
+        {
+          "pitch": "A",
+          "octave": 1,
+          "beats": 0.5
+        },
+        {
+          "pitch": "A",
+          "octave": 1,
+          "beats": 0.5
+        },
+        {
+          "pitch": "C",
+          "octave": 2,
+          "beats": 1.0
+        },
+        {
+          "pitch": "C",
+          "octave": 2,
+          "beats": 1.0
+        },
+        {
+          "pitch": "A",
+          "octave": 1,
+          "beats": 1.0
+        },
+        {
+          "pitch": "G",
+          "octave": 1,
+          "beats": 1.0
+        },
+        {
+          "pitch": "F",
+          "octave": 1,
+          "beats": 1.0
+        },
+        {
+          "pitch": "G",
+          "octave": 1,
+          "beats": 1.0
+        },
+        {
+          "pitch": "A",
+          "octave": 1,
+          "beats": 1.0
+        },
+        {
+          "pitch": "F",
+          "octave": 1,
+          "beats": 2.0
+        }
+      ]
+    }
+  ]
+}

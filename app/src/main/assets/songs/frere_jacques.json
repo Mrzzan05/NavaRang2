@@ -1,0 +1,148 @@
+{
+  "id": "frere_jacques",
+  "title": "بیدار شو صبح شده!",
+  "subtitle": "ملودی معروف برای تمرین ۵ رنگ + سبز روشن",
+  "category": "کودکانه",
+  "difficulty": "medium",
+  "defaultBpm": 112,
+  "defaultOctave": 1,
+  "emoji": "☀️",
+  "steps": [
+    {
+      "id": 1,
+      "title": "بیدار شو، بیدار شو!",
+      "hint": "آبی، بنفش، قرمز، آبی — دوباره همون رو تکرار کن!",
+      "notes": [
+        {
+          "pitch": "C",
+          "octave": 2,
+          "beats": 1.0
+        },
+        {
+          "pitch": "D",
+          "octave": 2,
+          "beats": 1.0
+        },
+        {
+          "pitch": "E",
+          "octave": 2,
+          "beats": 1.0
+        },
+        {
+          "pitch": "C",
+          "octave": 2,
+          "beats": 1.0
+        },
+        {
+          "pitch": "C",
+          "octave": 2,
+          "beats": 1.0
+        },
+        {
+          "pitch": "D",
+          "octave": 2,
+          "beats": 1.0
+        },
+        {
+          "pitch": "E",
+          "octave": 2,
+          "beats": 1.0
+        },
+        {
+          "pitch": "C",
+          "octave": 2,
+          "beats": 1.0
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "title": "آفتاب درومد، صبح شده!",
+      "hint": "قرمز، نارنجی، زرد کشیده — دو بار!",
+      "notes": [
+        {
+          "pitch": "E",
+          "octave": 2,
+          "beats": 1.0
+        },
+        {
+          "pitch": "F",
+          "octave": 2,
+          "beats": 1.0
+        },
+        {
+          "pitch": "G",
+          "octave": 2,
+          "beats": 2.0
+        },
+        {
+          "pitch": "E",
+          "octave": 2,
+          "beats": 1.0
+        },
+        {
+          "pitch": "F",
+          "octave": 2,
+          "beats": 1.0
+        },
+        {
+          "pitch": "G",
+          "octave": 2,
+          "beats": 2.0
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "title": "دینگ دانگ، زنگ مدرسه!",
+      "hint": "زرد، سبز روشن، زرد، نارنجی، قرمز، آبی — آخرش آبی، بعد زرد (از ردیف بزرگ‌ها، پایین‌تر!) و دوباره آبی",
+      "notes": [
+        {
+          "pitch": "G",
+          "octave": 2,
+          "beats": 0.75
+        },
+        {
+          "pitch": "A",
+          "octave": 2,
+          "beats": 0.5
+        },
+        {
+          "pitch": "G",
+          "octave": 2,
+          "beats": 0.75
+        },
+        {
+          "pitch": "F",
+          "octave": 2,
+          "beats": 0.75
+        },
+        {
+          "pitch": "E",
+          "octave": 2,
+          "beats": 1.0
+        },
+        {
+          "pitch": "C",
+          "octave": 2,
+          "beats": 2.0
+        },
+        {
+          "pitch": "C",
+          "octave": 2,
+          "beats": 1.0
+        },
+        {
+          "pitch": "G",
+          "octave": 1,
+          "beats": 1.0
+        },
+        {
+          "pitch": "C",
+          "octave": 2,
+          "beats": 2.5
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,58 @@
+{
+  "id": "old_macdonald",
+  "title": "مزرعه حیوانات",
+  "subtitle": "آهنگ شاد مزرعه با حیوانات بامزه!",
+  "category": "کودکانه",
+  "difficulty": "easy",
+  "defaultBpm": 114,
+  "defaultOctave": 1,
+  "emoji": "🐥",
+  "steps": [
+    {
+      "id": 1,
+      "title": "یه مزرعه پر از حیوون!",
+      "hint": "سه تا آبی بالا، زرد، دو تا سبز روشن، زرد!",
+      "notes": [
+        { "pitch": "C", "octave": 2, "beats": 1.0 },
+        { "pitch": "C", "octave": 2, "beats": 1.0 },
+        { "pitch": "C", "octave": 2, "beats": 1.0 },
+        { "pitch": "G", "octave": 1, "beats": 1.0 },
+        { "pitch": "A", "octave": 1, "beats": 1.0 },
+        { "pitch": "A", "octave": 1, "beats": 1.0 },
+        { "pitch": "G", "octave": 1, "beats": 2.0 }
+      ]
+    },
+    {
+      "id": 2,
+      "title": "ای آی، ای آی، اُ!",
+      "hint": "دو تا قرمز بالا، دو تا بنفش بالا، آبی بالا!",
+      "notes": [
+        { "pitch": "E", "octave": 2, "beats": 1.0 },
+        { "pitch": "E", "octave": 2, "beats": 1.0 },
+        { "pitch": "D", "octave": 2, "beats": 1.0 },
+        { "pitch": "D", "octave": 2, "beats": 1.0 },
+        { "pitch": "C", "octave": 2, "beats": 3.0 }
+      ]
+    },
+    {
+      "id": 3,
+      "title": "صدای جوجه‌ها و گاوهای شاد!",
+      "hint": "مثل مرحله ۱ و ۲ با یه پرش کوچیک از زرد!",
+      "notes": [
+        { "pitch": "G", "octave": 1, "beats": 1.0 },
+        { "pitch": "C", "octave": 2, "beats": 1.0 },
+        { "pitch": "C", "octave": 2, "beats": 1.0 },
+        { "pitch": "C", "octave": 2, "beats": 1.0 },
+        { "pitch": "G", "octave": 1, "beats": 1.0 },
+        { "pitch": "A", "octave": 1, "beats": 1.0 },
+        { "pitch": "A", "octave": 1, "beats": 1.0 },
+        { "pitch": "G", "octave": 1, "beats": 2.0 },
+        { "pitch": "E", "octave": 2, "beats": 1.0 },
+        { "pitch": "E", "octave": 2, "beats": 1.0 },
+        { "pitch": "D", "octave": 2, "beats": 1.0 },
+        { "pitch": "D", "octave": 2, "beats": 1.0 },
+        { "pitch": "C", "octave": 2, "beats": 3.0 }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,61 @@
+{
+  "id": "wheels_on_the_bus",
+  "title": "اتوبوس رنگی",
+  "subtitle": "چرخ‌های اتوبوس می‌چرخند و می‌چرخند!",
+  "category": "کودکانه",
+  "difficulty": "easy",
+  "defaultBpm": 116,
+  "defaultOctave": 1,
+  "emoji": "🚌",
+  "steps": [
+    {
+      "id": 1,
+      "title": "چرخ‌های اتوبوس می‌چرخه!",
+      "hint": "از زرد بپر روی آبی و تا زرد بالا برو و برگرد!",
+      "notes": [
+        { "pitch": "G", "octave": 1, "beats": 1.0 },
+        { "pitch": "C", "octave": 2, "beats": 1.0 },
+        { "pitch": "C", "octave": 2, "beats": 0.5 },
+        { "pitch": "C", "octave": 2, "beats": 0.5 },
+        { "pitch": "C", "octave": 2, "beats": 1.0 },
+        { "pitch": "E", "octave": 2, "beats": 1.0 },
+        { "pitch": "G", "octave": 2, "beats": 1.0 },
+        { "pitch": "E", "octave": 2, "beats": 1.0 },
+        { "pitch": "C", "octave": 2, "beats": 2.0 }
+      ]
+    },
+    {
+      "id": 2,
+      "title": "می‌چرخه و می‌چرخه!",
+      "hint": "بنفش، سبز تیره، زرد — بعد قرمز، آبی، زرد!",
+      "notes": [
+        { "pitch": "D", "octave": 2, "beats": 1.0 },
+        { "pitch": "B", "octave": 1, "beats": 1.0 },
+        { "pitch": "G", "octave": 1, "beats": 2.0 },
+        { "pitch": "E", "octave": 2, "beats": 1.0 },
+        { "pitch": "C", "octave": 2, "beats": 1.0 },
+        { "pitch": "G", "octave": 1, "beats": 2.0 }
+      ]
+    },
+    {
+      "id": 3,
+      "title": "توی کل شهر می‌گردیم!",
+      "hint": "دوباره مثل مرحله ۱ و پایان با بنفش و زرد و آبی!",
+      "notes": [
+        { "pitch": "G", "octave": 1, "beats": 1.0 },
+        { "pitch": "C", "octave": 2, "beats": 1.0 },
+        { "pitch": "C", "octave": 2, "beats": 0.5 },
+        { "pitch": "C", "octave": 2, "beats": 0.5 },
+        { "pitch": "C", "octave": 2, "beats": 1.0 },
+        { "pitch": "E", "octave": 2, "beats": 1.0 },
+        { "pitch": "G", "octave": 2, "beats": 1.0 },
+        { "pitch": "E", "octave": 2, "beats": 1.0 },
+        { "pitch": "C", "octave": 2, "beats": 1.5 },
+        { "pitch": "D", "octave": 2, "beats": 1.0 },
+        { "pitch": "G", "octave": 1, "beats": 1.0 },
+        { "pitch": "G", "octave": 1, "beats": 1.0 },
+        { "pitch": "C", "octave": 2, "beats": 2.5 }
+      ]
+    }
+  ]
+}

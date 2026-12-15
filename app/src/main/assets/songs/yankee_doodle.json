@@ -1,0 +1,73 @@
+{
+  "id": "yankee_doodle",
+  "title": "اسب کوچولوی شاد",
+  "subtitle": "مارش پرانرژی و بامزه برای تمرین سرعت!",
+  "category": "جهانی",
+  "difficulty": "medium",
+  "defaultBpm": 122,
+  "defaultOctave": 1,
+  "emoji": "🐴",
+  "steps": [
+    {
+      "id": 1,
+      "title": "یورتمه می‌ریم توی دشت!",
+      "hint": "آبی، آبی، بنفش، قرمز — شاد و تند بزن!",
+      "notes": [
+        { "pitch": "C", "octave": 2, "beats": 1.0 },
+        { "pitch": "C", "octave": 2, "beats": 1.0 },
+        { "pitch": "D", "octave": 2, "beats": 1.0 },
+        { "pitch": "E", "octave": 2, "beats": 1.0 },
+        { "pitch": "C", "octave": 2, "beats": 1.0 },
+        { "pitch": "E", "octave": 2, "beats": 1.0 },
+        { "pitch": "D", "octave": 2, "beats": 2.0 },
+        { "pitch": "C", "octave": 2, "beats": 1.0 },
+        { "pitch": "C", "octave": 2, "beats": 1.0 },
+        { "pitch": "D", "octave": 2, "beats": 1.0 },
+        { "pitch": "E", "octave": 2, "beats": 1.0 },
+        { "pitch": "C", "octave": 2, "beats": 2.0 },
+        { "pitch": "B", "octave": 1, "beats": 2.0 }
+      ]
+    },
+    {
+      "id": 2,
+      "title": "پرش از روی جوی آب!",
+      "hint": "بالا تا نارنجی برو و با سبز تیره و زرد برگرد آبی!",
+      "notes": [
+        { "pitch": "C", "octave": 2, "beats": 1.0 },
+        { "pitch": "C", "octave": 2, "beats": 1.0 },
+        { "pitch": "D", "octave": 2, "beats": 1.0 },
+        { "pitch": "E", "octave": 2, "beats": 1.0 },
+        { "pitch": "F", "octave": 2, "beats": 1.0 },
+        { "pitch": "E", "octave": 2, "beats": 1.0 },
+        { "pitch": "D", "octave": 2, "beats": 1.0 },
+        { "pitch": "C", "octave": 2, "beats": 1.0 },
+        { "pitch": "B", "octave": 1, "beats": 1.0 },
+        { "pitch": "G", "octave": 1, "beats": 1.0 },
+        { "pitch": "A", "octave": 1, "beats": 1.0 },
+        { "pitch": "B", "octave": 1, "beats": 1.0 },
+        { "pitch": "C", "octave": 2, "beats": 2.0 },
+        { "pitch": "C", "octave": 2, "beats": 2.0 }
+      ]
+    },
+    {
+      "id": 3,
+      "title": "پایان قهرمانانه!",
+      "hint": "بین سبز روشن و سبز تیره و آبی برقص و تموم کن!",
+      "notes": [
+        { "pitch": "A", "octave": 1, "beats": 1.5 },
+        { "pitch": "B", "octave": 1, "beats": 0.5 },
+        { "pitch": "A", "octave": 1, "beats": 1.0 },
+        { "pitch": "G", "octave": 1, "beats": 1.0 },
+        { "pitch": "A", "octave": 1, "beats": 1.0 },
+        { "pitch": "B", "octave": 1, "beats": 1.0 },
+        { "pitch": "C", "octave": 2, "beats": 2.0 },
+        { "pitch": "G", "octave": 1, "beats": 1.0 },
+        { "pitch": "C", "octave": 2, "beats": 1.0 },
+        { "pitch": "B", "octave": 1, "beats": 1.0 },
+        { "pitch": "D", "octave": 2, "beats": 1.0 },
+        { "pitch": "C", "octave": 2, "beats": 2.0 },
+        { "pitch": "C", "octave": 2, "beats": 2.0 }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,67 @@
+{
+  "id": "khooneh_madarbozorg",
+  "title": "خونه مادربزرگه",
+  "subtitle": "ملودی شیرین و خاطره‌انگیز قصه‌های مادربزرگ!",
+  "category": "ایرانی",
+  "difficulty": "medium",
+  "defaultBpm": 108,
+  "defaultOctave": 1,
+  "emoji": "🏡",
+  "steps": [
+    {
+      "id": 1,
+      "title": "خونه مادربزرگه، هزار تا قصه داره",
+      "hint": "از قرمز بالا پله‌پله بیا پایین تا سبز روشن!",
+      "notes": [
+        { "pitch": "E", "octave": 2, "beats": 1.0 },
+        { "pitch": "E", "octave": 2, "beats": 1.0 },
+        { "pitch": "D", "octave": 2, "beats": 1.0 },
+        { "pitch": "C", "octave": 2, "beats": 1.0 },
+        { "pitch": "B", "octave": 1, "beats": 1.0 },
+        { "pitch": "A", "octave": 1, "beats": 2.0 },
+        { "pitch": "E", "octave": 2, "beats": 1.0 },
+        { "pitch": "E", "octave": 2, "beats": 1.0 },
+        { "pitch": "D", "octave": 2, "beats": 1.0 },
+        { "pitch": "C", "octave": 2, "beats": 1.0 },
+        { "pitch": "B", "octave": 1, "beats": 1.0 },
+        { "pitch": "A", "octave": 1, "beats": 2.0 }
+      ]
+    },
+    {
+      "id": 2,
+      "title": "خونه مادربزرگه، شادی و غصه داره",
+      "hint": "از آبی بالا برو تا قرمز و آروم برگرد روی سبز روشن!",
+      "notes": [
+        { "pitch": "C", "octave": 2, "beats": 1.0 },
+        { "pitch": "D", "octave": 2, "beats": 1.0 },
+        { "pitch": "E", "octave": 2, "beats": 1.5 },
+        { "pitch": "D", "octave": 2, "beats": 0.5 },
+        { "pitch": "C", "octave": 2, "beats": 1.0 },
+        { "pitch": "B", "octave": 1, "beats": 2.0 },
+        { "pitch": "A", "octave": 1, "beats": 1.0 },
+        { "pitch": "B", "octave": 1, "beats": 1.0 },
+        { "pitch": "C", "octave": 2, "beats": 1.0 },
+        { "pitch": "B", "octave": 1, "beats": 1.0 },
+        { "pitch": "A", "octave": 1, "beats": 2.5 }
+      ]
+    },
+    {
+      "id": 3,
+      "title": "خونه مادربزرگه، همیشه بوی گل میده!",
+      "hint": "یه چرخش شیرین و پایان آرام روی سبز روشن!",
+      "notes": [
+        { "pitch": "E", "octave": 2, "beats": 1.0 },
+        { "pitch": "D", "octave": 2, "beats": 1.0 },
+        { "pitch": "C", "octave": 2, "beats": 1.0 },
+        { "pitch": "B", "octave": 1, "beats": 1.0 },
+        { "pitch": "C", "octave": 2, "beats": 1.0 },
+        { "pitch": "D", "octave": 2, "beats": 1.0 },
+        { "pitch": "E", "octave": 2, "beats": 2.0 },
+        { "pitch": "D", "octave": 2, "beats": 1.0 },
+        { "pitch": "C", "octave": 2, "beats": 1.0 },
+        { "pitch": "B", "octave": 1, "beats": 1.0 },
+        { "pitch": "A", "octave": 1, "beats": 2.5 }
+      ]
+    }
+  ]
+}

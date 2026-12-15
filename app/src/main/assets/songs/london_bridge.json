@@ -1,0 +1,153 @@
+{
+  "id": "london_bridge",
+  "title": "پل لندن",
+  "subtitle": "آهنگ شاد و معروف جهانی با ۶ رنگ",
+  "category": "جهانی",
+  "difficulty": "medium",
+  "defaultBpm": 116,
+  "defaultOctave": 1,
+  "emoji": "🌉",
+  "steps": [
+    {
+      "id": 1,
+      "title": "پل لندن داره می‌ریزه",
+      "hint": "زرد، سبز روشن، زرد، نارنجی، قرمز، نارنجی، زرد!",
+      "notes": [
+        {
+          "pitch": "G",
+          "octave": 1,
+          "beats": 1.5
+        },
+        {
+          "pitch": "A",
+          "octave": 1,
+          "beats": 0.5
+        },
+        {
+          "pitch": "G",
+          "octave": 1,
+          "beats": 1.0
+        },
+        {
+          "pitch": "F",
+          "octave": 1,
+          "beats": 1.0
+        },
+        {
+          "pitch": "E",
+          "octave": 1,
+          "beats": 1.0
+        },
+        {
+          "pitch": "F",
+          "octave": 1,
+          "beats": 1.0
+        },
+        {
+          "pitch": "G",
+          "octave": 1,
+          "beats": 2.0
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "title": "می‌ریزه و می‌ریزه",
+      "hint": "بنفش، قرمز، نارنجی — بعد قرمز، نارنجی، زرد!",
+      "notes": [
+        {
+          "pitch": "D",
+          "octave": 1,
+          "beats": 1.0
+        },
+        {
+          "pitch": "E",
+          "octave": 1,
+          "beats": 1.0
+        },
+        {
+          "pitch": "F",
+          "octave": 1,
+          "beats": 2.0
+        },
+        {
+          "pitch": "E",
+          "octave": 1,
+          "beats": 1.0
+        },
+        {
+          "pitch": "F",
+          "octave": 1,
+          "beats": 1.0
+        },
+        {
+          "pitch": "G",
+          "octave": 1,
+          "beats": 2.0
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "title": "بانوی قشنگ من!",
+      "hint": "مثل مرحله ۱ و در پایان بنفش، زرد، قرمز، آبی!",
+      "notes": [
+        {
+          "pitch": "G",
+          "octave": 1,
+          "beats": 1.5
+        },
+        {
+          "pitch": "A",
+          "octave": 1,
+          "beats": 0.5
+        },
+        {
+          "pitch": "G",
+          "octave": 1,
+          "beats": 1.0
+        },
+        {
+          "pitch": "F",
+          "octave": 1,
+          "beats": 1.0
+        },
+        {
+          "pitch": "E",
+          "octave": 1,
+          "beats": 1.0
+        },
+        {
+          "pitch": "F",
+          "octave": 1,
+          "beats": 1.0
+        },
+        {
+          "pitch": "G",
+          "octave": 1,
+          "beats": 2.0
+        },
+        {
+          "pitch": "D",
+          "octave": 1,
+          "beats": 2.0
+        },
+        {
+          "pitch": "G",
+          "octave": 1,
+          "beats": 2.0
+        },
+        {
+          "pitch": "E",
+          "octave": 1,
+          "beats": 1.0
+        },
+        {
+          "pitch": "C",
+          "octave": 1,
+          "beats": 2.0
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,86 @@
+{
+  "id": "amoo_zanjirbaf",
+  "title": "عمو زنجیرباف",
+  "subtitle": "بازی و آواز خاطره‌انگیز و شاد ایرانی",
+  "category": "ایرانی",
+  "difficulty": "easy",
+  "defaultBpm": 116,
+  "defaultOctave": 1,
+  "emoji": "🧸",
+  "steps": [
+    {
+      "id": 1,
+      "title": "عمو زنجیرباف! بله!",
+      "hint": "زرد و سبز روشن و زرد و قرمز!",
+      "notes": [
+        {
+          "pitch": "G",
+          "octave": 1,
+          "beats": 1.0
+        },
+        {
+          "pitch": "G",
+          "octave": 1,
+          "beats": 1.0
+        },
+        {
+          "pitch": "A",
+          "octave": 1,
+          "beats": 1.0
+        },
+        {
+          "pitch": "G",
+          "octave": 1,
+          "beats": 1.0
+        },
+        {
+          "pitch": "E",
+          "octave": 1,
+          "beats": 1.0
+        },
+        {
+          "pitch": "G",
+          "octave": 1,
+          "beats": 2.0
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "title": "زنجیر منو بافتی؟ بله!",
+      "hint": "پشت‌سرهم تا آبی پایین میایم!",
+      "notes": [
+        {
+          "pitch": "G",
+          "octave": 1,
+          "beats": 1.0
+        },
+        {
+          "pitch": "F",
+          "octave": 1,
+          "beats": 1.0
+        },
+        {
+          "pitch": "E",
+          "octave": 1,
+          "beats": 1.0
+        },
+        {
+          "pitch": "D",
+          "octave": 1,
+          "beats": 1.0
+        },
+        {
+          "pitch": "E",
+          "octave": 1,
+          "beats": 1.0
+        },
+        {
+          "pitch": "C",
+          "octave": 1,
+          "beats": 2.0
+        }
+      ]
+    }
+  ]
+}
